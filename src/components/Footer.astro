@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { NAV_ITEM_LIST, SITE_CONFIG } from "@/constants";
 import { type Locale, localizedPath, useTranslations } from "@/i18n";
+import Logo from "./Logo.astro";
 import { SOCIAL_ICONS } from "./social";
 
 interface Props {
@@ -19,8 +20,7 @@ const t = useTranslations(locale);
 		<div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
 			<div class="max-w-sm">
 				<a href={localizedPath(locale, "")} class="inline-block" aria-label="twlworks">
-					<img src="/logo-light.svg" width="50" height="38" alt="" class="dark:hidden" />
-					<img src="/logo-dark.svg" width="50" height="38" alt="" class="hidden dark:block" />
+					<Logo />
 				</a>
 				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
 					{t("footer.tagline")}

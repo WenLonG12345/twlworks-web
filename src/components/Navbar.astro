@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import { NAV_ITEM_LIST } from "@/constants";
 import { type Locale, localizedPath, useTranslations } from "@/i18n";
 import { cn } from "@/utils/cn";
+import Logo from "./Logo.astro";
 
 interface Props {
 	locale: Locale;
@@ -23,15 +24,7 @@ const otherLabel = other === "en" ? "EN" : "中文";
 >
 	<div class="flex items-center justify-between px-4 py-2.5">
 		<a href={localizedPath(locale, "")} class="flex items-center gap-2.5 shrink-0">
-			<!-- lockup is 660x200; light/dark variants swap with the theme class -->
-			<img src="/logo-light.svg" width="50" height="38" alt="twlworks" class="dark:hidden" />
-			<img
-				src="/logo-dark.svg"
-				width="50"
-				height="38"
-				alt="twlworks"
-				class="hidden dark:block"
-			/>
+			<Logo label="twlworks" />
 		</a>
 
 		<nav class="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
