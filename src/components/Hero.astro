@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { CLIENT_LIST, PROJECT_LIST, SITE_CONFIG } from "@/constants";
 import { type Locale, useTranslations } from "@/i18n";
+import { cn } from "@/utils/cn";
 import { asset } from "@/utils/image";
 import Badge from "./Badge.astro";
 import Button from "./Button.astro";
@@ -133,7 +134,7 @@ const caseCount = PROJECT_LIST["project.freelance"].filter(
 							alt={client.name}
 							height={28}
 							densities={[1, 2]}
-							class="object-contain w-auto h-7"
+							class={cn("object-contain w-auto h-7", client.invert && "dark:invert")}
 						/>
 					);
 					return (

@@ -1,0 +1,93 @@
+# Facts: aerograding-web (README, PRODUCT.md, CONTEXT.md, docs/aerograding-prd-v5.md, docs/decision.md).
+# Screenshots: public site + admin guide images with demo data. Finance-audit figures are confidential.
+# Team build: claim only Teo's parts (per-card tracking, batches + grader sync, payments, finance audit).
+role:
+  en: "One of two engineers. My parts include per-card tracking, grader batches and status sync, payments and the finance audit."
+  zh: 两位工程师之一。我负责的部分包括逐卡追踪、送评批次与状态同步、支付与财务审计。
+client:
+  en: >-
+    AeroGrading is a walk-in card grading and restoration counter in Puchong for Malaysian TCG
+    collectors. It sends cards to PSA, CGC, Beckett, TAG and MAG, and sits in the same group as TCGKL
+    and MAG.
+  zh: AeroGrading 是位于蒲种的卡牌送评与修复柜台，服务马来西亚的 TCG 收藏家，代送 PSA、CGC、Beckett、TAG 与 MAG 评级，与 TCGKL、MAG 同属一个集团。
+problem:
+  en:
+    - >-
+      Grading a card overseas used to mean an international account, payment in foreign currency,
+      shipping, customs and months of waiting with little news. The other option was an informal
+      WhatsApp coordinator, with no photos and no accountability.
+    - >-
+      AeroGrading's first system, an older Laravel app, tracked whole visits. The shop needed to track
+      every card on its own, from the counter to the grader and back.
+  zh:
+    - 以往要把卡送到海外评级，得开国际账户、用外币付款、自己处理运送与清关，然后等上好几个月、几乎没有消息。另一个选择是找 WhatsApp 上的非正式代送人，没有照片，也没人负责。
+    - AeroGrading 的第一套系统是旧的 Laravel 程序，以整次送件为单位追踪；店里需要的是逐张卡追踪，从柜台到评级公司再回来。
+built:
+  en: A counter-first system. Staff take cards in on an iPad, and collectors follow every card on WhatsApp.
+  zh: 以柜台为核心的系统：员工用 iPad 收卡，收藏家在 WhatsApp 上追踪每一张卡。
+features:
+  - title:
+      en: The walk-in booth
+      zh: 柜台收件
+    body:
+      en: >-
+        Staff find the customer by phone number, catch duplicates as they type, and enter cards one at
+        a time with the grader and service level priced in ringgit. The customer signs the agreement
+        through a link, and a phone can take the intake photos by scanning a QR code.
+      zh: 员工用电话号码找到顾客，输入时自动检查重复资料，再逐张录入卡牌，选好评级公司与服务等级，价格以马币显示。顾客通过链接签署协议，手机扫描 QR 码即可拍摄入库照片。
+    image: /images/work/aerograding/walkin.webp
+  - title:
+      en: Every card tracked on its own
+      zh: 每张卡单独追踪
+    body:
+      en: >-
+        Each card moves from received to restoring, at the grader, ready and collected. A visit's
+        status follows its slowest card, and staff get a list of the cards that need chasing.
+      zh: 每张卡依序经过：已收件、修复中、在评级公司、可领取、已领取。整次送件的状态以最慢的那张卡为准，员工还会收到需要跟进的卡牌清单。
+    image: /images/work/aerograding/submission.webp
+  - title:
+      en: Grader batches and status sync
+      zh: 送评批次与状态同步
+    body:
+      en: >-
+        Cards travel to the graders in batches, and each card carries the grader's order number. Status
+        syncs back from PSA, CGC, Beckett and MAG, and staff get an alert if a sync keeps failing.
+      zh: 卡牌按批次送往评级公司，每张卡都记有评级公司的订单号。PSA、CGC、Beckett 与 MAG 的状态会自动同步回来，同步持续失败时员工会收到提醒。
+    image: /images/work/aerograding/batch.webp
+  - title:
+      en: What the collector sees
+      zh: 收藏家看到的画面
+    body:
+      en: >-
+        Collectors see each card's stage and can pay balances online. Six WhatsApp messages cover the
+        receipt, shipping, ready, reminders, handover and payments, down from about 15 templates. A grade
+        is never sent in a message; collectors see it when they pick up the slab.
+      zh: 收藏家能看到每张卡的进度，也能线上补缴余款。WhatsApp 通知精简为六则：收据、寄出、可领取、提醒、交收与付款，原本约有 15 个模板。分数从不通过讯息发送，收藏家在领取卡砖时才会看到。
+    image: /images/work/aerograding/customer.webp
+  - title:
+      en: Prices in ringgit, on the page
+      zh: 马币价格，直接列在网页上
+    body:
+      en: >-
+        PSA, CGC, Beckett, TAG and MAG packages are listed in ringgit with their declared-value limits,
+        so a collector knows the price before walking in.
+      zh: PSA、CGC、Beckett、TAG 与 MAG 的配套价格都以马币列出，并注明申报价值上限，收藏家进店前就知道要付多少。
+    image: /images/work/aerograding/packages.webp
+results:
+  en:
+    - Collectors pay in ringgit by card, DuitNow QR, cash, bank transfer or store credit.
+    - No card leaves the shop until its payment is verified.
+    - The graded counts per grader on the homepage come straight from the database.
+  zh:
+    - 收藏家可用刷卡、DuitNow QR、现金、银行转账或店内余额以马币付款。
+    - 付款确认之前，卡牌不会离开店面。
+    - 首页上各评级公司的评级数量直接来自数据库。
+notes:
+  en:
+    - A refund needs two sign-offs, one from an admin and one from accounting.
+    - A cash payment needs a photo of its receipt.
+    - Every production database change is backed up first.
+  zh:
+    - 退款需要两人签核：一位管理员加一位会计。
+    - 现金付款必须附上收据照片。
+    - 每次更动正式数据库之前，都会先自动备份。

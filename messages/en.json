@@ -67,7 +67,14 @@
 		"cta_title": "Dealing with something similar?",
 		"read_case": "Read the case study",
 		"view_project": "View project",
-		"private": "Private"
+		"private": "Private",
+		"about_client": "About the client",
+		"the_problem": "The problem",
+		"what_built": "What I built",
+		"what_changed": "What changed",
+		"behind": "Behind the build",
+		"role": "My role",
+		"status": "Status"
 	},
 	"about": {
 		"badge": "About the founder",
@@ -240,7 +247,7 @@
 			},
 			{
 				"q": "Can you replace our spreadsheets and WhatsApp groups?",
-				"a": "Usually, yes. That is most of what I build. A Muay Thai gym moved class bookings off a WhatsApp group and paper package records; members now book against real class capacity from their phone. Data already in your spreadsheets gets migrated into the new system."
+				"a": "Usually, yes. That is most of what I build. A Muay Thai gym moved its invoices out of InvoiceHome and its income out of a hand-kept daily book; paying an invoice now records the income by itself. Data already in your spreadsheets gets migrated into the new system."
 			},
 			{
 				"q": "Who will I be working with?",
@@ -248,7 +255,7 @@
 			},
 			{
 				"q": "What kinds of businesses do you work with?",
-				"a": "Small and mid-sized businesses in Malaysia. Recent projects include a tenancy platform for tenants, landlords and agents, a card grading service, a trading card convention, and class bookings and memberships for a gym."
+				"a": "Small and mid-sized businesses in Malaysia. Recent projects include a tenancy platform for tenants, landlords and agents, a commission system for a real estate team, a chauffeur dispatch platform, a card grading service, and invoicing and packages for a gym."
 			},
 			{
 				"q": "What happens after launch?",

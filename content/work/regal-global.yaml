@@ -1,0 +1,97 @@
+# Facts: regalprop-web (PRODUCT.md, CLAUDE.md, docs/tenancy-agreement-signing.md, docs/user-guide/).
+# Screenshots: public site + docs/user-guide/img/agent-lease (demo data only).
+role:
+  en: "Sole developer: public site, agent tools, leasing and admin portal"
+  zh: 独立开发：官网、经纪工具、租约与管理后台
+client:
+  en: >-
+    Regal Global Sdn Bhd sells and rents premium property in Kuala Lumpur, around KLCC, TRX and
+    Pavilion. Buyers, investors and renters use the public site. Agents, team leaders and admins work
+    in a portal behind it, and tenants and landlords sign and manage their leases through their own
+    accounts.
+  zh: >-
+    Regal Global Sdn Bhd 在吉隆坡 KLCC、TRX 与 Pavilion 一带买卖与出租高端房产。买家、投资者与租客使用公开网站；经纪、团队领袖与管理员在后台工作；租客与房东则用自己的账号签署和管理租约。
+problem:
+  en:
+    - >-
+      Listings, tenant applications and agent follow-ups lived across WhatsApp, email and
+      spreadsheets, with no shared record between tenants, landlords, agents and the office.
+    - >-
+      Leasing was the sharpest gap. A tenancy went from draft to active with no agreement attached,
+      no signature and no landlord on record.
+  zh:
+    - 房源、租客申请与经纪跟进分散在 WhatsApp、电邮和 Excel 里，租客、房东、经纪与公司之间没有一份共同的记录。
+    - 租约是最大的缺口：一份租约从草稿直接变成生效，没有附上合约、没有签名，也没有登记房东。
+built:
+  en: One platform, with a different view for each person who touches a property.
+  zh: 一个平台，为每个经手房产的人提供各自的视图。
+features:
+  - title:
+      en: A property site in four languages
+      zh: 四种语言的房产网站
+    body:
+      en: >-
+        Projects with phases, unit types and brochures, buy and rent listings, land, developers, an
+        agent directory, news, map search with transit lines, side-by-side compare and a mortgage
+        calculator. Every page is in English, Malay, Simplified and Traditional Chinese.
+      zh: >-
+        新项目（含期数、户型与手册）、买卖与租赁房源、地皮、发展商、经纪名录、新闻、带交通路线的地图搜索、并排比较与房贷计算器。每个页面都有英文、马来文、简体与繁体中文版本。
+    image: /images/work/regal-global/home.webp
+  - title:
+      en: Listings agents keep up to date
+      zh: 经纪自己维护房源
+    body:
+      en: >-
+        Agents add and edit their own listings from the portal and see only their own and their
+        team's records. Agent news goes to an admin for approval before it's published, and a points
+        leaderboard rewards activity.
+      zh: 经纪在后台新增和编辑自己的房源，只看得到自己与团队的资料。经纪写的新闻须由管理员审核后才发布，另有积分排行榜鼓励活跃度。
+    image: /images/work/regal-global/projects.webp
+  - title:
+      en: Tenancy agreements filled and signed online
+      zh: 租约线上填写、线上签署
+    body:
+      en: >-
+        A four-step wizard collects the lease terms, then fills the firm's own 10-page tenancy
+        agreement and shows the PDF beside the form. The tenant and the landlord each sign online
+        after logging in.
+      zh: 四个步骤填好租约条款后，系统自动套用公司自己的 10 页租约范本，表格旁边直接预览 PDF。租客与房东登录后各自线上签署。
+    image: /images/work/regal-global/agreement.webp
+  - title:
+      en: Signed, then managed
+      zh: 签好之后，继续管理
+    body:
+      en: >-
+        Once both parties sign, everyone can download the signed PDF. Tenants upload rent slips for
+        the agent to approve, monthly invoices and expiry reminders go out on schedule, and renewals
+        and terminations keep a record of the deposit.
+      zh: 双方签署后，各方都能下载已签署的 PDF。租客上传租金收据由经纪确认，每月账单与到期提醒按时发出，续约与解约也会留下押金记录。
+    image: /images/work/regal-global/signed.webp
+  - title:
+      en: Agent sign-up and training
+      zh: 经纪注册与培训
+    body:
+      en: >-
+        Agents register online with a referral code and work through Agent Academy, courses with
+        required videos whose progress their leader can follow.
+      zh: 经纪用推荐码在线注册，然后完成 Agent Academy 课程；课程含必看视频，领袖可以查看进度。
+results:
+  en:
+    - Tenants, landlords, agents and admins work from the same records, each at their own level of access.
+    - Every lease carries a signed agreement from day one, generated from the firm's own template.
+    - Rent slips, invoices, reminders and renewals run inside the platform.
+    - The same accounts sign agents in to Regal's ERP.
+  zh:
+    - 租客、房东、经纪与管理员共用同一套资料，各自拥有相应权限。
+    - 每份租约从第一天起就附有已签署的合约，由公司自己的范本生成。
+    - 租金收据、账单、提醒与续约都在平台内完成。
+    - 经纪用同一个账号登录 Regal 的 ERP。
+notes:
+  en:
+    - Agents see only their own and their team's data, and the server enforces it, not just the menu.
+    - A banner on every page tells clients that payments go only to Regal Global Sdn Bhd, never to a personal account.
+    - Online rent payment isn't built yet. Tenants pay by transfer and upload the slip.
+  zh:
+    - 经纪只看得到自己与团队的资料，由服务器把关，而不只是把菜单藏起来。
+    - 每个页面都有横幅提醒客户：款项只付给 Regal Global Sdn Bhd，绝不转入私人账户。
+    - 目前还没有线上缴租，租客转账后上传收据。

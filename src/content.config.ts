@@ -14,4 +14,33 @@ const blog = defineCollection({
 	}),
 });
 
-export const collections = { blog };
+// one bilingual text: every case-study string ships in both locales
+const text = z.object({ en: z.string(), zh: z.string() });
+const list = z.object({ en: z.array(z.string()), zh: z.array(z.string()) });
+
+// case-study body for /work/<slug>; the file name is the PROJECT_LIST slug.
+// Card fields (headline, summary, problem/outcome) stay in src/constants/index.ts.
+const work = defineCollection({
+	loader: glob({ pattern: "*.yaml", base: "./content/work" }),
+	schema: z.object({
+		role: text,
+		status: text.optional(),
+		client: text,
+		problem: list,
+		built: text,
+		features: z.array(
+			z.object({
+				title: text,
+				body: text,
+				// "/images/work/<slug>/x.webp", resolved through src/utils/image.ts
+				image: z.string().optional(),
+				// phone screenshot: rendered narrow, in a phone frame
+				mobile: z.boolean().default(false),
+			}),
+		),
+		results: list,
+		notes: list.optional(),
+	}),
+});
+
+export const collections = { blog, work };

@@ -1,13 +1,17 @@
 ---
-/* case study: one written-up client project per page, the landing page for that kind of system
- * (gym bookings, tenancy, inventory...). Content is the same data the /work cards use. */
+/* case study: one client project per page, the landing page for that kind of system
+ * (gym admin, tenancy, dispatch...). Card fields come from CASE_LIST (src/constants);
+ * the story, features and screenshots from content/work/<slug>.yaml. */
 import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import { existsSync } from "node:fs";
 import { Icon } from "astro-icon/components";
 import Button from "@/components/Button.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import { CASE_LIST, ORIGIN, SITE_CONFIG } from "@/constants";
 import { localeStaticPaths, localizedPath, useTranslations } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
+import { cn } from "@/utils/cn";
 import { asset } from "@/utils/image";
 
 export function getStaticPaths() {
@@ -24,16 +28,24 @@ const t = useTranslations(locale);
 const isEn = locale === "en";
 const pick = (en?: string, zh?: string) => (isEn ? en : (zh ?? en)) ?? "";
 
+// a missing content/work/<slug>.yaml fails the build instead of shipping a thin page
+const entry = await getEntry("work", project.slug ?? "");
+if (!entry) throw new Error(`Missing content/work/${project.slug}.yaml`);
+const story = entry.data;
+const tx = (v: { en: string; zh: string }) => v[locale];
+const tl = (v: { en: string[]; zh: string[] }) => v[locale];
+
 const headline = pick(project.headline, project.headline_zh);
 const description = pick(project.description, project.description_zh);
 const sector = pick(project.sector, project.sector_zh);
-const summary = pick(project.summary, project.summary_zh);
-const problem = pick(project.problem, project.problem_zh);
-const outcome = pick(project.outcome, project.outcome_zh);
 
 const path = `/work/${project.slug}`;
 const url = `${ORIGIN}${localizedPath(locale, path)}`;
 const cover = asset(project.imageUrl);
+// share card rendered by `bun run og` into public/og/work/
+const og = `/og/work/${project.slug}${isEn ? "" : "-zh"}.png`;
+if (!existsSync(`public${og}`))
+	throw new Error(`Missing public${og}: run bun run og`);
 const others = CASE_LIST.filter((p) => p.slug !== project.slug).slice(0, 3);
 
 const caseJsonLd = {
@@ -41,7 +53,7 @@ const caseJsonLd = {
 	"@type": "Article",
 	headline,
 	description,
-	image: new URL(cover.src, ORIGIN).href,
+	image: `${ORIGIN}${og}`,
 	inLanguage: locale,
 	url,
 	mainEntityOfPage: url,
@@ -64,18 +76,19 @@ const breadcrumbJsonLd = {
 	})),
 };
 
-const h2 = "mb-3 text-xl font-semibold tracking-tight md:text-2xl";
+const h2 = "mb-4 text-2xl font-bold tracking-tight md:text-3xl";
 const body = "text-base leading-relaxed text-muted-foreground";
+let shown = 0; // alternates image side for features that have a screenshot
 ---
 
-<Layout locale={locale} path={path} title={headline} description={description} image={cover.src}>
+<Layout locale={locale} path={path} title={headline} description={description} image={og}>
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(caseJsonLd)} />
 		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
 	</Fragment>
 
 	<article class="container py-16 md:py-24">
-		<div class="max-w-3xl mx-auto">
+		<header class="max-w-3xl mx-auto">
 			<nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted-foreground">
 				<ol class="flex flex-wrap items-center gap-1.5">
 					<li><a href={localizedPath(locale, "/work")} class="hover:text-foreground">{t("navbar.work")}</a></li>
@@ -90,7 +103,7 @@ const body = "text-base leading-relaxed text-muted-foreground";
 			</h1>
 			<p class="mt-5 text-lg leading-relaxed text-muted-foreground">{description}</p>
 
-			<dl class="flex flex-wrap mt-8 text-sm gap-x-10 gap-y-3">
+			<dl class="grid grid-cols-2 mt-8 text-sm gap-x-8 gap-y-4 sm:grid-cols-4">
 				<div>
 					<dt class="text-muted-foreground">{t("project.client")}</dt>
 					<dd class="font-medium">{project.name}</dd>
@@ -99,12 +112,40 @@ const body = "text-base leading-relaxed text-muted-foreground";
 					<dt class="text-muted-foreground">{t("project.sector")}</dt>
 					<dd class="font-medium">{sector}</dd>
 				</div>
-				<div>
+				<div class="col-span-2">
 					<dt class="text-muted-foreground">{t("project.built_with")}</dt>
 					<dd class="font-medium">{project.tech.join(" · ")}</dd>
 				</div>
+				<div class="col-span-2 sm:col-span-4">
+					<dt class="text-muted-foreground">{t("project.role")}</dt>
+					<dd class="font-medium">{tx(story.role)}</dd>
+				</div>
 			</dl>
-		</div>
+
+			{
+				story.status && (
+					<p class="flex items-start gap-2 px-4 py-3 mt-6 text-sm border rounded-lg border-primary/30 bg-primary/5">
+						<Icon name="lucide:info" size={16} class="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+						<span>
+							<span class="font-medium">{t("project.status")}:</span> {tx(story.status)}
+						</span>
+					</p>
+				)
+			}
+			{
+				project.link && (
+					<a
+						href={project.link}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1.5 mt-6 font-medium text-primary hover:underline"
+					>
+						{t("project.visit_site")}
+						<Icon name="lucide:arrow-up-right" size={16} />
+					</a>
+				)
+			}
+		</header>
 
 		<Image
 			src={cover}
@@ -116,35 +157,105 @@ const body = "text-base leading-relaxed text-muted-foreground";
 			class="object-cover w-full max-w-5xl mx-auto mt-12 border aspect-video rounded-2xl border-border bg-muted"
 		/>
 
-		<div class="max-w-3xl mx-auto mt-14 space-y-12">
+		<div class="max-w-3xl mx-auto mt-16 space-y-14">
 			<section>
-				<h2 class={h2}>{t("project.problem")}</h2>
-				<p class={body}>{problem}</p>
+				<h2 class={h2}>{t("project.about_client")}</h2>
+				<p class={body}>{tx(story.client)}</p>
 			</section>
 			<section>
-				<h2 class={h2}>{t("project.built")}</h2>
-				<p class={body}>{summary}</p>
+				<h2 class={h2}>{t("project.the_problem")}</h2>
+				<div class="space-y-4">
+					{tl(story.problem).map((p) => <p class={body}>{p}</p>)}
+				</div>
 			</section>
+		</div>
+
+		<section class="max-w-6xl mx-auto mt-20">
+			<div class="max-w-3xl mx-auto">
+				<h2 class={h2}>{t("project.what_built")}</h2>
+				<p class={body}>{tx(story.built)}</p>
+			</div>
+
+			<div class="mt-12 space-y-16 md:space-y-24">
+				{
+					story.features.map((f) => {
+						if (!f.image)
+							return (
+								<div class="max-w-3xl mx-auto">
+									<h3 class="mb-2 text-lg font-semibold">{tx(f.title)}</h3>
+									<p class={body}>{tx(f.body)}</p>
+								</div>
+							);
+						const flip = shown++ % 2 === 1;
+						return (
+							<div class="grid items-center grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+								<div class={cn("lg:col-span-4", flip && "lg:order-2")}>
+									<h3 class="mb-3 text-xl font-semibold tracking-tight">{tx(f.title)}</h3>
+									<p class={body}>{tx(f.body)}</p>
+								</div>
+								<figure class={cn("lg:col-span-8", flip && "lg:order-1")}>
+									{f.mobile ? (
+										<div class="mx-auto w-full max-w-[280px] overflow-hidden rounded-[2rem] border-[6px] border-foreground/85 bg-muted shadow-xl">
+											<Image
+												src={asset(f.image)}
+												alt={tx(f.title)}
+												widths={[280, 560]}
+												sizes="280px"
+												class="block w-full h-auto"
+											/>
+										</div>
+									) : (
+										<div class="overflow-hidden border shadow-lg rounded-xl border-border bg-muted">
+											<div class="flex items-center gap-1.5 h-7 px-3 border-b border-border bg-card">
+												<span class="rounded-full size-2.5 bg-muted-foreground/25" />
+												<span class="rounded-full size-2.5 bg-muted-foreground/25" />
+												<span class="rounded-full size-2.5 bg-muted-foreground/25" />
+											</div>
+											<Image
+												src={asset(f.image)}
+												alt={tx(f.title)}
+												widths={[640, 960, 1280]}
+												sizes="(max-width: 1024px) 100vw, 768px"
+												class="block w-full h-auto"
+											/>
+										</div>
+									)}
+								</figure>
+							</div>
+						);
+					})
+				}
+			</div>
+		</section>
+
+		<div class="max-w-3xl mx-auto mt-20 space-y-14">
 			<section>
-				<h2 class={h2}>{t("project.outcome")}</h2>
-				<p class="text-base leading-relaxed text-foreground/90">{outcome}</p>
+				<h2 class={h2}>{t("project.what_changed")}</h2>
+				<ul class="space-y-3">
+					{
+						tl(story.results).map((r) => (
+							<li class="flex gap-3">
+								<Icon name="lucide:check" size={18} class="mt-1 shrink-0 text-primary" aria-hidden="true" />
+								<span class="text-base leading-relaxed">{r}</span>
+							</li>
+						))
+					}
+				</ul>
 			</section>
+
 			{
-				project.link && (
-					<a
-						href={project.link}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
-					>
-						{t("project.visit_site")}
-						<Icon name="lucide:arrow-up-right" size={16} />
-					</a>
+				story.notes && (
+					<section>
+						<h2 class={h2}>{t("project.behind")}</h2>
+						<ul class="space-y-2 list-disc ps-5 marker:text-muted-foreground/60">
+							{tl(story.notes).map((n) => <li class={body}>{n}</li>)}
+						</ul>
+					</section>
 				)
 			}
 
 			<section class="p-8 border rounded-2xl border-border bg-card">
-				<h2 class={h2}>{t("project.cta_title")}</h2>
+				<h2 class="mb-3 text-xl font-semibold tracking-tight md:text-2xl">{t("project.cta_title")}</h2>
 				<p class={body}>{t("home.cta_body")}</p>
 				<div class="flex flex-wrap items-center gap-3 mt-6">
 					<Button size="lg" class="text-base font-semibold" href={SITE_CONFIG.contact.booking}>

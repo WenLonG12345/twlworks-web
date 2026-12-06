@@ -1,0 +1,97 @@
+# Facts: regalprop-web docs/erp/ (README, HANDOVER, CHECKLIST), docs/user-guide/erp-*.md.
+# Confidential: never publish commission rates, ladder thresholds or the previous vendor's name.
+role:
+  en: "Sole developer: plan, build and rollout"
+  zh: 独立开发：规划、开发与上线
+status:
+  en: In production and rolling out. Regal's previous system stays the record until the first payout runs here.
+  zh: 已部署上线，正在逐步切换。在第一笔佣金于新系统发放之前，旧系统仍是正式记录。
+client:
+  en: >-
+    Regal Global's agents work in teams. Each agent has a level, leaders sit above them, and every
+    sale pays the selling agent and several generations of uplines. Finance, the CEO and compliance
+    each need a view of those numbers, at different depths.
+  zh: Regal Global 的经纪以团队运作。每位经纪有自己的级别，上面还有领袖，每笔成交都要分佣给成交经纪和上面好几代的上线。财务、CEO 与合规部门都需要看这些数字，只是看的深度不同。
+problem:
+  en:
+    - >-
+      Regal ran agent commission on a third-party ERP. It wanted a back office built on its own rules
+      and connected to the website, where its agents already have accounts.
+    - >-
+      Commission is the hard part. One sale can pay several people, each at a rate set by their
+      level, and a rate change next year must not rewrite a payout that already happened.
+  zh:
+    - Regal 原本用第三方 ERP 计算经纪佣金，希望改用一套按自己规则打造、并与官网相连的后台；经纪本来就在官网上有账号。
+    - 难点在佣金。一笔成交可能要分给好几个人，每人按自己的级别计算，而明年改了比例，也不能改写已经发放的佣金。
+built:
+  en: A separate ERP site that shares the website's database and sign-in.
+  zh: 一个独立的 ERP 网站，与官网共用数据库和登录。
+features:
+  - title:
+      en: Sign in through the website, then a PIN
+      zh: 先从官网登录，再输入 PIN
+    body:
+      en: >-
+        Agents sign in on the Regal website as usual, then enter a six-digit ERP PIN, and the ERP
+        session ends after 30 minutes idle. Access is denied by default, even for website admins, and
+        nobody can change their own roles.
+      zh: 经纪照常在 Regal 官网登录，再输入六位数 ERP PIN；闲置 30 分钟会自动登出。默认不开放任何权限，连官网管理员也一样，而且没有人能修改自己的角色。
+    image: /images/work/regal-erp/pin.webp
+  - title:
+      en: Every agent sees their own figures
+      zh: 每位经纪看自己的数字
+    body:
+      en: >-
+        The dashboard shows each person's commission, what is unclaimed and what is still waiting on
+        payment. Leaders also see their group's sales and the agents below them.
+      zh: 仪表板显示每个人的佣金、尚未申领的金额，以及还在等待付款的部分。领袖还能看到团队业绩与下线经纪。
+    image: /images/work/regal-erp/dashboard.webp
+  - title:
+      en: Deals entered by the agent
+      zh: 经纪自己录入成交
+    body:
+      en: >-
+        Agents enter their own deals: project sales, sub-sales and rentals, with co-agency and
+        referral splits. Finance approves or returns each one, and a rental can link to its tenancy
+        on the website.
+      zh: 经纪自己录入成交：新项目、二手买卖与租赁，可设联合代理与转介分成。财务逐笔审批或退回，租赁成交还能连到官网上的租约。
+    image: /images/work/regal-erp/deal.webp
+  - title:
+      en: Commission from the team's ladder
+      zh: 按团队阶梯计算佣金
+    body:
+      en: >-
+        Converting a sale runs the commission engine: the agent's level on their team's ladder, then
+        overrides up the chain. Each calculation saves the rates and the upline chain it used, so
+        editing a rate later never changes a past payout.
+      zh: 成交转正后，佣金引擎会按经纪在团队阶梯上的级别计算，再往上计算各代上线的分成。每次计算都会保存当时用的比例与上线名单，日后修改比例也不会影响已发放的佣金。
+  - title:
+      en: One list for finance, two people per payout
+      zh: 财务一张清单，每笔发放两人把关
+    body:
+      en: >-
+        Finance works the whole pipeline from one sales list, filtered by status. Agents request a
+        payout once Regal has been paid in full, and the person who creates a payment voucher can't be
+        the one who completes it.
+      zh: 财务在同一张成交清单上按状态处理所有案件。Regal 全额收款后，经纪才能申请佣金；开付款凭单的人，不能同时是完成付款的人。
+    image: /images/work/regal-erp/sales.webp
+results:
+  en:
+    - Each agent and leader can check their own commission, ladder progress and downline at any time.
+    - Promotions up the ladder happen automatically as agents qualify, with an admin override.
+    - Approving an agent on the website creates their ERP record in the same step.
+    - Claims and payout requests are submitted and tracked in the ERP.
+  zh:
+    - 每位经纪与领袖随时都能查看自己的佣金、晋升进度与下线。
+    - 达标即自动晋升，管理员仍可手动调整。
+    - 在官网批准一位经纪，就会同时建立他的 ERP 记录。
+    - 报销与佣金申请都在 ERP 内提交与跟进。
+notes:
+  en:
+    - ID and bank account numbers are masked for agents and leaders.
+    - Records are never edited after the fact. A correction is a reversal plus a new entry.
+    - Built from Regal's own process and rules, independently of the old system.
+  zh:
+    - 经纪与领袖看到的身份证和银行账号都经过遮蔽。
+    - 记录不会事后修改；更正一律用冲销加新记录处理。
+    - 依照 Regal 自己的流程与规则独立开发，并非复制旧系统。

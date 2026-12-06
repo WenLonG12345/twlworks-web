@@ -1,0 +1,101 @@
+# Facts: chengyo-garage (README, docs/SPEC*.md). Screenshots: docs/screenshots (seeded demo data).
+# Vehicle rental is KIV, not built: don't claim it.
+role:
+  en: "Sole developer: dispatch system, driver app and website"
+  zh: 独立开发：派车系统、司机 App 与网站
+status:
+  en: Running on a beta domain while the client reviews it.
+  zh: 目前在测试域名上运行，供客户审阅。
+client:
+  en: >-
+    Cheng Yo Garage runs a Toyota Alphard chauffeur service in Kuala Lumpur: airport transfers,
+    point-to-point trips, day tours and hourly charters, for up to six passengers with luggage.
+  zh: Cheng Yo Garage 在吉隆坡经营 Toyota Alphard 包车服务：机场接送、点对点、一日游与按时包车，最多可载六位乘客与行李。
+problem:
+  en:
+    - >-
+      A chauffeur service lives on its calendar. Every job has a driver, a vehicle, a pickup time and a
+      payment to collect, and drivers have their own leave and claims on top.
+    - >-
+      Cheng Yo wanted all of that in one place, plus a website that takes bookings straight into it.
+  zh:
+    - 包车服务的核心就是行程表。每一单都有司机、车辆、接送时间和要收的款项，司机还有自己的请假与报销。
+    - Cheng Yo 希望把这一切集中在一个地方，再加上一个能直接把预约送进行程表的网站。
+built:
+  en: Three parts on one system, an admin dispatch calendar, a mobile app for drivers and a bilingual public website.
+  zh: 一套系统、三个部分：后台派车日历、司机手机 App，以及中英双语的公开网站。
+features:
+  - title:
+      en: A week of jobs on one screen
+      zh: 一个画面看完一周行程
+    body:
+      en: >-
+        Drivers are rows and days are columns. Drag a job to another driver or day to reassign it,
+        click an empty cell to create one, and double-bookings or jobs on a leave day are flagged on the
+        job itself.
+      zh: 每位司机一行，每天一列。把订单拖到另一位司机或另一天即可改派，点空格就能新增订单；重复排班或排在请假日的订单会直接标示出来。
+    image: /images/work/chengyo-garage/calendar.webp
+  - title:
+      en: Every job detail in one drawer
+      zh: 订单详情集中在侧栏
+    body:
+      en: >-
+        Pickup and drop-off, flight number, passengers, luggage, baby seats, vehicle and price, with
+        call, WhatsApp and Waze links one tap away.
+      zh: 上车与下车地点、航班号、乘客人数、行李、儿童座椅、车辆与价格都在这里，一键就能打电话、发 WhatsApp 或开 Waze。
+    image: /images/work/chengyo-garage/drawer.webp
+  - title:
+      en: A driver app for the day ahead
+      zh: 司机的当日行程 App
+    body:
+      en: >-
+        Drivers see today and this week with the next job first, move a job from on the way to picked
+        up to completed in one tap, upload payment slips, and apply for claims and leave.
+      zh: 司机先看到下一单，再看今天与本周的行程；出发、已接到、已完成都是一键更新，还能上传付款凭证、申请报销与请假。
+    image: /images/work/chengyo-garage/driver.webp
+    mobile: true
+  - title:
+      en: Fleet renewals before they lapse
+      zh: 车队续期，到期前就提醒
+    body:
+      en: >-
+        Road tax, insurance, Puspakom and service dates for each vehicle, with a due-for-renewal list at
+        30 days or 1,000 km, and each vehicle's expenses with receipts.
+      zh: 每辆车的路税、保险、Puspakom 与保养日期一目了然，30 天内或 1,000 公里内到期的项目会列入续期清单，每辆车的开销也附有收据。
+    image: /images/work/chengyo-garage/vehicles.webp
+  - title:
+      en: Revenue, costs and driver pay
+      zh: 营收、成本与司机薪资
+    body:
+      en: >-
+        Monthly revenue, costs and net against last month, revenue by service, and driver pay worked out
+        as base salary plus commission on completed jobs. Every report exports to CSV.
+      zh: 每月营收、成本与净额，并与上月比较；按服务类别看营收；司机薪资按底薪加已完成订单的佣金计算。所有报表都能导出 CSV。
+    image: /images/work/chengyo-garage/finance.webp
+  - title:
+      en: A website that books into the calendar
+      zh: 预约直接进入行程表的网站
+    body:
+      en: >-
+        English and Chinese pages for day tours, travel guides and booking. A booking request lands on
+        the calendar as a pending job, and the office edits the site's content from the admin.
+      zh: 网站有中英文的一日游、旅游指南与预约页面。客人提交预约后，会在行程表上成为待处理订单；网站内容由办公室在后台自行编辑。
+    image: /images/work/chengyo-garage/site.webp
+results:
+  en:
+    - Dispatch, driver updates and website bookings meet on one calendar.
+    - Drivers report job status, payment slips, claims and leave from their phone.
+    - Vehicle renewals show up before they're due.
+  zh:
+    - 派车、司机回报与网站预约都汇集在同一个行程表上。
+    - 司机用手机回报行程状态、付款凭证、报销与请假。
+    - 车辆续期在到期前就会出现在清单上。
+notes:
+  en:
+    - Vehicle rental isn't built yet. It's planned for a later phase.
+    - Booking requests from the website are rate-limited and filtered for spam.
+    - The money logic has tests, covering week boundaries in KL time, conflicts, renewals and driver pay.
+  zh:
+    - 租车功能尚未开发，计划在后续阶段推出。
+    - 网站预约有频率限制与垃圾讯息过滤。
+    - 金额相关的逻辑都有测试，涵盖吉隆坡时区的周界、排班冲突、续期与司机薪资。

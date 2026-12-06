@@ -37,7 +37,7 @@ const {
 	title,
 	absoluteTitle = false,
 	description = METADATA.description,
-	image = "/og_image.png",
+	image = locale === "zh" ? "/og_image_zh.png" : "/og_image.png",
 	ogType = "website",
 	canonical = localizedPath(locale, path),
 	alternates = true,

@@ -7,6 +7,7 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"check": "astro check",
+		"og": "bun scripts/og.ts",
 		"format": "biome check",
 		"format:fix": "biome check --fix"
 	},

@@ -1,0 +1,95 @@
+# Facts: tcgkl-web, tcgkl-internal, tcgkl-app-video-processor (docs, decision logs, git authorship).
+# Team build: claim only Teo's parts (merch store, payment/webhook work, finance + HR portals, video worker).
+# Platform numbers approved by Teo (2026-12-06) as rounded figures only: docs/wrapped-2026 verified-counts, event-day-load-test.
+role:
+  en: "One of the engineers on the platform team. My parts: the merch store, payment work, the finance and HR portals and the video worker."
+  zh: 平台团队的工程师之一。我负责的部分：周边商店、支付相关功能、财务与人事系统，以及视频处理服务。
+client:
+  en: >-
+    TCGKL runs trading card game events in Kuala Lumpur: artist signing sessions, tournaments and a
+    vendor hall. TCGKL Convention 2026 ran at KLCC from 6 to 8 November, alongside events like Card
+    Mania, KLAE and Yokai Tales.
+  zh: TCGKL 在吉隆坡举办集换式卡牌活动，包括画师签名会、比赛与摊商展区。TCGKL Convention 2026 于 11 月 6 日至 8 日在 KLCC 举行，另有 Card Mania、KLAE、Yokai Tales 等活动。
+problem:
+  en:
+    - >-
+      A convention platform carries a lot at once: signing-slot bookings, entry passes, vendor booths,
+      auctions and a stamp rally, all peaking on show day.
+    - >-
+      Behind the events, the office still ran by hand. Payroll was fully manual, there was no leave
+      system, and spending approvals went through WhatsApp and email.
+  zh:
+    - 一个展会平台要同时扛很多事：签名时段预约、入场通行证、摊位、拍卖与集章活动，全都在展会当天达到高峰。
+    - 活动背后，办公室仍靠人手运作：薪资全手动计算，没有请假系统，支出审批靠 WhatsApp 和电邮。
+built:
+  en: TCGKL's platform is built by a small team. These are the parts I worked on, and what the rest of the platform does around them.
+  zh: TCGKL 的平台由一个小团队开发。以下是我负责的部分，以及平台其他部分的功能。
+features:
+  - title:
+      en: The Kokoro Says YES merch store
+      zh: Kokoro Says YES 周边商店
+    body:
+      en: >-
+        Merch from Kokoro Card Fest, Card Mania, KLAE, Yokai Tales and TCGKL 2026, sold as bundles with
+        its own checkout and an admin to run it. Merch keeps selling after each show, and the year-end
+        sale runs on it.
+      zh: Kokoro Card Fest、Card Mania、KLAE、Yokai Tales 与 TCGKL 2026 的周边以套装形式出售，有独立的结账流程与管理后台。展会结束后周边照样能卖，年终特卖也在这里进行。
+    image: /images/work/tcgkl/merch.webp
+  - title:
+      en: Event pages and payments
+      zh: 活动页面与支付
+    body:
+      en: >-
+        Event pages carry the dates, venue, artists and ticket options. On the payment side I worked on
+        the webhooks, which check every amount on the server and ignore duplicate deliveries before a
+        booking counts.
+      zh: 活动页面列出日期、场地、画师与票种。支付方面，我负责 webhook：每笔金额都在服务器端核对，重复的通知会被忽略，确认无误后预约才算成立。
+    image: /images/work/tcgkl/convention.webp
+  - title:
+      en: Finance and HR portals
+      zh: 财务与人事系统
+    body:
+      en: >-
+        I built finance.tcgkl.com and hr.tcgkl.com on top of an open-source accounting system. HR covers
+        employees, leave set to Employment Act minimums, payroll with EPF, SOCSO, EIS and PCB, payslips
+        and EA forms. A pay run needs HR and then Finance to approve it before it posts to the ledger,
+        and daily sales sync in from Stripe and the event platform. Finance is live; HR is built and
+        waiting on rollout.
+      zh: >-
+        我在一套开源会计系统之上开发了 finance.tcgkl.com 与 hr.tcgkl.com。人事系统涵盖员工资料、符合劳工法令最低标准的假期、含 EPF、SOCSO、EIS 与 PCB 的薪资计算、工资单与 EA 表格。每次发薪须先经人事、再经财务批准，才会记入总账；每日销售额会从 Stripe 与活动平台自动同步。财务系统已上线，人事系统已完成、等待推出。
+  - title:
+      en: A video worker for the app
+      zh: App 的视频处理服务
+    body:
+      en: >-
+        Video posts from the TCGKL app go to a separate worker that adds overlays and voiceover,
+        encodes streaming video and uploads it, so heavy processing never slows the main app.
+      zh: TCGKL App 上的视频贴文交给独立的处理服务：加上叠图与配音、转成串流格式后上传，繁重的处理工作不会拖慢主程序。
+  - title:
+      en: The wider platform
+      zh: 平台的其他部分
+    body:
+      en: >-
+        Around those parts, the team's platform runs signing-slot booking with 15-minute holds, QR entry
+        passes, booth sales for vendors, auctions with anti-sniping and a stamp rally across vendor
+        booths, in English, Chinese and Malay.
+      zh: 在这些之外，团队的平台还提供签名时段预约（保留 15 分钟）、QR 入场通行证、摊位销售、防最后一秒抢标的拍卖，以及跨摊位的集章活动，支持英文、中文与马来文。
+    image: /images/work/tcgkl/stamp.webp
+results:
+  en:
+    - Event merch sells online year-round through its own store and checkout.
+    - Every payment is checked on the server before a booking or order counts.
+    - Payroll, leave and spending requests move off manual work and chat approvals as the HR portal rolls out.
+    - "Across the platform in 2026: 10k+ entry places booked, 6k+ QR passes scanned at the door, and 250k+ requests in convention week with zero errors."
+  zh:
+    - 活动周边通过独立的商店与结账流程全年在线销售。
+    - 每笔付款都先在服务器端核对，确认后预约或订单才成立。
+    - 随着人事系统推出，薪资、请假与支出申请不再依赖人手和聊天审批。
+    - 2026 年整个平台：超过 1 万个入场名额被预订，超过 6 千张 QR 通行证在门口扫描，展会周超过 25 万次请求零错误。
+notes:
+  en:
+    - A pay run needs two approvers, and HR personal data sits in its own database.
+    - Video processing runs outside the main app, so a burst of uploads can't slow ticket sales.
+  zh:
+    - 每次发薪需两人批准，人事个资存放在独立的数据库。
+    - 视频处理在主程序之外运行，大量上传也不会拖慢售票。

@@ -1,0 +1,48 @@
+# No repo here: facts from PROJECT_LIST, the live site and Teo (2026-12-06): he built the site, including the
+# shop and services section, and runs its deployment. Nyx now reworks content and UI with her own AI agent,
+# so live screenshots no longer show only his design; keep to the home shot.
+role:
+  en: Built the website and run its deployment
+  zh: 开发网站并负责部署
+client:
+  en: N1X Space is the studio of interior designer Nyx Zhu, working across interior architecture and design.
+  zh: N1X Space 是室内设计师 Nyx Zhu 的工作室，业务涵盖室内建筑与设计。
+problem:
+  en:
+    - Her work was spread across social posts, with no permanent home for full project stories.
+    - She also wanted to keep changing the site herself as the studio grew, without hiring a developer for every edit.
+  zh:
+    - 她的作品散落在社交贴文里，没有一个能完整讲述项目的固定平台。
+    - 她也希望工作室成长时能自己持续修改网站，而不是每次改动都要请工程师。
+built:
+  en: A fast, image-first site with a shop and a services section, built as a foundation she can keep extending.
+  zh: 一个加载迅速、以图片为主的网站，包含商店与服务介绍，并作为她能持续扩展的基础打造。
+features:
+  - title:
+      en: An image-first home for the work
+      zh: 以图片为主的作品展示
+    body:
+      en: The homepage opens on the studio's line, "create feel exist", and each project gets a full page of photography instead of a single post.
+      zh: 首页以工作室的标语「create feel exist」开场，每个项目都有一整页的照片，而不再只是一则贴文。
+    image: /images/work/n1x-space/home.webp
+  - title:
+      en: A shop and a services section
+      zh: 商店与服务介绍
+    body:
+      en: Furniture is sold through a shop on the same site, and a services section explains what the studio takes on.
+      zh: 家具通过同一个网站上的商店出售，服务页面则说明工作室承接哪些项目。
+  - title:
+      en: A foundation she builds on
+      zh: 她自己继续搭建的基础
+    body:
+      en: >-
+        The site is structured so it can be changed safely. Nyx now reworks its content and design
+        herself with her own AI agent, and I run the deployment so every change goes live the same way.
+      zh: 网站的结构让修改不容易出错。Nyx 现在用自己的 AI 助手改写内容与设计，部署由我负责，每次改动都以同样的流程上线。
+results:
+  en:
+    - A permanent home for full project stories, plus a shop and a services section.
+    - Nyx changes content and design herself, on a foundation that keeps working as she does.
+  zh:
+    - 一个能完整呈现项目的固定平台，另有商店与服务介绍。
+    - Nyx 自己修改内容与设计，网站基础依然稳定运作。

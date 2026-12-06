@@ -1,0 +1,103 @@
+# Facts: hercules-factory-booking repo (CLAUDE.md, docs/implementation-plan-turso-r2-cms.md, import scripts).
+# The member portal and online booking were built, then removed at the gym's request (Aug 2026): don't claim them.
+role:
+  en: Built the website and the admin system
+  zh: 开发官网与后台管理系统
+client:
+  en: >-
+    Hercules Factory is a Muay Thai gym in Taman Connaught, Cheras, where I also train. It runs
+    group classes for beginners, fitness and fighters, a Sunday kids class, and personal training
+    by appointment. Trial classes are booked over WhatsApp.
+  zh: >-
+    Hercules Factory 是位于蕉赖康乐花园（Taman Connaught）的泰拳馆，我自己也在这里训练。拳馆开设初学者、健身与拳手团体课、周日儿童班，以及预约制私人教练课。体验课通过 WhatsApp 预约。
+problem:
+  en:
+    - >-
+      The money side of the gym lived in three places. Invoices were made in InvoiceHome, income and
+      expenses went into a hand-kept daily book, and an Excel file pulled it together at month end.
+      Every paid invoice had to be keyed in again as income.
+    - >-
+      Packages added another layer. Unlimited, 10-class, PT and kids packages each expire on their own
+      date, and class credits have to be counted against attendance.
+  zh:
+    - >-
+      拳馆的账务分散在三个地方：发票用 InvoiceHome 开，收支记在手写的每日账本里，月底再用 Excel 汇总。每张已付款的发票，都得再当作收入重新输入一次。
+    - 配套又多一层：无限次、10 堂、私教和儿童配套各有到期日，堂数还要按出席来扣。
+built:
+  en: >-
+    The gym wanted a tool the owner could run from a tablet at the front desk, and a website that
+    sends people to WhatsApp. Early versions also had a member portal and online booking. The gym
+    asked me to take them out, and enquiries stay on WhatsApp.
+  zh: >-
+    拳馆要的是：老板在柜台用平板就能操作的管理工具，加上一个把客人导向 WhatsApp 的网站。早期版本还有会员入口和线上预约，后来应拳馆要求移除，咨询继续留在 WhatsApp。
+features:
+  - title:
+      en: Invoices that book their own income
+      zh: 发票一付款，收入自动入账
+    body:
+      en: >-
+        Invoices are made on one screen with a live preview, and a walk-in can be added as a new
+        customer without leaving it. The invoice goes out as a WhatsApp link to a page stamped Paid,
+        Unpaid or Void. Marking it paid records the income in the daily book, so nothing is typed twice.
+      zh: >-
+        在同一个画面开发票，旁边实时预览；临时上门的客人也能直接新增为顾客。发票以 WhatsApp 链接发出，客人打开会看到「已付款／未付款／作废」印章。标记已付款后，收入自动记入每日账本，不必再输入第二次。
+  - title:
+      en: Packages counted on attendance
+      zh: 按出席扣堂数
+    body:
+      en: >-
+        Each customer has one page with their packages, invoices and attendance. Credits come off only
+        when a member is marked present, an expired package blocks check-in, and the dashboard lists
+        who is running low.
+      zh: 每位顾客一个页面，配套、发票与出席记录都在里面。只有标记出席才扣堂数，配套过期就无法签到，仪表板会列出堂数快用完的顾客。
+  - title:
+      en: A daily book that keeps the Excel habits
+      zh: 沿用 Excel 习惯的每日账本
+    body:
+      en: >-
+        Income and expenses go into one daily book with categories the owner can rename, a monthly
+        summary and CSV export, so the old spreadsheet can still be used to check the numbers.
+      zh: 收支记在同一本每日账里，类别可以自行改名，有月结汇总，也能导出 CSV，方便继续和旧的 Excel 对账。
+  - title:
+      en: A Chinese-first website the gym edits itself
+      zh: 拳馆自己就能更新的中文优先网站
+    body:
+      en: >-
+        The site opens in Chinese, with English at /en. Classes, prices, promotions, the gallery and
+        the FAQ are edited from the admin in both languages, and every trial button opens WhatsApp.
+        Four landing pages cover searches like Muay Thai in Cheras and kids Muay Thai in KL.
+      zh: >-
+        网站默认中文，英文版在 /en。课程、价格、优惠、相册与常见问题都在后台以双语编辑，每个体验课按钮都直接打开 WhatsApp。另有四个落地页，对应「蕉赖泰拳」「吉隆坡儿童泰拳」等搜索。
+    image: /images/work/hercules-factory/site.webp
+  - title:
+      en: Classes and prices on the page
+      zh: 课程与价格直接写在网页上
+    body:
+      en: >-
+        Group classes, the kids class and PT each have their own card, and the trial, monthly
+        unlimited, 10-class and single-class prices sit on the homepage. When a price changes, the
+        owner updates it in the admin.
+      zh: 团体课、儿童班和私教各有一张卡片，体验课、无限次月票、10 堂配套与单堂价格都放在首页。价格调整时，老板在后台改一下就好。
+    image: /images/work/hercules-factory/pricing.webp
+results:
+  en:
+    - 567 paid invoices moved over from InvoiceHome, along with the daily book and the customer list.
+    - Income is entered once. Paying an invoice books it.
+    - The owner runs invoices, packages and check-ins from a tablet at the front desk.
+    - The website is in Chinese and English, with landing pages for local Muay Thai searches.
+  zh:
+    - 从 InvoiceHome 迁入 567 张已付款发票，连同每日账本与顾客名单。
+    - 收入只输入一次，发票付款即自动入账。
+    - 老板在柜台用平板处理发票、配套与签到。
+    - 网站中英双语，并有针对本地泰拳搜索的落地页。
+notes:
+  en:
+    - Money is stored in whole sen, so totals never drift from rounding.
+    - >-
+      There is no payment gateway. Customers pay by cash, bank transfer, Touch 'n Go or card, and the
+      method is recorded on the invoice.
+    - A class can't be overbooked, and a double tap can't record the same payment twice.
+  zh:
+    - 金额以「仙」为单位整数储存，合计不会因四舍五入而出现误差。
+    - 没有接线上支付。客人用现金、银行转账、Touch 'n Go 或刷卡付款，付款方式记在发票上。
+    - 课程不会超额，重复点击也不会把同一笔付款记两次。

@@ -1,0 +1,28 @@
+# No repo or public site to source from: kept to what PROJECT_LIST already states.
+# Teo (2026-12-06): F&B business, the system is for their internal stock. Still unknown: outlets, screenshots, stack (React + Golang vs Next.js).
+role:
+  en: Built the inventory system
+  zh: 开发库存管理系统
+client:
+  en: HaiKahLang is a local F&B business in Malaysia. I built the system its team uses to manage internal stock.
+  zh: HaiKahLang 是马来西亚的本地餐饮企业。我为他们开发了团队内部用来管理库存的系统。
+problem:
+  en:
+    - Stock levels and purchasing were kept in spreadsheets that were already out of date by the time they were shared.
+  zh:
+    - 库存与采购都记在 Excel 里，文件一发出去就已经过时。
+built:
+  en: A live inventory system with one stock record that every part of the business reads from.
+  zh: 一套实时库存系统，整个企业都读取同一份库存记录。
+features:
+  - title:
+      en: One stock record
+      zh: 一份库存记录
+    body:
+      en: Goods in and goods out are recorded against the same live record, so the stock count is current whenever someone looks.
+      zh: 进货与出货都记在同一份实时记录上，任何时候查看，库存数字都是最新的。
+results:
+  en:
+    - One stock record replaces the spreadsheets, updated as goods move.
+  zh:
+    - 一份随货品进出即时更新的库存记录，取代了原本的 Excel。

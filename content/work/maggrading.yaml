@@ -1,0 +1,96 @@
+# Facts: maggrading repo (PRODUCT.md, CONTEXT.md, docs/decisions.md, MAG_GRADING_STANDARDS.md).
+# Banned by the client (2026-09-23): any turnaround or insurance claim. Cards are graded in-region, not "in Malaysia".
+# Orders: 162 by 2026-09-28 (decisions.md), shown as 150+. Certificate count (496) left out: most are internal test grades.
+# Team build: claim only Teo's parts (staff grading app, mobile app, autograph grading).
+role:
+  en: "One of two engineers. My parts: the staff grading app, the mobile app (in beta) and autograph grading."
+  zh: 两位工程师之一。我负责：员工评级系统、手机 App（测试中）与签名卡评级。
+client:
+  en: >-
+    MagGrading (MAG) grades Pokémon, Magic: The Gathering, One Piece and Disney Lorcana cards for
+    collectors in Malaysia and Southeast Asia. Human graders score centering, corners, edges and
+    surface on a whole-number 1 to 10 scale, and the published standard explains exactly how.
+  zh: MagGrading（MAG）为马来西亚与东南亚的收藏家评级宝可梦、万智牌、海贼王与迪士尼 Lorcana 卡牌。评级员以人工为居中、边角、边缘与表面打分，采用 1 至 10 的整数分级，评分方式在公开标准里写得清清楚楚。
+problem:
+  en:
+    - >-
+      A grading company sells trust. A collector hands over a card and needs to follow it, get a grade
+      they can check against a published standard, and prove that grade to a buyer years later.
+    - >-
+      Two earlier attempts fell short. An ERPNext setup never shipped, and an AI grading vendor was
+      dropped because its grades drifted too far from the human graders.
+  zh:
+    - 评级公司卖的是信任。收藏家把卡交出去之后，需要能追踪进度、拿到一个可以对照公开标准检验的分数，并且在多年后仍能向买家证明这个分数。
+    - 之前两次尝试都没成功：一套 ERPNext 系统始终没上线；一家 AI 评级供应商也因评分与人工评级员差距太大而被停用。
+built:
+  en: One system from submission to slab, with a public page behind every certificate.
+  zh: 从送评到封壳一套系统完成，每张证书背后都有一个公开页面。
+features:
+  - title:
+      en: Submit online, at the booth or through a dealer
+      zh: 线上、摊位或经销商送评
+    body:
+      en: >-
+        Collectors submit and pay online, at a walk-in booth by cash, payment link or card terminal,
+        or through an authorised dealer, then follow each order on a status timeline. Every card is one
+        flat price: RM79 plus a 4% platform fee shown as its own line.
+      zh: 收藏家可以线上送评付款、到摊位以现金、付款链接或刷卡机付款，或交给授权经销商，之后按时间轴追踪每张订单。每张卡统一价格：RM79，加上单独列出的 4% 平台费。
+    image: /images/work/maggrading/home.webp
+  - title:
+      en: A standard anyone can read
+      zh: 人人看得懂的评级标准
+    body:
+      en: >-
+        The grading standards page explains the 1 to 10 scale, the four subgrades and how they combine
+        into the final grade, so a collector can check a card against it before sending it in.
+      zh: 评级标准页说明 1 至 10 分的分级、四项分项分数，以及如何合成最终分数，收藏家送评前就能先自己对照。
+    image: /images/work/maggrading/standards.webp
+  - title:
+      en: The grading station
+      zh: 评级工作站
+    body:
+      en: >-
+        Graders enter four subgrades per card at the station, and a second person reviews every grade
+        before a certificate number is assigned. Encasing, laser-engraved labels and slab photos
+        follow, each step signed off by a named operator.
+      zh: 评级员在工作站为每张卡输入四项分数，每个分数都要经第二人复核，才会分配证书编号。接着是封壳、激光雕刻标签与拍摄卡砖照片，每一步都由具名的操作员签核。
+    image: /images/work/maggrading/station.webp
+  - title:
+      en: A certificate behind every QR code
+      zh: 每个 QR 码背后都有证书
+    body:
+      en: >-
+        Each slab's QR code opens a public certificate page. Certificate numbers are sequential and
+        never reused, and a voided certificate still opens, marked VOIDED, so a buyer never lands on a
+        missing page.
+      zh: 扫描卡砖上的 QR 码就能打开公开证书页。证书编号按顺序发放、永不重复使用；作废的证书依然打得开，并标示 VOIDED，买家不会遇到查无此页的情况。
+    image: /images/work/maggrading/verify.webp
+  - title:
+      en: Population report and sale history
+      zh: 数量报告与成交记录
+    body:
+      en: >-
+        A public population report counts every MAG grade by game, set and card. Certificate pages show
+        eBay sale history, with optional alerts when a graded card is listed.
+      zh: 公开的数量报告按游戏、系列与卡牌统计每一个 MAG 分数。证书页显示 eBay 成交记录，也可以订阅该卡上架时的通知。
+    image: /images/work/maggrading/pop.webp
+results:
+  en:
+    - Every graded card has a public certificate a buyer can check by scanning the slab.
+    - Collectors submit online, at the booth or through a dealer, and track every order the same way.
+    - Every grade gets a second reviewer before a certificate is issued.
+    - 150+ orders in the first two months after the August launch.
+  zh:
+    - 每张评级卡都有公开证书，买家扫描卡砖即可查证。
+    - 无论线上、摊位还是经销商送评，都用同一种方式追踪订单。
+    - 每个分数都经第二人复核后才发出证书。
+    - 八月上线后的头两个月，就收到超过 150 张订单。
+notes:
+  en:
+    - Grading is human only. The AI vendor was removed because its results deviated too far from the human graders.
+    - A refund or a lost payment dispute voids the certificate automatically.
+    - Staff sign in with a password and an authenticator-app code.
+  zh:
+    - 评级只由人工完成；AI 供应商因结果偏差太大已被移除。
+    - 一旦退款或付款争议败诉，证书会自动作废。
+    - 员工登录需要密码加上验证器 App 的动态码。

@@ -114,29 +114,30 @@ export const PROJECT_LIST: {
 			slug: "hercules-factory",
 			sector: "Fitness",
 			sector_zh: "健身",
-			headline: "Class booking and membership system for a Muay Thai gym",
-			headline_zh: "泰拳馆课程预约与会员管理系统",
+			headline:
+				"Invoices, packages and a bilingual website for a Muay Thai gym",
+			headline_zh: "泰拳馆的发票、配套管理与双语网站",
 			description:
-				"How a Muay Thai gym in Malaysia moved class bookings off a WhatsApp group and paper package records onto a booking system members use from their phone.",
+				"A Muay Thai gym in Cheras moved invoices, packages and its daily income book onto one tablet admin, with a Chinese-first website that sends trials to WhatsApp.",
 			description_zh:
-				"马来西亚一家泰拳馆如何把课程预约从 WhatsApp 群和纸本配套记录，搬到学员用手机就能操作的预约系统。",
+				"蕉赖一家泰拳馆把发票、配套与每日收支账本搬进同一套平板后台，再配上中文优先、把体验课导向 WhatsApp 的网站。",
 			imageUrl: "/images/hercules.webp",
 			alt: "hercules-factory",
 			summary:
-				"Class booking and membership system for a Muay Thai gym — members book their slot online, coaches see who is coming, and the front desk tracks packages and attendance in one place",
+				"Front-desk admin and bilingual website for a Muay Thai gym in Cheras: invoices sent over WhatsApp, packages counted on attendance, a daily income book, and a Chinese-first site the gym edits itself",
 			summary_zh:
-				"泰拳馆的课程预约与会员管理系统 —— 学员线上订位，教练随时看到出席名单，柜台在同一个系统里管理配套与到课记录。",
+				"为蕉赖一家泰拳馆打造的柜台后台与双语网站：WhatsApp 发送发票、按出席扣堂数的配套、每日收支账本，以及拳馆自己就能更新的中文优先网站。",
 			problem:
-				"The gym I train at had no booking system — class slots were claimed in a WhatsApp group, packages and remaining sessions were tracked on paper, and classes regularly ran over capacity or half empty.",
+				"Invoices were made in InvoiceHome, income went into a hand-kept daily book and an Excel file, and every paid invoice had to be keyed in again as income.",
 			problem_zh:
-				"我自己训练的拳馆没有预约系统 —— 课程名额靠 WhatsApp 群抢，配套和剩余堂数用纸本记录，常常出现超额或空堂的情况。",
+				"发票用 InvoiceHome 开，收入记在手写账本和 Excel 里，每张已付款的发票都得再输入一次当作收入。",
 			outcome:
-				"Members book and cancel from their phone against real class capacity, coaches get an accurate roster before each session, and package balances and attendance update themselves instead of being counted by hand.",
+				"The owner runs invoices, packages and check-ins from a tablet. Paying an invoice books the income, and 567 old invoices moved over from InvoiceHome.",
 			outcome_zh:
-				"学员用手机按真实名额预约与取消，教练课前就拿到准确名单，配套堂数与出席记录自动更新，不必再人工点算。",
+				"老板用平板处理发票、配套与签到；发票付款即自动入账，567 张旧发票已从 InvoiceHome 迁入。",
 			tagline:
-				"Class booking and memberships for a Muay Thai gym — off WhatsApp and paper.",
-			tagline_zh: "泰拳馆的课程预约与会员管理，告别 WhatsApp 与纸本记录。",
+				"Invoices, packages and a bilingual site for a Muay Thai gym, run from a tablet.",
+			tagline_zh: "泰拳馆的发票、配套与双语网站，用一台平板搞定。",
 			link: "https://hercules-factory.com",
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
 		},
@@ -252,28 +253,30 @@ export const PROJECT_LIST: {
 			slug: "tcgkl",
 			sector: "Events",
 			sector_zh: "活动",
-			headline: "Event and registration website for a trading card convention",
-			headline_zh: "集换式卡牌展会的活动与报名网站",
+			headline:
+				"Merch store, payments and back-office systems for a trading card convention",
+			headline_zh: "集换式卡牌展会的周边商店、支付与内部系统",
 			description:
-				"TCGKL, a trading card game convention in Malaysia, replaced Facebook posts and manual sign-up forms with one site for events, registration and community updates.",
+				"As one of the engineers on TCGKL's platform, I built its merch store, worked on payments, and built the finance and HR portals behind the events.",
 			description_zh:
-				"马来西亚集换式卡牌展会 TCGKL，用一个网站取代 Facebook 贴文和手动报名表，统一处理活动、报名与社群公告。",
+				"作为 TCGKL 平台团队的工程师之一，我开发了周边商店、参与支付功能，并打造活动背后的财务与人事系统。",
 			imageUrl: "/images/tcgkl.webp",
 			alt: "tcgkl",
 			summary:
-				"Malaysia's premier trading card game (TCG) convention and community platform, organizing major events for collectors and players of Pokémon, One Piece, Magic: The Gathering, and more",
+				"Platform work for TCGKL, a trading card game convention and community in Kuala Lumpur: the Kokoro Says YES merch store, payment webhooks, finance and HR portals, and a video worker for the app",
 			summary_zh:
-				"马来西亚首屈一指的集换式卡牌游戏（TCG）大会和社区平台，为宝可梦、海贼王、万智牌等收藏家和玩家组织大型活动。",
+				"为吉隆坡集换式卡牌展会与社群 TCGKL 参与平台开发：Kokoro Says YES 周边商店、支付 webhook、财务与人事系统，以及 App 的视频处理服务。",
 			problem:
-				"Event registration, vendor coordination and community updates ran through Facebook posts and manual sign-up forms.",
+				"Behind the events, payroll was fully manual, there was no leave system, and spending approvals went through WhatsApp and email.",
 			problem_zh:
-				"活动报名、摊位协调与社群公告全靠 Facebook 贴文和手动表格处理。",
+				"活动背后，薪资全手动计算，没有请假系统，支出审批靠 WhatsApp 和电邮。",
 			outcome:
-				"A single site for events, registration and community content, built to hold up under convention-day traffic.",
-			outcome_zh: "统一的活动、报名与社群内容网站，可承载展会当天的流量高峰。",
+				"Event merch sells year-round through its own store, payments are checked on the server, and finance runs on its own portal with HR next.",
+			outcome_zh:
+				"活动周边通过独立商店全年销售，付款在服务器端核对，财务已有专属系统，人事系统即将推出。",
 			tagline:
-				"Events, registration and community for a TCG convention, built for show-day traffic.",
-			tagline_zh: "TCG 展会的活动、报名与社群网站，扛得住展会当天的流量。",
+				"Merch store, payments and finance and HR portals for a TCG convention platform.",
+			tagline_zh: "为 TCG 展会平台开发周边商店、支付与财务人事系统。",
 			link: "https://www.tcgkl.com/",
 			tech: [
 				"React",
@@ -289,26 +292,27 @@ export const PROJECT_LIST: {
 			slug: "maggrading",
 			sector: "Collectibles",
 			sector_zh: "收藏品",
-			headline: "Card grading order system with QR-verified certificates",
-			headline_zh: "附可扫码验证证书的卡牌评级订单系统",
+			headline:
+				"Grading workflow and public certificates for a card grading service",
+			headline_zh: "卡牌评级服务的评级流程与公开证书",
 			description:
-				"MagGrading, a card grading service in Malaysia, moved from hand-tracked orders to a grading pipeline with QR-verified certificates and live order status.",
+				"MagGrading grades trading cards on a published 1–10 standard. Its platform runs submissions, the grading station and a public certificate for every slab.",
 			description_zh:
-				"马来西亚卡牌评级服务 MagGrading，从人工记录订单转为完整评级流程，提供可扫码验证的证书与实时订单进度。",
+				"MagGrading 按公开的 1 至 10 分标准评级卡牌，平台涵盖送评、评级工作站，以及每张卡砖的公开证书。",
 			imageUrl: "/images/maggrading.webp",
 			alt: "maggrading",
 			summary:
-				"Malaysia-based professional card grading service with human grading against one published standard, QR-verified certificates, and a 3-4 week turnaround, with no overseas shipping for Pokémon, One Piece, Digimon, sports and local cards",
+				"Platform for a Malaysian card grading service: online and walk-in submissions, a staff grading station with second-person review, and a public, QR-linked certificate for every slab",
 			summary_zh:
-				"马来西亚本地的专业卡牌评级服务，采用统一公开标准的人工评级，提供可扫码验证的证书，3-4 周出证，宝可梦、海贼王、数码宝贝、球星卡及本地卡牌均无需寄往海外。",
+				"为马来西亚卡牌评级服务打造的平台：线上与柜台送评、需第二人复核的员工评级工作站，以及每张卡砖都有、可扫码打开的公开证书。",
 			problem:
 				"Grading orders were tracked by hand, and customers had no way to verify a grade or find out where their cards were.",
 			problem_zh:
 				"评级订单靠人工记录，客户无法验证评级结果，也查不到卡牌进度。",
 			outcome:
-				"End-to-end grading pipeline with QR-verified certificates and customer-facing status, holding a 3-4 week turnaround.",
+				"Every grade gets a second reviewer, and every slab carries a QR code that opens its public certificate.",
 			outcome_zh:
-				"端到端评级流程，提供可扫码验证的证书与客户端进度查询，稳定维持 3-4 周出证。",
+				"每个分数都经第二人复核，每张卡砖都附有可打开公开证书的 QR 码。",
 			tagline:
 				"Card grading pipeline with QR-verified certificates and live order status.",
 			tagline_zh: "卡牌评级流程，附可扫码验证的证书与订单进度查询。",
@@ -320,29 +324,30 @@ export const PROJECT_LIST: {
 			slug: "aerograding",
 			sector: "Collectibles",
 			sector_zh: "收藏品",
-			headline: "Card submission and custody platform for overseas grading",
-			headline_zh: "代送海外评级的卡牌托管平台",
+			headline:
+				"Walk-in grading service with per-card tracking, billed in ringgit",
+			headline_zh: "按卡追踪、马币计价的卡牌送评服务",
 			description:
-				"AeroGrading sends Malaysian collectors' cards to PSA, CGC and Beckett. Its platform replaced manual intake records and WhatsApp chasing with tracked status.",
+				"AeroGrading sends Malaysian collectors' cards to PSA, CGC, Beckett, TAG and MAG. Every card is photographed at intake, priced in ringgit and tracked until collection.",
 			description_zh:
-				"AeroGrading 代马来西亚收藏家把卡牌送往 PSA、CGC 与 Beckett 评级，平台取代人工入库记录与 WhatsApp 追问，全程追踪进度。",
+				"AeroGrading 代马来西亚收藏家把卡牌送往 PSA、CGC、Beckett、TAG 与 MAG 评级，每张卡入库时拍照、以马币计价，并一路追踪到领取。",
 			imageUrl: "/images/aerograding.jpg",
 			alt: "aerograding",
 			summary:
-				"Malaysian card submission and custody platform that sends collectors' cards to PSA, CGC, Beckett or MAG, with intake photography, restoration quotes, ringgit pricing, and WhatsApp status tracking from intake to return",
+				"Walk-in card grading and restoration platform in Puchong that sends collectors' cards to PSA, CGC, Beckett, TAG or MAG, with intake photos, ringgit pricing, per-card tracking and WhatsApp updates",
 			summary_zh:
-				"马来西亚的卡牌代送与托管平台，代收藏家将卡牌送至 PSA、CGC、Beckett 或 MAG 评级，提供入库拍照存档、修复报价、马币定价，并通过 WhatsApp 全程跟踪从收件到寄回的每个环节。",
+				"蒲种的卡牌送评与修复平台，代收藏家把卡送往 PSA、CGC、Beckett、TAG 或 MAG，提供入库拍照、马币定价、逐卡追踪与 WhatsApp 通知。",
 			problem:
 				"Sending collectors' cards overseas to PSA, CGC or Beckett meant manual intake records, ad-hoc quotes and constant WhatsApp chasing for status.",
 			problem_zh:
 				"代送卡牌到 PSA、CGC 或 Beckett 时，入库记录靠人工、报价零散，客户又不断追问进度。",
 			outcome:
-				"Custody platform covering intake photography, restoration quotes, ringgit pricing and tracked status from intake to return.",
+				"Every card is photographed at intake, priced in ringgit and tracked on its own from the counter to the grader and back.",
 			outcome_zh:
-				"托管平台涵盖入库拍照、修复报价、马币定价，并全程追踪从收件到寄回的状态。",
+				"每张卡入库时拍照、以马币定价，并从柜台到评级公司再回来逐张追踪。",
 			tagline:
-				"Card custody and overseas submission with ringgit quotes and tracked status.",
-			tagline_zh: "卡牌代送与托管，马币报价，全程追踪进度。",
+				"Walk-in card grading with per-card tracking and ringgit pricing.",
+			tagline_zh: "柜台送评，逐卡追踪，马币计价。",
 			link: "https://aerograding.com/",
 			tech: ["React", "NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
 		},
@@ -380,24 +385,25 @@ export const PROJECT_LIST: {
 			slug: "n1x-space",
 			sector: "Design",
 			sector_zh: "设计",
-			headline: "Portfolio website for an interior designer",
-			headline_zh: "室内设计师作品集网站",
+			headline: "Portfolio and shop website for an interior designer",
+			headline_zh: "室内设计师的作品集与商店网站",
 			description:
-				"Interior designer Nyx Zhu's work was scattered across social posts. N1X Space gives every project a permanent, image-first home she can update herself.",
+				"Interior designer Nyx Zhu's work was scattered across social posts. N1X Space gives every project a permanent, image-first home, with a shop and a services section she now extends herself.",
 			description_zh:
-				"室内设计师 Nyx Zhu 的作品原本散落在社交贴文中，N1X Space 让每个项目都有一个以图片为主、可自行更新的固定展示平台。",
+				"室内设计师 Nyx Zhu 的作品原本散落在社交贴文中，N1X Space 让每个项目都有一个以图片为主的固定展示平台，另有商店与服务介绍，由她自己持续扩展。",
 			imageUrl: "/images/n1x-space.webp",
 			alt: "n1x_space",
 			summary:
-				"Personal portfolio for Nyx Zhu, a talented interior designer, showcasing her impressive projects and design philosophy",
-			summary_zh:
-				"才华横溢的室内设计师 Nyx Zhu 的个人作品集，展示了她令人印象深刻的项目和设计理念。",
+				"Portfolio site for N1X Space, the studio of interior designer Nyx Zhu",
+			summary_zh: "室内设计师 Nyx Zhu 的工作室 N1X Space 的作品集网站。",
 			problem:
 				"An interior designer's work was spread across social posts, with no permanent home for full project stories.",
 			problem_zh:
 				"室内设计师的作品散落在社交贴文里，没有一个完整呈现项目的固定平台。",
-			outcome: "A fast, image-first portfolio site she can update herself.",
-			outcome_zh: "以图片为主、加载迅速的作品集网站，她可以自行更新内容。",
+			outcome:
+				"A fast, image-first site with a shop, which she extends herself while I run the deployment.",
+			outcome_zh:
+				"以图片为主、加载迅速、附有商店的网站，由她自己扩展，部署由我负责。",
 			link: "https://n1x.space/",
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC"],
 		},
@@ -557,7 +563,13 @@ export const CASE_LIST = PROJECT_LIST["project.freelance"].filter(
 	(p) => p.slug && p.problem && p.outcome,
 );
 
-export const CLIENT_LIST: { name: string; logo: string; url?: string }[] = [
+// invert: a black-on-transparent mark that needs flipping in dark mode
+export const CLIENT_LIST: {
+	name: string;
+	logo: string;
+	url?: string;
+	invert?: boolean;
+}[] = [
 	{
 		name: "Hercules Factory",
 		logo: "/images/logo/hercules.png",
@@ -567,6 +579,12 @@ export const CLIENT_LIST: { name: string; logo: string; url?: string }[] = [
 		name: "Regal Global",
 		logo: "/images/logo/regal.png",
 		url: "https://regalglobal.com.my",
+	},
+	{
+		name: "Cheng Yo Garage",
+		logo: "/images/logo/chengyo.png",
+		url: "https://beta.chengyogarage.com",
+		invert: true,
 	},
 	{
 		name: "MagGrading",

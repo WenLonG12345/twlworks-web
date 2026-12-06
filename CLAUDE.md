@@ -9,6 +9,7 @@ bun install
 bun run dev         # astro dev — runs detached (Astro 7); prints the port, stop with `bunx astro dev stop`
 bun run build       # astro build → dist/ and .vercel/output/
 bun run check       # astro check (types, including .astro files); there is no test suite
+bun run og          # re-render the share images in public/ (og_image*.png, og/work/*.png); needs local Chrome
 bun run format      # biome check (lint + format, no writes)
 bun run format:fix  # biome check --fix  <-- run this before finishing any change
 ```
@@ -67,7 +68,7 @@ Pages ship HTML + CSS only. Interactivity is small vanilla `<script>` blocks ins
 
 ## SEO
 
-`METADATA.url` / `ORIGIN` in `src/constants/index.ts` is the single source of truth for the site origin (also `site` in `astro.config.mjs`). `<Layout>` emits title (template `%s | twlworks`, or `absoluteTitle`), description, canonical, hreflang, OG/Twitter, and the ProfessionalService JSON-LD; pages add their own JSON-LD via `slot="head"`. When adding a route, add it to `STATIC_ROUTES` in `src/pages/sitemap.xml.ts`. When adding a post, its `/blog/<slug>` 301 is generated automatically from `content/blog`. Case pages (`/work/<slug>`) come from `CASE_LIST` and reach the sitemap and `llms.txt` on their own: give a `PROJECT_LIST` entry a `slug`, `headline`, `description` and `sector` (plus `_zh`) to add one.
+`METADATA.url` / `ORIGIN` in `src/constants/index.ts` is the single source of truth for the site origin (also `site` in `astro.config.mjs`). `<Layout>` emits title (template `%s | twlworks`, or `absoluteTitle`), description, canonical, hreflang, OG/Twitter, and the ProfessionalService JSON-LD; pages add their own JSON-LD via `slot="head"`. When adding a route, add it to `STATIC_ROUTES` in `src/pages/sitemap.xml.ts`. When adding a post, its `/blog/<slug>` 301 is generated automatically from `content/blog`. Case pages (`/work/<slug>`) come from `CASE_LIST` and reach the sitemap and `llms.txt` on their own: give a `PROJECT_LIST` entry a `slug`, `headline`, `description` and `sector` (plus `_zh`) to add one, write `content/work/<slug>.yaml`, then run `bun run og` (add its screenshots to `SHOTS` in `scripts/og.ts`); the build fails without both.
 
 ## Known gotchas
 
