@@ -1,0 +1,125 @@
+---
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/Badge.astro";
+import Button from "@/components/Button.astro";
+import { SOCIAL_ICONS } from "@/components/social";
+import { SITE_CONFIG } from "@/constants";
+import { localeStaticPaths, useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { cn } from "@/utils/cn";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+// priority is the order; the first card is the one to take
+const channels = [
+	{
+		key: "whatsapp",
+		href: SITE_CONFIG.contact.whatsapp,
+		icon: "lucide:message-circle",
+		primary: true,
+	},
+	{
+		key: "call",
+		href: SITE_CONFIG.contact.booking,
+		icon: "lucide:phone",
+		primary: false,
+	},
+	{
+		key: "email",
+		href: `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(t("contact.email_subject"))}`,
+		icon: "lucide:mail",
+		primary: false,
+	},
+];
+---
+
+<Layout
+	locale={locale}
+	path="/contact"
+	title={t("contact.seo_title")}
+	description={t("contact.seo_description")}
+>
+	<div class="container py-16">
+		<div class="max-w-2xl">
+			<h1 class="text-3xl font-bold tracking-tight md:text-4xl wrap-anywhere">
+				{t("contact.title")}
+			</h1>
+			<p class="mt-4 text-lg leading-relaxed text-muted-foreground">{t("contact.lede")}</p>
+		</div>
+
+		<ol class="grid grid-cols-1 gap-5 mt-10 md:grid-cols-3">
+			{
+				channels.map((c, i) => (
+					<li
+						class={cn(
+							"flex flex-col p-6 border rounded-2xl bg-card",
+							c.primary ? "border-primary/50 shadow-lg" : "border-border",
+						)}
+					>
+						<div class="flex items-center justify-between">
+							<span
+								class={cn(
+									"flex items-center justify-center size-10 rounded-xl",
+									c.primary ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary",
+								)}
+							>
+								<Icon name={c.icon} size={20} />
+							</span>
+							{c.primary ? (
+								<Badge>{t("contact.channels.whatsapp.short")}</Badge>
+							) : (
+								<span class="text-xs font-semibold tabular-nums text-muted-foreground">
+									{String(i + 1).padStart(2, "0")}
+								</span>
+							)}
+						</div>
+						<h2 class="mt-5 text-xl font-semibold">{t(`contact.channels.${c.key}.title`)}</h2>
+						{!c.primary && (
+							<p class="mt-0.5 text-sm text-muted-foreground">
+								{t(`contact.channels.${c.key}.short`)}
+							</p>
+						)}
+						<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+							{t(`contact.channels.${c.key}.description`)}
+						</p>
+						<Button variant={c.primary ? "default" : "outline"} class="mt-6 font-semibold" href={c.href}>
+							{t(`contact.channels.${c.key}.cta`)}
+						</Button>
+					</li>
+				))
+			}
+		</ol>
+
+		<div class="mt-12">
+			<p class="mb-3 text-xs font-medium tracking-wider uppercase text-muted-foreground">
+				{t("footer.connect")}
+			</p>
+			<div class="flex flex-wrap gap-2">
+				{
+					SITE_CONFIG.footer.accounts.map((acc) => {
+						const social = SOCIAL_ICONS[acc.name];
+						return (
+							social && (
+								<Button
+									variant="outline"
+									size="sm"
+									class={`gap-2 h-9 px-3 rounded-xl hover:border-primary/40 ${social.color}`}
+									href={acc.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={acc.name}
+								>
+									<Icon name={social.icon} size={15} />
+									<span class="text-xs font-medium text-foreground">{acc.name}</span>
+								</Button>
+							)
+						);
+					})
+				}
+			</div>
+		</div>
+	</div>
+</Layout>

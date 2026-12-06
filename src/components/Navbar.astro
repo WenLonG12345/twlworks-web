@@ -1,0 +1,162 @@
+---
+import { Icon } from "astro-icon/components";
+import { NAV_ITEM_LIST } from "@/constants";
+import { type Locale, localizedPath, useTranslations } from "@/i18n";
+import { cn } from "@/utils/cn";
+
+interface Props {
+	locale: Locale;
+	path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = useTranslations(locale);
+const current = path || "/";
+// two locales, so the switcher is a plain link to this page in the other one
+const other: Locale = locale === "en" ? "zh" : "en";
+const otherLabel = other === "en" ? "EN" : "中文";
+---
+
+<header
+	data-navbar
+	class="sticky top-4 z-40 w-[92%] md:w-[80%] lg:w-[75%] lg:max-w-(--breakpoint-xl) mx-auto overflow-hidden rounded-2xl border border-border/60 bg-background/80 backdrop-blur-md shadow-xs"
+>
+	<div class="flex items-center justify-between px-4 py-2.5">
+		<a href={localizedPath(locale, "")} class="flex items-center gap-2.5 shrink-0">
+			<!-- lockup is 660x200; light/dark variants swap with the theme class -->
+			<img src="/logo-light.svg" width="50" height="38" alt="twlworks" class="dark:hidden" />
+			<img
+				src="/logo-dark.svg"
+				width="50"
+				height="38"
+				alt="twlworks"
+				class="hidden dark:block"
+			/>
+		</a>
+
+		<nav class="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+			{
+				NAV_ITEM_LIST.map(({ href, label }) => {
+					const active = current === href;
+					return (
+						<a
+							href={localizedPath(locale, href === "/" ? "" : href)}
+							aria-current={active ? "page" : undefined}
+							class={cn(
+								"relative px-4 py-2 font-medium rounded-lg transition-colors duration-200",
+								active
+									? "text-primary"
+									: "text-foreground/60 hover:text-foreground hover:bg-muted/60",
+							)}
+						>
+							{t(label)}
+							{active && (
+								<span class="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-primary" />
+							)}
+						</a>
+					);
+				})
+			}
+		</nav>
+
+		<div class="flex items-center gap-0.5">
+			<button
+				type="button"
+				data-theme-toggle
+				aria-label="Toggle dark mode"
+				class="flex items-center justify-center rounded-md size-9 hover:bg-accent hover:text-accent-foreground transition-colors"
+			>
+				<Icon
+					name="lucide:moon"
+					size={18}
+					class="dark:hidden motion-safe:animate-in motion-safe:spin-in-90 motion-safe:zoom-in motion-safe:duration-200"
+				/>
+				<Icon
+					name="lucide:sun"
+					size={18}
+					class="hidden dark:block motion-safe:animate-in motion-safe:spin-in-90 motion-safe:zoom-in motion-safe:duration-200"
+				/>
+			</button>
+			<a
+				href={localizedPath(other, path)}
+				hreflang={other}
+				lang={other}
+				class="inline-flex items-center h-10 gap-2 px-4 text-sm font-medium transition-colors rounded-md bg-secondary text-secondary-foreground hover:bg-secondary/80"
+			>
+				<Icon name="lucide:languages" size={18} />
+				{otherLabel}
+			</a>
+
+			<button
+				type="button"
+				data-menu-toggle
+				aria-expanded="false"
+				aria-controls="mobile-nav"
+				aria-label="Open menu"
+				class="group flex items-center justify-center ml-1 rounded-md lg:hidden size-9 hover:bg-accent hover:text-accent-foreground"
+			>
+				<Icon name="lucide:menu" size={18} class="group-aria-expanded:hidden" />
+				<Icon name="lucide:x" size={18} class="hidden group-aria-expanded:block" />
+			</button>
+		</div>
+	</div>
+
+	<nav
+		id="mobile-nav"
+		hidden
+		class="border-t lg:hidden border-border/60 bg-background/95"
+		aria-label="Mobile navigation"
+	>
+		<ul class="flex flex-col gap-1 p-3">
+			{
+				NAV_ITEM_LIST.map(({ href, label }) => {
+					const active = current === href;
+					return (
+						<li>
+							<a
+								href={localizedPath(locale, href === "/" ? "" : href)}
+								aria-current={active ? "page" : undefined}
+								class={cn(
+									"flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-colors duration-200",
+									active
+										? "text-primary bg-primary/8"
+										: "text-foreground/70 hover:text-foreground hover:bg-muted/60",
+								)}
+							>
+								<span
+									class={cn(
+										"w-1.5 h-1.5 rounded-full shrink-0 transition-colors",
+										active ? "bg-primary" : "bg-border",
+									)}
+								/>
+								{t(label)}
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+		const dark = document.documentElement.classList.toggle("dark");
+		localStorage.setItem("theme", dark ? "dark" : "light");
+	});
+
+	const header = document.querySelector<HTMLElement>("[data-navbar]");
+	const toggle = header?.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+	const menu = document.getElementById("mobile-nav");
+	if (header && toggle && menu) {
+		const setOpen = (open: boolean) => {
+			menu.hidden = !open;
+			toggle.setAttribute("aria-expanded", String(open));
+			toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+		};
+		toggle.addEventListener("click", () => setOpen(Boolean(menu.hidden)));
+		document.addEventListener("mousedown", (e) => {
+			if (!header.contains(e.target as Node)) setOpen(false);
+		});
+	}
+</script>

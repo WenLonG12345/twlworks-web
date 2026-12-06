@@ -1,0 +1,221 @@
+---
+/* Hallmark · macrostructure: Bento Grid · tone: utilitarian · anchor hue: project primary (amber)
+ * genre: editorial · enrichment: none (real photo, tile-cropped)
+ * reveal: none — founder page; résumé detail lives on the engineering portfolio
+ */
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Button from "@/components/Button.astro";
+import { CAREER_LIST, ORIGIN, PROJECT_LIST, SITE_CONFIG } from "@/constants";
+import { localeStaticPaths, localizedPath, useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { asset } from "@/utils/image";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const [NOW] = CAREER_LIST;
+const PROJECT_COUNT = Object.values(PROJECT_LIST).flat().length;
+const YEARS = new Date().getFullYear() - 2019;
+const PROFILES = SITE_CONFIG.footer.accounts.filter((a) =>
+	a.url.startsWith("https://"),
+);
+const SOCIALS = PROFILES.map((a) => a.url);
+const profilePicture = asset("/images/profile_picture.webp");
+
+const personJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	"@id": `${ORIGIN}/about#person`,
+	name: "Teo Wen Long",
+	url: `${ORIGIN}/about`,
+	image: new URL(profilePicture.src, ORIGIN).href,
+	jobTitle: NOW.role,
+	worksFor: { "@type": "Organization", name: NOW.title, url: NOW.url },
+	email: SITE_CONFIG.contact.email,
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Kuala Lumpur",
+		addressCountry: "MY",
+	},
+	alumniOf: {
+		"@type": "CollegeOrUniversity",
+		name: "Universiti Teknologi Malaysia",
+	},
+	knowsAbout: ["React", "Next.js", "TypeScript", "Golang", "AWS"],
+	sameAs: [SITE_CONFIG.portfolio, ...SOCIALS],
+};
+
+const tile =
+	"min-w-0 rounded-2xl border border-border bg-card p-6 flex flex-col";
+const label =
+	"text-xs font-medium tracking-wide uppercase text-muted-foreground";
+const external = { target: "_blank", rel: "me noopener" };
+---
+
+<Layout
+	locale={locale}
+	path="/about"
+	title={t("about.seo_title")}
+	absoluteTitle
+	description={t("about.summary_career")}
+>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+		<!-- rel=me ties the profiles to this Person -->
+		{SOCIALS.map((href) => <link rel="me" href={href} />)}
+	</Fragment>
+
+	<div class="container py-16 md:py-24">
+		<div
+			class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[minmax(11rem,auto)]"
+		>
+			<!-- Identity · 2×2 -->
+			<div class={`${tile} sm:col-span-2 lg:row-span-2 gap-6`}>
+				<div class="flex items-start gap-5">
+					<Image
+						src={profilePicture}
+						alt="Teo Wen Long"
+						width={96}
+						height={96}
+						densities={[1, 2]}
+						loading="eager"
+						fetchpriority="high"
+						class="object-cover w-20 h-20 border shrink-0 rounded-xl border-border bg-muted sm:w-24 sm:h-24"
+					/>
+					<div class="min-w-0">
+						<h1
+							class="text-3xl font-bold leading-tight tracking-tight md:text-4xl wrap-anywhere"
+						>
+							Teo Wen Long
+						</h1>
+						<p class="mt-1 text-base font-medium text-primary">{t("about.role")}</p>
+						<p class="flex items-center gap-1.5 mt-1 text-sm text-muted-foreground">
+							<Icon name="lucide:map-pin" size={14} aria-hidden="true" />
+							{t("about.location")}
+						</p>
+					</div>
+				</div>
+
+				<p class="text-base leading-relaxed text-muted-foreground max-w-[58ch]">
+					{t("about.summary")}
+				</p>
+
+				<div class="flex flex-wrap gap-3 mt-auto">
+					<Button class="gap-2" href={SITE_CONFIG.contact.booking}>
+						<Icon name="lucide:phone" size={16} aria-hidden="true" />
+						{t("about.book_cta")}
+					</Button>
+					<Button variant="outline" class="gap-2" href={localizedPath(locale, "/services")}>
+						{t("about.services_cta")}
+						<Icon name="lucide:arrow-up-right" size={16} aria-hidden="true" />
+					</Button>
+				</div>
+			</div>
+
+			<!-- Day job · 1×1 — stated plainly, never hidden -->
+			<div class={`${tile} gap-4`}>
+				<span class={label}>{t("about.day_job")}</span>
+				<div class="flex items-center gap-3 mt-auto">
+					<Image
+						src={asset(NOW.logo)}
+						alt={NOW.alt}
+						width={40}
+						height={40}
+						densities={[1, 2]}
+						class="object-cover w-10 h-10 border rounded-lg shrink-0 border-border bg-muted"
+					/>
+					<div class="min-w-0">
+						<a
+							href={NOW.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-1 font-semibold leading-tight hover:text-primary group"
+						>
+							{NOW.title}
+							<Icon
+								name="lucide:arrow-up-right"
+								size={12}
+								aria-hidden="true"
+								class="transition-opacity opacity-0 group-hover:opacity-100"
+							/>
+						</a>
+						<p class="text-xs text-muted-foreground">{NOW.role}</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Numbers · 1×1 — derived from data, not typed -->
+			<div class={`${tile} gap-4`}>
+				<span class={label}>{t("about.record")}</span>
+				<dl class="grid grid-cols-2 gap-4 mt-auto">
+					<div class="flex flex-col-reverse">
+						<dt class="mt-1 text-xs text-muted-foreground">{t("about.years")}</dt>
+						<dd class="text-4xl font-bold leading-none tracking-tight tabular-nums">{YEARS}</dd>
+					</div>
+					<div class="flex flex-col-reverse">
+						<dt class="mt-1 text-xs text-muted-foreground">{t("about.projects")}</dt>
+						<dd class="text-4xl font-bold leading-none tracking-tight tabular-nums">
+							{PROJECT_COUNT}
+						</dd>
+					</div>
+				</dl>
+			</div>
+
+			<!-- Elsewhere · 2×1 -->
+			<div class={`${tile} sm:col-span-2 gap-3`}>
+				<span class={label}>{t("about.elsewhere")}</span>
+				<ul class="flex flex-wrap gap-x-5 gap-y-1.5 mt-auto">
+					{
+						[{ url: SITE_CONFIG.portfolio, name: t("about.portfolio") }, ...PROFILES].map((p) => (
+							<li>
+								<a
+									href={p.url}
+									{...external}
+									class="inline-flex items-center gap-1 text-sm font-medium hover:text-primary group"
+								>
+									{p.name}
+									<Icon
+										name="lucide:arrow-up-right"
+										size={12}
+										aria-hidden="true"
+										class="transition-opacity opacity-0 group-hover:opacity-100"
+									/>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+
+		<!-- Track record · one line per role; detail lives on the portfolio -->
+		<section class="max-w-3xl mx-auto mt-24">
+			<h2 class="mb-3 text-3xl font-bold md:text-4xl">{t("about.title_career")}</h2>
+			<p class="mb-8 text-base text-muted-foreground">{t("about.summary_career")}</p>
+			<ol class="border-t border-border">
+				{
+					CAREER_LIST.map((career) => (
+						<li class="flex items-center gap-4 py-4 border-b border-border">
+							<Image
+								src={asset(career.logo)}
+								alt={career.alt}
+								width={40}
+								height={40}
+								densities={[1, 2]}
+								class="object-cover w-10 h-10 border rounded-lg shrink-0 border-border bg-muted"
+							/>
+							<div class="flex-1 min-w-0">
+								<p class="font-semibold leading-tight">{career.title}</p>
+								<p class="text-sm text-muted-foreground">{career.role}</p>
+							</div>
+							<p class="text-sm text-muted-foreground shrink-0 tabular-nums">{career.period}</p>
+						</li>
+					))
+				}
+			</ol>
+		</section>
+	</div>
+</Layout>

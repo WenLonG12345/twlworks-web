@@ -1,0 +1,92 @@
+---
+import { Icon } from "astro-icon/components";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { PROJECT_LIST } from "@/constants";
+import { localeStaticPaths, useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const CATEGORY_ICON: Record<string, string> = {
+	"project.works": "lucide:briefcase",
+	"project.freelance": "lucide:code",
+	"project.opensource": "fa6-brands:github",
+};
+const categories = Object.entries(PROJECT_LIST);
+const id = (category: string) => category.replace(".", "-");
+---
+
+<Layout
+	locale={locale}
+	path="/work"
+	title={t("project.seo_title")}
+	description={t("project.page_description")}
+>
+	<section class="container py-16">
+		<div class="mb-10 text-center">
+			<div class="inline-flex items-center gap-2 mb-3">
+				<div class="w-8 h-px bg-primary/40"></div>
+				<span class="text-sm font-medium tracking-widest uppercase text-primary">
+					{t("project.badge")}
+				</span>
+				<div class="w-8 h-px bg-primary/40"></div>
+			</div>
+			<h1 class="text-3xl font-bold md:text-4xl">{t("project.title")}</h1>
+			<p class="max-w-2xl mx-auto mt-4 text-lg leading-relaxed text-muted-foreground">
+				{t("project.page_description")}
+			</p>
+		</div>
+
+		<!-- every panel is in the HTML (crawlable); src/scripts/tabs.ts only switches visibility -->
+		<div data-tabs class="w-full mx-auto lg:max-w-(--breakpoint-xl)">
+			<div class="flex justify-center mb-8">
+				<div
+					role="tablist"
+					class="inline-flex items-center justify-center h-auto gap-1 p-1 rounded-lg bg-muted text-muted-foreground"
+				>
+					{
+						categories.map(([category], i) => (
+							<button
+								type="button"
+								role="tab"
+								id={`tab-${id(category)}`}
+								aria-controls={`panel-${id(category)}`}
+								aria-selected={i === 0 ? "true" : "false"}
+								tabindex={i === 0 ? 0 : -1}
+								class="flex items-center gap-2 px-4 py-2 text-sm font-medium transition-all rounded-lg whitespace-nowrap focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-xs"
+							>
+								<Icon name={CATEGORY_ICON[category] ?? "lucide:briefcase"} />
+								{t(category)}
+							</button>
+						))
+					}
+				</div>
+			</div>
+
+			{
+				categories.map(([category, projects], i) => (
+					<div
+						role="tabpanel"
+						id={`panel-${id(category)}`}
+						aria-labelledby={`tab-${id(category)}`}
+						hidden={i !== 0}
+						class="mt-2"
+					>
+						<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+							{projects.map((project) => (
+								<ProjectCard project={project} locale={locale} />
+							))}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</section>
+</Layout>
+
+<script>
+	import "@/scripts/tabs";
+</script>

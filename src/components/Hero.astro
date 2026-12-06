@@ -1,0 +1,191 @@
+---
+/* Hallmark · macrostructure: Split Studio · tone: plain-spoken / austere · anchor hue: project primary (amber)
+ * hero: H2 split diptych 7/5 · right pane: deck of 3 real screenshots, front cycles to back every 4s
+ * (transform/opacity only, pauses on hover, off under reduced-motion) · proof strip: T4 stats + colour logo row
+ */
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { CLIENT_LIST, PROJECT_LIST, SITE_CONFIG } from "@/constants";
+import { type Locale, useTranslations } from "@/i18n";
+import { asset } from "@/utils/image";
+import Badge from "./Badge.astro";
+import Button from "./Button.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+
+// back to front; the front one is the platform the headline is about
+const STACK = ["TCGKL", "Hercules Factory Management System", "Regal Global"]
+	.map((name) => PROJECT_LIST["project.freelance"].find((p) => p.name === name))
+	.filter((p) => p !== undefined);
+// slot 0 = back, slot 2 = front; x/y are % of the card's own size
+const SLOTS = [
+	{ x: "0%", y: "0%", rotate: -4, scale: 0.92, opacity: 0.7, zIndex: 0 },
+	{ x: "16%", y: "40%", rotate: -2, scale: 0.96, opacity: 0.9, zIndex: 1 },
+	{ x: "32%", y: "80%", rotate: 0, scale: 1, opacity: 1, zIndex: 2 },
+];
+const slotStyle = (s: (typeof SLOTS)[number]) =>
+	`transform: translate(${s.x}, ${s.y}) scale(${s.scale}) rotate(${s.rotate}deg); opacity: ${s.opacity}; z-index: ${s.zIndex}`;
+// count only the written-up SME work — same filter as the home case grid
+const caseCount = PROJECT_LIST["project.freelance"].filter(
+	(p) => p.problem && p.outcome,
+).length;
+---
+
+<section class="container">
+	<div
+		class="grid grid-cols-1 gap-12 py-16 md:py-24 lg:grid-cols-[7fr_5fr] lg:gap-20 lg:items-center"
+	>
+		<!-- Left: the offer -->
+		<div class="min-w-0">
+			<div class="flex flex-wrap items-center gap-2 mb-6">
+				<Badge
+					variant="outline"
+					class="tracking-widest uppercase border-primary/25 bg-primary/10 text-primary"
+				>
+					twlworks
+				</Badge>
+				<Badge variant="outline" class="font-medium border-border bg-muted/60 text-muted-foreground">
+					{t("home.wordmark_tagline")}
+				</Badge>
+			</div>
+			<h1
+				class="text-4xl font-bold leading-[1.05] tracking-tight text-balance md:text-5xl xl:text-6xl wrap-anywhere"
+			>
+				{t("home.hero_2")}
+			</h1>
+			<p class="max-w-xl mt-6 text-lg leading-relaxed text-muted-foreground">
+				{t("home.hero_3")}
+			</p>
+
+			<div class="flex flex-wrap items-center gap-3 mt-8">
+				<Button size="lg" class="text-base font-semibold" href={SITE_CONFIG.contact.booking}>
+					<Icon name="lucide:phone" size={16} />
+					{t("home.book_call")}
+				</Button>
+				<Button variant="outline" size="lg" href={SITE_CONFIG.contact.whatsapp}>
+					<Icon name="lucide:message-circle" size={16} />
+					{t("home.whatsapp")}
+				</Button>
+			</div>
+
+			<Badge
+				variant="outline"
+				class="gap-2 mt-6 font-medium border-green-500/25 bg-green-500/10 text-green-700 dark:text-green-400"
+			>
+				<span class="rounded-full size-1.5 bg-green-500" aria-hidden="true"></span>
+				{t("home.available")}
+			</Badge>
+		</div>
+
+		<!-- Right: three real screenshots, back to front -->
+		<div class="min-w-0">
+			<div data-stack class="relative aspect-4/3">
+				{
+					STACK.map((project, i) => (
+						<figure
+							style={slotStyle(SLOTS[i])}
+							class="absolute top-0 left-0 w-[74%] overflow-hidden rounded-lg border border-border bg-muted aspect-video shadow-2xl shadow-black/15 cursor-pointer origin-bottom-left transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+						>
+							<Image
+								src={asset(project.imageUrl)}
+								alt={project.name}
+								widths={[480, 720, 960, 1280]}
+								sizes="(max-width: 1024px) 74vw, 32vw"
+								loading={i === STACK.length - 1 ? "eager" : "lazy"}
+								fetchpriority={i === STACK.length - 1 ? "high" : "auto"}
+								class="absolute inset-0 object-cover object-top w-full h-full"
+							/>
+						</figure>
+					))
+				}
+			</div>
+			<p class="mt-4 text-xs text-muted-foreground">
+				{t("home.trusted_by")} · {STACK.map((p) => p.name).join(" · ")}
+			</p>
+		</div>
+	</div>
+
+	<!-- Proof strip: numbers, sectors, logos -->
+	<div
+		class="grid grid-cols-2 gap-6 py-6 border-t border-b border-border lg:grid-cols-[auto_auto_auto_1fr] lg:items-center lg:gap-12"
+	>
+		<div>
+			<p class="text-2xl font-bold tabular-nums">{caseCount}</p>
+			<p class="text-xs text-muted-foreground">{t("home.fact_projects")}</p>
+		</div>
+		<div>
+			<p class="text-2xl font-bold tabular-nums">7+</p>
+			<p class="text-xs text-muted-foreground">{t("home.fact_years")}</p>
+		</div>
+		<p class="col-span-2 text-sm text-muted-foreground lg:col-span-1">{t("home.sectors")}</p>
+		<ul
+			class="flex flex-wrap items-center col-span-2 gap-x-8 gap-y-4 lg:col-span-1 lg:justify-end"
+		>
+			{
+				CLIENT_LIST.map((client) => {
+					const mark = (
+						<Image
+							src={asset(client.logo)}
+							alt={client.name}
+							height={28}
+							densities={[1, 2]}
+							class="object-contain w-auto h-7"
+						/>
+					);
+					return (
+						<li>
+							{client.url ? (
+								<a
+									href={client.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									title={client.name}
+									class="block rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+								>
+									{mark}
+								</a>
+							) : (
+								<span title={client.name}>{mark}</span>
+							)}
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+</section>
+
+<script define:vars={{ SLOTS }}>
+	// cycles the screenshot deck: back -> front every 4s, click brings one forward
+	const stack = document.querySelector("[data-stack]");
+	const cards = [...stack.children];
+	let order = cards.map((_, i) => i); // order[slot] = card index
+	const paint = () =>
+		cards.forEach((card, i) => {
+			const s = SLOTS[order.indexOf(i)];
+			card.style.transform = `translate(${s.x}, ${s.y}) scale(${s.scale}) rotate(${s.rotate}deg)`;
+			card.style.opacity = s.opacity;
+			card.style.zIndex = s.zIndex;
+		});
+	cards.forEach((card, i) =>
+		card.addEventListener("click", () => {
+			order = [...order.filter((j) => j !== i), i];
+			paint();
+		}),
+	);
+	let paused = false;
+	stack.addEventListener("mouseenter", () => (paused = true));
+	stack.addEventListener("mouseleave", () => (paused = false));
+	if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		setInterval(() => {
+			if (paused || document.hidden) return;
+			const [back, mid, front] = order;
+			order = [front, back, mid];
+			paint();
+		}, 4000);
+	}
+</script>

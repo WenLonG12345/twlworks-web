@@ -1,0 +1,655 @@
+import type { NavItemProps } from "./types";
+
+export const METADATA = {
+	title: "twlworks | Custom Software for Malaysian Businesses",
+	titleTemplate: "%s | twlworks",
+	description:
+		"I build the systems businesses run on — custom platforms, CRM and integrations that bring your team, your customers and your partners into one place.",
+	url: "https://www.twlworks.com/",
+};
+
+// METADATA.url without the trailing slash, for building absolute URLs
+export const ORIGIN = METADATA.url.replace(/\/+$/, "");
+
+export const NAV_ITEM_LIST: NavItemProps[] = [
+	{
+		href: "/",
+		label: "navbar.home",
+	},
+	{
+		href: "/services",
+		label: "navbar.services",
+	},
+	{
+		href: "/work",
+		label: "navbar.work",
+	},
+	{
+		href: "/about",
+		label: "navbar.about",
+	},
+	{
+		href: "/insights",
+		label: "navbar.insights",
+	},
+	{
+		href: "/contact",
+		label: "navbar.contact",
+	},
+];
+
+export const SITE_CONFIG = {
+	portfolio: "https://teowenlong.vercel.app",
+	contact: {
+		url: "/contact",
+		name: "home.contact_me",
+		email: "teowenlong0316@gmail.com",
+		phone: "+60169456367",
+		whatsapp:
+			"https://wa.me/60169456367?text=Hello%20Teo%2C%20I%20came%20across%20twlworks.com%20and%20would%20like%20to%20discuss%20a%20project%20for%20my%20business.",
+		booking: "https://cal.com/teo-wen-long/30min",
+	},
+	footer: {
+		copyright: `Copyright © ${new Date().getFullYear()} Teo Wen Long. All Rights Reserved.`,
+		name: "Teo",
+		accounts: [
+			{
+				url: "https://github.com/WenLonG12345",
+				name: "Github",
+				type: "gray",
+			},
+			{
+				url: "https://www.linkedin.com/in/teo-wen-long-19960316/",
+				name: "Linkedin",
+				type: "linkedin",
+			},
+			{
+				url: "https://stackoverflow.com/users/12261890/teo",
+				name: "StackOverflow",
+				type: "orange",
+			},
+			{
+				url: "https://skynight1996.medium.com/",
+				name: "Medium",
+				type: "gray",
+			},
+			{
+				url: "mailto:teowenlong0316@gmail.com",
+				name: "Gmail",
+				type: "red",
+			},
+		],
+	},
+};
+
+export const PROJECT_LIST: {
+	[x: string]: {
+		name: string;
+		imageUrl: string;
+		alt: string;
+		summary: string;
+		summary_zh?: string;
+		problem?: string;
+		problem_zh?: string;
+		outcome?: string;
+		outcome_zh?: string;
+		// one line for the home grid; falls back to outcome
+		tagline?: string;
+		tagline_zh?: string;
+		link?: string;
+		tech: string[];
+	}[];
+} = {
+	"project.freelance": [
+		{
+			name: "Hercules Factory Management System",
+			imageUrl: "/images/hercules.webp",
+			alt: "hercules-factory",
+			summary:
+				"Class booking and membership system for a Muay Thai gym — members book their slot online, coaches see who is coming, and the front desk tracks packages and attendance in one place",
+			summary_zh:
+				"泰拳馆的课程预约与会员管理系统 —— 学员线上订位，教练随时看到出席名单，柜台在同一个系统里管理配套与到课记录。",
+			problem:
+				"The gym I train at had no booking system — class slots were claimed in a WhatsApp group, packages and remaining sessions were tracked on paper, and classes regularly ran over capacity or half empty.",
+			problem_zh:
+				"我自己训练的拳馆没有预约系统 —— 课程名额靠 WhatsApp 群抢，配套和剩余堂数用纸本记录，常常出现超额或空堂的情况。",
+			outcome:
+				"Members book and cancel from their phone against real class capacity, coaches get an accurate roster before each session, and package balances and attendance update themselves instead of being counted by hand.",
+			outcome_zh:
+				"学员用手机按真实名额预约与取消，教练课前就拿到准确名单，配套堂数与出席记录自动更新，不必再人工点算。",
+			tagline:
+				"Class booking and memberships for a Muay Thai gym — off WhatsApp and paper.",
+			tagline_zh: "泰拳馆的课程预约与会员管理，告别 WhatsApp 与纸本记录。",
+			link: "https://hercules-factory.com",
+			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
+		},
+		{
+			name: "Regal Global",
+			imageUrl: "/images/regal.webp",
+			alt: "regal-global",
+			summary:
+				"Property listing and tenancy management platform giving tenants, landlords, agents and admins a single system for listings, applications, documents and approvals",
+			summary_zh:
+				"房产房源与租赁管理平台，让租客、房东、经纪与管理员在同一个系统里处理房源、申请、文件与审批。",
+			problem:
+				"Listings, tenant applications and agent follow-ups lived across WhatsApp, email and spreadsheets, with no shared source of truth between the four parties involved.",
+			problem_zh:
+				"房源、租客申请与经纪跟进分散在 WhatsApp、电邮和 Excel 中，四方之间没有统一的资料来源。",
+			outcome:
+				"One platform with role-based views for tenant, landlord, agent and admin — everyone works off the same records at their own level of access.",
+			outcome_zh:
+				"一个平台，为租客、房东、经纪与管理员提供各自权限的视图，所有人用的都是同一套资料。",
+			tagline:
+				"One tenancy platform for tenants, landlords, agents and admins.",
+			tagline_zh: "租客、房东、经纪与管理员共用的租赁管理平台。",
+			link: "https://beta.regalglobal.com.my",
+			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
+		},
+		{
+			name: "TCGKL",
+			imageUrl: "/images/tcgkl.webp",
+			alt: "tcgkl",
+			summary:
+				"Malaysia's premier trading card game (TCG) convention and community platform, organizing major events for collectors and players of Pokémon, One Piece, Magic: The Gathering, and more",
+			summary_zh:
+				"马来西亚首屈一指的集换式卡牌游戏（TCG）大会和社区平台，为宝可梦、海贼王、万智牌等收藏家和玩家组织大型活动。",
+			problem:
+				"Event registration, vendor coordination and community updates ran through Facebook posts and manual sign-up forms.",
+			problem_zh:
+				"活动报名、摊位协调与社群公告全靠 Facebook 贴文和手动表格处理。",
+			outcome:
+				"A single site for events, registration and community content, built to hold up under convention-day traffic.",
+			outcome_zh: "统一的活动、报名与社群内容网站，可承载展会当天的流量高峰。",
+			tagline:
+				"Events, registration and community for a TCG convention, built for show-day traffic.",
+			tagline_zh: "TCG 展会的活动、报名与社群网站，扛得住展会当天的流量。",
+			link: "https://www.tcgkl.com/",
+			tech: [
+				"React",
+				"NextJS",
+				"TailwindCSS",
+				"Typescript",
+				"TRPC",
+				"Supabase",
+			],
+		},
+		{
+			name: "MagGrading",
+			imageUrl: "/images/maggrading.webp",
+			alt: "maggrading",
+			summary:
+				"Malaysia-based professional card grading service with human grading against one published standard, QR-verified certificates, and a 3-4 week turnaround, with no overseas shipping for Pokémon, One Piece, Digimon, sports and local cards",
+			summary_zh:
+				"马来西亚本地的专业卡牌评级服务，采用统一公开标准的人工评级，提供可扫码验证的证书，3-4 周出证，宝可梦、海贼王、数码宝贝、球星卡及本地卡牌均无需寄往海外。",
+			problem:
+				"Grading orders were tracked by hand, and customers had no way to verify a grade or find out where their cards were.",
+			problem_zh:
+				"评级订单靠人工记录，客户无法验证评级结果，也查不到卡牌进度。",
+			outcome:
+				"End-to-end grading pipeline with QR-verified certificates and customer-facing status, holding a 3-4 week turnaround.",
+			outcome_zh:
+				"端到端评级流程，提供可扫码验证的证书与客户端进度查询，稳定维持 3-4 周出证。",
+			tagline:
+				"Card grading pipeline with QR-verified certificates and live order status.",
+			tagline_zh: "卡牌评级流程，附可扫码验证的证书与订单进度查询。",
+			link: "https://maggrading.com/",
+			tech: ["React", "NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
+		},
+		{
+			name: "AeroGrading",
+			imageUrl: "/images/aerograding.jpg",
+			alt: "aerograding",
+			summary:
+				"Malaysian card submission and custody platform that sends collectors' cards to PSA, CGC, Beckett or MAG, with intake photography, restoration quotes, ringgit pricing, and WhatsApp status tracking from intake to return",
+			summary_zh:
+				"马来西亚的卡牌代送与托管平台，代收藏家将卡牌送至 PSA、CGC、Beckett 或 MAG 评级，提供入库拍照存档、修复报价、马币定价，并通过 WhatsApp 全程跟踪从收件到寄回的每个环节。",
+			problem:
+				"Sending collectors' cards overseas to PSA, CGC or Beckett meant manual intake records, ad-hoc quotes and constant WhatsApp chasing for status.",
+			problem_zh:
+				"代送卡牌到 PSA、CGC 或 Beckett 时，入库记录靠人工、报价零散，客户又不断追问进度。",
+			outcome:
+				"Custody platform covering intake photography, restoration quotes, ringgit pricing and tracked status from intake to return.",
+			outcome_zh:
+				"托管平台涵盖入库拍照、修复报价、马币定价，并全程追踪从收件到寄回的状态。",
+			tagline:
+				"Card custody and overseas submission with ringgit quotes and tracked status.",
+			tagline_zh: "卡牌代送与托管，马币报价，全程追踪进度。",
+			link: "https://aerograding.com/",
+			tech: ["React", "NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
+		},
+		{
+			name: "HaiKahLang Inventory Management System",
+			imageUrl: "/images/hkl.webp",
+			alt: "hkl",
+			summary:
+				"Inventory management system for HaiKahLang, a local F&B business in Malaysia, built with React and Golang",
+			summary_zh:
+				"HaiKahLang 的库存管理系统，马来西亚本地餐饮企业，使用 React 和 Golang 构建。",
+			problem:
+				"Stock levels and purchasing were kept in spreadsheets that were already out of date by the time they were shared.",
+			problem_zh: "库存与采购都记在 Excel 里，文件一发出去就已经过时。",
+			outcome:
+				"Live inventory system on React and Golang — one stock record, updated as goods move.",
+			outcome_zh:
+				"基于 React 与 Golang 的实时库存系统，共用一份库存记录，随进出即时更新。",
+			tagline:
+				"Live inventory for an F&B business — one stock record instead of stale spreadsheets.",
+			tagline_zh: "餐饮企业的实时库存系统，一份库存记录取代过时的 Excel。",
+			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC"],
+		},
+		{
+			name: "N1X Space",
+			imageUrl: "/images/n1x-space.webp",
+			alt: "n1x_space",
+			summary:
+				"Personal portfolio for Nyx Zhu, a talented interior designer, showcasing her impressive projects and design philosophy",
+			summary_zh:
+				"才华横溢的室内设计师 Nyx Zhu 的个人作品集，展示了她令人印象深刻的项目和设计理念。",
+			problem:
+				"An interior designer's work was spread across social posts, with no permanent home for full project stories.",
+			problem_zh:
+				"室内设计师的作品散落在社交贴文里，没有一个完整呈现项目的固定平台。",
+			outcome: "A fast, image-first portfolio site she can update herself.",
+			outcome_zh: "以图片为主、加载迅速的作品集网站，她可以自行更新内容。",
+			link: "https://n1x.space/",
+			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC"],
+		},
+		{
+			name: "Ideasss",
+			imageUrl: "/images/ideasss.webp",
+			alt: "ideasss",
+			summary:
+				"NFT Platform for Creativity and Ideas,  First marketplace to connect demanders and designers through transparent competition",
+			summary_zh:
+				"创意和想法的 NFT 平台，第一个通过透明竞争连接需求者和设计师的市场。",
+			link: "https://ideasss.com/",
+			tech: ["React", "ReactQuery", "TailwindCSS", "Typescript", "Zustand"],
+		},
+		{
+			name: "3CommasClub NFT",
+			imageUrl: "/images/3commas.webp",
+			alt: "3commasclub",
+			summary:
+				"NFC business card builder linked with unique NFT. Build business profile embed with NFC that allows others to scan and connect.",
+			summary_zh:
+				"与独特 NFT 关联的 NFC 名片构建器。构建嵌入 NFC 的商业档案，允许其他人扫描和连接。",
+			link: "https://nextjs-3commasclub-frontend.vercel.app/",
+			tech: ["NextJS", "ChakraUI", "Ant Design", "Ant Design Pro"],
+		},
+		{
+			name: "KlusterX Player Portal",
+			imageUrl: "/images/klusterx_player.webp",
+			alt: "klusterx",
+			summary:
+				"Online Gaming Player Portal, built with NextJS, TailwindCSS and MantineUI",
+			summary_zh:
+				"在线游戏玩家门户，使用 NextJS、TailwindCSS 和 MantineUI 构建。",
+			tech: ["NextJS", "TailwindCSS", "MantineUI", "Zustand"],
+		},
+		{
+			name: "KlusterX Tenant Portal",
+			imageUrl: "/images/klusterx_tenant.png",
+			alt: "klusterx",
+			summary: "Online Gaming Tenant Portal, built with Ant Design Pro",
+			summary_zh: "在线游戏租户门户，使用 Ant Design Pro 构建。",
+			tech: ["UmiJS", "Ant Design", "Ant Design Pro"],
+		},
+	],
+	"project.works": [
+		{
+			name: "ILMUChat",
+			imageUrl: "/images/ilmuchat.jpg",
+			alt: "ilmuchat",
+			summary:
+				"Malaysia's First AI Assistant that Speaks Malaysian, Think Lokal. Available with text, voice and visual.",
+			summary_zh:
+				"马来西亚首个会说马来西亚式语言的 AI 助手，懂本地，更懂你。支持文字、语音与视觉互动。",
+			link: "https://ilmu.ai",
+			tech: ["NextJS", "Typescript", "FastAPI", "AWS"],
+		},
+		{
+			name: "Revocall",
+			imageUrl: "/images/revocall.webp",
+			alt: "revocall",
+			summary:
+				"AI voice agent management platform for enterprises to build, deploy and manage AI voice agents",
+			summary_zh:
+				"企业级 AI 语音代理管理平台，用于构建、部署和管理 AI 语音代理。",
+			link: "https://revocall.ai",
+			tech: ["React", "NextJS", "Typescript", "Golang", "AWS"],
+		},
+		{
+			name: "Reflect ReVa",
+			imageUrl: "/images/reva.webp",
+			alt: "reva",
+			summary:
+				"AI voice agent for Arab Bank digital mobile app (Reflect), providing customers with a seamless banking experience through natural language interactions",
+			summary_zh:
+				"Arab Bank数字移动应用（Reflect）的 AI 语音代理，通过自然语言交互为客户提供无缝的银行体验。",
+			tech: ["React", "NextJS", "Typescript", "Golang", "AWS"],
+		},
+		{
+			name: "Astro News Portals",
+			imageUrl: "/images/astro_vortals.png",
+			alt: "AstroVortals",
+			summary:
+				"Discover Malaysia's premier news portals, offering comprehensive coverage of diverse topics and boasting over 2 million monthly active users (MAU)",
+			summary_zh:
+				"探索马来西亚首屈一指的新闻门户网站，提供涵盖各种主题的全面报道，并拥有超过 200 万月活跃用户 (MAU)。",
+			link: "https://www.astroawani.com/",
+			tech: ["React", "ReactQuery", "SCSS", "AWS", "Redux", "Typescript"],
+		},
+		{
+			name: "Ecosystem Design System",
+			imageUrl: "/images/eco-design-system.png",
+			alt: "eco-design-system",
+			summary:
+				"Design System built with StorybookJS based on design token and publish as open-source in NPM",
+			summary_zh:
+				"基于设计令牌使用 StorybookJS 构建的设计系统，并在 NPM 中以开源形式发布。",
+			link: "https://meraki-design-system.eco.astro.com.my/",
+			tech: ["React", "StorybookJS", "SCSS", "Emotion", "Typescript"],
+		},
+		{
+			name: "Digital Fortress Assistant Portal",
+			imageUrl: "/images/dfap.png",
+			alt: "dfap",
+			summary:
+				"CMS Assistant Portal for building website with components and make configuration easier",
+			summary_zh: "用于构建带有组件的网站并简化配置的 CMS 辅助门户。",
+			link: "",
+			tech: ["React", "ReactQuery", "TailwindCSS", "MantineUI", "Typescript"],
+		},
+		{
+			name: "Chativo",
+			imageUrl:
+				"https://play-lh.googleusercontent.com/tgLiP-ZL-sBuZt2RzDU1tN88Cp7NPbdjF7c0311_dui86f1HrAQM0j4gXaRE0pb5zW0=s360-rw",
+			alt: "chativo",
+			summary:
+				"Enterprise ready live-chat base customer support & engagement software",
+			summary_zh: "企业级实时聊天客户支持和互动软件。",
+			tech: ["Android", "Kotlin", "Android Jetpack", "Coroutine Flow"],
+			link: "https://play.google.com/store/apps/details?id=io.chativo.chat",
+		},
+		{
+			name: "ChativoV",
+			imageUrl:
+				"https://play-lh.googleusercontent.com/5U5s7sSIuzP6CygPkU2ZYxyOXT-MKv7oiyweGKHgkEgVameOcYt44rnXqCTWZJNZgVqn=s360-rw",
+			alt: "chativo-v",
+			summary:
+				"Live-chat specifically designed for visitors to communicate with real-time agent instantly",
+			summary_zh: "专为访客设计的实时聊天，可立即与实时代理沟通。",
+			tech: ["React Native", "Javascript", "Redux", "Redux Saga", "RealmJS"],
+			link: "https://play.google.com/store/apps/details?id=io.chativo.visitor",
+		},
+	],
+	"project.opensource": [
+		{
+			name: "React Date Dropdown",
+			imageUrl: "/images/date-picker.png",
+			alt: "date-picker",
+			summary:
+				"React Date Dropdown library. Highly customisable and provide individuals components for years, months and days",
+			summary_zh:
+				"React 日期下拉库。高度可定制，并为年、月和日提供单独的组件。",
+			tech: ["React", "StorybookJS", "NPM", "Typescript"],
+		},
+		{
+			name: "CM Script",
+			imageUrl: "/images/cm-script.webp",
+			alt: "klusterx",
+			summary: "CLI script for linting your commit message 🎉",
+			summary_zh: "用于检查提交消息的 CLI 脚本 🎉。",
+			tech: ["Javascript", "Bash", "CLI"],
+		},
+	],
+};
+
+export const CLIENT_LIST: { name: string; logo: string; url?: string }[] = [
+	{
+		name: "Hercules Factory",
+		logo: "/images/logo/hercules.png",
+		url: "https://hercules-factory.com",
+	},
+	{
+		name: "Regal Global",
+		logo: "/images/logo/regal.png",
+		url: "https://beta.regalglobal.com.my",
+	},
+	{
+		name: "MagGrading",
+		logo: "/images/logo/mag.png",
+		url: "https://maggrading.com/",
+	},
+	{
+		name: "AeroGrading",
+		logo: "/images/logo/aero.png",
+		url: "https://aerograding.com/",
+	},
+	{
+		name: "TCGKL",
+		logo: "/images/logo/tcgkl.png",
+		url: "https://www.tcgkl.com/",
+	},
+	{ name: "HaiKahLang", logo: "/images/logo/hkl.png" },
+	{
+		name: "N1X Space",
+		logo: "/images/logo/n1x.png",
+		url: "https://n1x.space/",
+	},
+];
+
+export const SERVICE_LIST: {
+	key: string;
+	price: string;
+	featured?: boolean;
+}[] = [
+	{ key: "audit", price: "RM500" },
+	{ key: "integration", price: "RM6,000" },
+	{ key: "platform", price: "RM18,000", featured: true },
+	{ key: "care", price: "RM600 / month" },
+];
+
+export const SKILL_LIST = [
+	{
+		name: "React",
+		icon: "/images/skills/react.png",
+	},
+	{
+		name: "NextJS",
+		icon: "/images/skills/nextjs.png",
+	},
+	{
+		name: "Typescript",
+		icon: "/images/skills/ts.png",
+	},
+	{
+		name: "Javascript",
+		icon: "/images/skills/js.png",
+	},
+	{
+		name: "React Query",
+		icon: "/images/skills/react_query.png",
+	},
+	{
+		name: "Redux Saga",
+		icon: "/images/skills/redux.png",
+	},
+	{
+		name: "Golang",
+		icon: "/images/skills/go.png",
+	},
+	{
+		name: "TailwindCSS",
+		icon: "/images/skills/tailwindcss.png",
+	},
+	{
+		name: "SASS",
+		icon: "/images/skills/sass.png",
+	},
+	{
+		name: "AWS",
+		icon: "/images/skills/aws.png",
+	},
+	{
+		name: "Cloudflare",
+		icon: "/images/skills/cloudflare.png",
+	},
+	{
+		name: "Google Analytics",
+		icon: "/images/skills/google_analytics.png",
+	},
+	{
+		name: "Google Search Console",
+		icon: "/images/skills/google_search_console.png",
+	},
+	{
+		name: "CI/CD",
+		icon: "/images/skills/bitbucket.png",
+	},
+	{
+		name: "Github & GitLab",
+		icon: "/images/skills/gitlab.png",
+	},
+	{
+		name: "Kotlin",
+		icon: "/images/skills/kotlin.png",
+	},
+	{
+		name: "Java",
+		icon: "/images/skills/java.png",
+	},
+	{
+		name: "Android",
+		icon: "/images/skills/android.png",
+	},
+];
+
+export const CAREER_LIST = [
+	{
+		title: "YTL AI Labs",
+		alt: "ytl",
+		url: "https://www.ytlailabs.com",
+		role: "Senior Frontend Engineer",
+		skills: ["React", "NextJS", "Typescript", "AWS", "FastAPI"],
+		period: "Jun 2026 - Present",
+		logo: "/images/ytl.png",
+		job_scope: [
+			"Build and own AI product interfaces end to end with React, Next.js, and TypeScript",
+			"Design the application architecture, covering component and state design, data fetching, and rendering strategy",
+			"Integrate with Python FastAPI services, including streaming responses from LLM-backed endpoints",
+			"Ship and operate applications on AWS, owning deploys, environments, and production issues",
+			"Work directly with research and product stakeholders to turn early ideas into shipped features",
+			"Prototype UI/UX with AI design tools to shorten the loop from concept to working screen",
+		],
+		job_scope_zh: [
+			"端到端负责 AI 产品界面的开发，技术栈为 React、Next.js 与 TypeScript",
+			"设计应用架构，涵盖组件与状态设计、数据获取及渲染策略",
+			"对接 Python FastAPI 服务，包括处理 LLM 接口的流式响应",
+			"在 AWS 上交付并运维应用，负责部署、环境管理与线上问题处理",
+			"直接与研究和产品团队协作，将早期构想转化为可上线的功能",
+			"使用 AI 设计工具制作 UI/UX 原型，缩短从概念到可用页面的周期",
+		],
+	},
+	{
+		title: "Revolab Sdh Bhd",
+		alt: "revolab image",
+		url: "https://www.revolab.com/",
+		role: "Senior Frontend Engineer",
+		skills: ["React", "NextJS", "Typescript", "Golang", "AWS"],
+		period: "Aug 2025 - Jun 2026",
+		logo: "/images/revolab.png",
+		job_scope: [
+			"Led end-to-end development of an AI voice agent management platform with React, Next.js, and TypeScript",
+			"Owned the application architecture, from component and state design to build and rendering strategy",
+			"Built typed client-server contracts against Golang services over ConnectRPC",
+			"Shipped and operated the platform on AWS EKS, owning deploys, rollouts, and production issues",
+			"Worked directly with product stakeholders to turn requirements into shipped features",
+			"Prototyped UI/UX with AI design tools to shorten the loop from idea to working screen",
+		],
+		job_scope_zh: [
+			"主导 AI 语音代理管理平台的端到端开发，技术栈为 React、Next.js 与 TypeScript",
+			"负责应用架构设计，涵盖组件与状态设计、构建流程及渲染策略",
+			"基于 ConnectRPC 与 Golang 服务对接，建立类型安全的前后端契约",
+			"在 AWS EKS 上交付并运维平台，负责部署、灰度发布与线上问题处理",
+			"直接与产品方沟通，将业务需求转化为可上线的功能",
+			"使用 AI 设计工具制作 UI/UX 原型，缩短从构想到可用页面的周期",
+		],
+	},
+	{
+		title: "Astro",
+		alt: "astro image",
+		url: "https://www.astro.com.my/",
+		role: "Senior Associate Frontend Engineer",
+		skills: ["React", "Sass", "Redux", "Redux Saga", "StorybookJS"],
+		period: "Oct 2022 - Aug 2025",
+		logo: "/images/astro.png",
+		job_scope: [
+			"Launched the PageBuilder CMS for Astro Awani, Gempak, Stadium Astro, Xuan, and Ulagam.",
+			"Introduced a Design System using Storybook and published it as open‐source on NPM.",
+			"Migrated from ReactJS to NextJS to improve SEO scoring and page performance, boosting pageviews by 89% and DAU by 50% for Gempak, pageviews by 53% and DAU by 34% for Xuan.",
+			"Managed AWS infrastructure, including CloudFront, ECS, EC2, Lambda, S3, Route 53, and more.",
+			"Managed CDN, DNS, website redirection, and cache optimization on Cloudflare to enhance performance and reliability.",
+			"Monitored website traffic using Google Analytics and continuously optimized performance for better indexing on Google Search Console, improving total impression from 210k to 465k and total click from 9.4k to 30k.",
+			"Improved Core Web Vitals by fixing various bugs, enhancing website performance, and reducing user bounce rates.",
+		],
+		job_scope_zh: [
+			"为 Astro Awani、Gempak、Stadium Astro、Xuan 和 Ulagam 推出了 PageBuilder CMS。",
+			"使用 Storybook 引入了一个设计系统，并在 NPM 上以开源形式发布。",
+			"从 ReactJS 迁移到 NextJS，以提高 SEO 评分和页面性能，将 Gempak 的页面浏览量提高了 89%，DAU 提高了 50%，将 Xuan 的页面浏览量提高了 53%，DAU 提高了 34%。",
+			"管理 AWS 基础设施，包括 CloudFront、ECS、EC2、Lambda、S3、Route 53 等。",
+			"在 Cloudflare 上管理 CDN、DNS、网站重定向和缓存优化，以提高性能和可靠性。",
+			"使用 Google Analytics 监控网站流量，并不断优化性能，以便在 Google Search Console 上更好地索引，将总展示次数从 21 万提高到 46.5 万，总点击次数从 9.4 千提高到 3 万。",
+			"通过修复各种错误、提高网站性能和降低用户跳出率来改善核心网页指标。",
+		],
+	},
+	{
+		title: "Qumon Intelligence",
+		alt: "qumon image",
+		url: "https://www.qumonintelligence.com/",
+		role: "Software Engineer",
+		skills: [
+			"Kotlin",
+			"Java",
+			"Android",
+			"Javascript",
+			"React",
+			"React Native",
+		],
+		period: "Aug 2020 - Sept 2022",
+		logo: "/images/qumon.png",
+		job_scope: [
+			"Develop Android application with Kotlin in MVVM architecture by using Jetpack library, LiveData, Coroutines, Retrofit",
+			"Develop hybrid application with React Native, Redux, Redux Saga, RealmDB",
+			"Release and Maintain production application in Google Play Store",
+			"Develop and maintain websites with ReactJS, NextJS, Redux",
+		],
+		job_scope_zh: [
+			"使用 Jetpack 库、LiveData、协程、Retrofit，以 MVVM 架构使用 Kotlin 开发 Android 应用程序。",
+			"使用 React Native、Redux、Redux Saga、RealmDB 开发混合应用程序。",
+			"在 Google Play 商店中发布和维护生产应用程序。",
+			"使用 ReactJS、NextJS、Redux 开发和维护网站。",
+		],
+	},
+	{
+		title: "TimeTec Cloud Sdn Bhd",
+		alt: "timetec image",
+		url: "https://www.timeteccloud.com/",
+		role: "Mobile Application Developer Intern",
+		skills: ["Java", "Android", "C#", "Appium Automation Testing", "AWS"],
+		period: "Jul 2019 - Jan 2020",
+		logo: "/images/timetec.png",
+		job_scope: [
+			" Native Android development in TimeTec Patrol and QF Master.",
+			"Complete project stated in Software Requirement Specification (SRS) within assigned duration.",
+			"Debug and fix bugs that reported from either Quality Control (QC) team or feedback from client.",
+			"Research in DevOps and modify code to ease automation testing using Appium or Mockito.",
+		],
+		job_scope_zh: [
+			"在 TimeTec Patrol 和 QF Master 中进行原生 Android 开发。",
+			"在分配的期限内完成软件需求规格 (SRS) 中声明的项目。",
+			"调试并修复质量控制 (QC) 团队报告的错误或来自客户的反馈。",
+			"研究 DevOps 并修改代码以使用 Appium 或 Mockito 简化自动化测试。",
+		],
+	},
+];

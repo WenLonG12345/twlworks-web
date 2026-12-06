@@ -1,43 +1,6 @@
-export interface MetadataProps {
-	params: Promise<{ locale: string }>;
-}
-
 export interface NavItemProps {
 	href: string;
 	label: string;
-}
-
-export interface TeamProps {
-	imageUrl: string;
-	firstName: string;
-	lastName: string;
-	positions: string[];
-	socialNetworks: SocialNetworkProps[];
-}
-
-export interface SocialNetworkProps {
-	name: string;
-	url: string;
-}
-
-export interface ServiceProps {
-	icon: string;
-	title: string;
-	description: string;
-}
-
-export interface FAQProps {
-	question: string;
-	answer: string;
-	value: string;
-}
-
-export interface ProjectProps {
-	image: string;
-	name: string;
-	description: string;
-	url: string;
-	techStack?: string[];
 }
 
 export type IMediumArticle = {
@@ -62,17 +25,4 @@ export type IMediumArticleRes = {
 		image: string;
 	};
 	items: IMediumArticle[];
-};
-
-export type BlogPostMeta = {
-	slug: string;
-	title: string;
-	date: string;
-	description: string;
-	tags: string[];
-	coverImage: string;
-};
-
-export type BlogPost = BlogPostMeta & {
-	content: string;
 };

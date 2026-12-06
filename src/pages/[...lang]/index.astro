@@ -1,0 +1,76 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "@/components/Button.astro";
+import Hero from "@/components/Hero.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import Services from "@/components/Services.astro";
+import { PROJECT_LIST, SITE_CONFIG } from "@/constants";
+import { localeStaticPaths, localizedPath, useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+// a project earns a home-page slot by having a written problem -> outcome,
+// which is exactly the client work worth selling on
+const featured = PROJECT_LIST["project.freelance"]
+	.filter((project) => project.problem && project.outcome)
+	.slice(0, 6);
+---
+
+<Layout
+	locale={locale}
+	path=""
+	title={t("home.seo_title")}
+	absoluteTitle
+	description={t("home.seo_description")}
+>
+	<Hero locale={locale} />
+	<Services locale={locale} full={false} />
+
+	<!-- Hallmark · projects section · archetype: F1 card grid, 3 × 2 — same ProjectCard as /work, compact body -->
+	<section id="projects" class="container py-16 md:py-24">
+		<div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+			<h2 class="text-3xl font-bold tracking-tight md:text-4xl wrap-anywhere">
+				{t("project.description_1")}
+			</h2>
+			<Button variant="outline" href={localizedPath(locale, "/work")}>
+				{t("project.view_all")}
+				<Icon name="lucide:arrow-right" size={14} />
+			</Button>
+		</div>
+		<ul class="grid grid-cols-1 gap-6 mt-10 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				featured.map((project) => (
+					<li class="min-w-0">
+						<ProjectCard project={project} locale={locale} compact />
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<!-- closing diptych: question left, the audit answer right -->
+	<section
+		class="container grid grid-cols-1 gap-8 py-16 md:py-24 lg:grid-cols-[5fr_7fr] lg:gap-20"
+	>
+		<h2 class="text-3xl font-bold tracking-tight md:text-4xl wrap-anywhere">
+			{t("home.cta_title")}
+		</h2>
+		<div class="min-w-0">
+			<p class="leading-relaxed text-muted-foreground">{t("home.cta_body")}</p>
+			<div class="flex flex-wrap items-center gap-3 mt-8">
+				<Button size="lg" class="text-base font-semibold" href={SITE_CONFIG.contact.booking}>
+					<Icon name="lucide:phone" size={16} />
+					{t("home.book_call")}
+				</Button>
+				<Button variant="outline" size="lg" href={SITE_CONFIG.contact.whatsapp}>
+					<Icon name="lucide:message-circle" size={16} />
+					{t("home.whatsapp")}
+				</Button>
+			</div>
+		</div>
+	</section>
+</Layout>

@@ -1,0 +1,22 @@
+---
+import Button from "@/components/Button.astro";
+import { useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+
+// Vercel serves one static 404 for every path, so it's English with a link home
+const t = useTranslations("en");
+---
+
+<Layout locale="en" path="" canonical={null} alternates={false}>
+	<meta slot="head" name="robots" content="noindex" />
+	<div
+		class="container flex flex-col items-center justify-center min-h-[70vh] text-center gap-6 py-32"
+	>
+		<div class="space-y-4">
+			<div class="font-bold leading-none text-8xl text-primary">404</div>
+			<h1 class="text-3xl font-semibold">{t("notFound.title")}</h1>
+			<p class="max-w-md mx-auto text-muted-foreground">{t("notFound.description")}</p>
+		</div>
+		<Button size="lg" href="/">{t("notFound.back_home")}</Button>
+	</div>
+</Layout>
