@@ -1,14 +1,14 @@
 ---
-title: "twlworks 2026 Wrapped: 2,667 Commits and a Convention at KLCC"
+title: "twlworks 2026 Wrapped: 2,667 Commits and Seven Card Events"
 date: "2026-12-06"
-description: "A look back at the studio's 2026: a card convention at KLCC, two grading labs, a property ERP, a garage, a Muay Thai gym and an AI sales agent, told through the commit log."
+description: "A look back at the studio's 2026: seven TCGKL card events from Kokoro Card Fest to the KLCC convention, two grading labs, a property ERP, a garage, a Muay Thai gym and an AI sales agent, told through the commit log."
 tags: ["Year in Review", "Client Work", "Freelance"]
 coverImage: "/images/notes/2026-wrapped.png"
 ---
 
 Music apps send you a Wrapped every December. Git doesn't, so I built one for the studio from the GitHub API and a few lines of awk.
 
-This year twlworks shipped software for a card convention, two card-grading labs, a property firm, a transport garage, a Muay Thai gym and a car dealer's WhatsApp line. The numbers below count commits in client repositories only.
+This year twlworks shipped software for seven trading-card events, two card-grading labs, a property firm, a transport garage, a Muay Thai gym and a car dealer's WhatsApp line. The numbers below count commits in client repositories only.
 
 ## The numbers
 
@@ -56,13 +56,25 @@ Nov  916  ███████████████████████�
 Dec  239  █████████▌  (so far)
 ```
 
-That cliff in October is a convention.
+That cliff in October is a convention, but it was the last of seven.
 
-## TCGKL: a card convention at KLCC
+## TCGKL: seven card events, ending at KLCC
 
-TCGKL runs trading-card events in Kuala Lumpur, and its site was the biggest repo of the year at 1,058 commits. The work through spring was the everyday platform: event pages, bookings, a merch store that keeps selling after each show.
+TCGKL runs trading-card events in Kuala Lumpur, and its site was the biggest repo of the year at 1,058 commits. The platform carried every TCGKL event of 2026:
 
-Then came TCGKL Convention 2026, 6 to 8 November at the Kuala Lumpur Convention Centre, with 14 artists signing on site. October and November were the run-up and the event itself. Across the platform this year that meant 10,000+ entry places booked and 6,000+ QR passes scanned at the door.
+| Event | When |
+|---|---|
+| Kokoro Card Fest | 3 to 5 Apr |
+| Card Mania | May |
+| KLAE 1.0 | 13 to 19 Jul |
+| The Hobby Exchange | 7 to 9 Aug |
+| Hexcon Card World | 29 Aug |
+| Yokai Tales | from 3 Sep |
+| TCGKL Convention 2026 | 6 to 8 Nov |
+
+Each one needed its own event pages, bookings or signing slots, and a stamp rally, and the merch from all of them keeps selling after the show in the Kokoro Says YES store. Kokoro Card Fest in April brought more new sign-ups than any other week of the year, which is where the April bump in the graph starts. Card Mania in May sold more entry places than any show before the convention, and KLAE added an auction.
+
+The year ended with TCGKL Convention 2026, 6 to 8 November at the Kuala Lumpur Convention Centre, with 14 artists signing on site. October and November were the run-up and the event itself. Across the platform this year that meant 10,000+ entry places booked and 6,000+ QR passes scanned at the door.
 
 ![The TCGKL Convention 2026 event page](../../src/assets/images/notes/2026-wrapped/tcgkl-convention.webp)
 
@@ -114,4 +126,18 @@ Commits count changes, not hours. A week spent on a client call, a data migratio
 
 The streak also flatters me. Sixty-one days in a row includes plenty of one-line fixes from convention week. A better year would have the TCGKL load test in September instead of two days before the doors opened, and finance's sign-off on the commission examples before the engine merged.
 
-For 2027 I want fewer repos and more depth: take the WhatsApp agent through its full gate, and give the grading labs a quieter year than this one.
+## What's next
+
+Three things are on the bench going into 2027.
+
+**TCGKL's internal systems.** Finance is live at finance.tcgkl.com. HR is built and next to roll out, which takes payroll, leave and spending approvals off spreadsheets and WhatsApp for the office behind the events.
+
+**The vendor portal.** vendor.tcgkl.com went up for the convention so booths could take Kokoro Coins. The next step is to make it the place vendors run their whole relationship with TCGKL: staff logins for each booth, payout statements and the paperwork that comes before an event.
+
+**Mika.** The car dealer's WhatsApp assistant has a name now. Mika runs a pilot at one outlet next, and only after it clears the full 220-case gate.
+
+I'd also like fewer repos and more depth, and a quieter year for the grading labs than this one.
+
+## Open for work
+
+twlworks is taking on new projects for 2027, of any size and kind: an internal tool to replace a spreadsheet, a booking or payment flow, a system for an event, or a fix to something that already exists. If your business has a job like that, [get in touch](/contact).
