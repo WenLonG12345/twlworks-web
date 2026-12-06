@@ -4,7 +4,7 @@ export const METADATA = {
 	title: "twlworks | Custom Software for Malaysian Businesses",
 	titleTemplate: "%s | twlworks",
 	description:
-		"I build the systems businesses run on — custom platforms, CRM and integrations that bring your team, your customers and your partners into one place.",
+		"Custom platforms, CRM and system integrations for small and mid-sized businesses in Malaysia, built and supported by one engineer in Kuala Lumpur.",
 	url: "https://www.twlworks.com/",
 };
 
@@ -96,6 +96,14 @@ export const PROJECT_LIST: {
 		// one line for the home grid; falls back to outcome
 		tagline?: string;
 		tagline_zh?: string;
+		// case-study page at /work/<slug>; only written-up client work has one
+		slug?: string;
+		headline?: string;
+		headline_zh?: string;
+		description?: string;
+		description_zh?: string;
+		sector?: string;
+		sector_zh?: string;
 		link?: string;
 		tech: string[];
 	}[];
@@ -103,6 +111,15 @@ export const PROJECT_LIST: {
 	"project.freelance": [
 		{
 			name: "Hercules Factory Management System",
+			slug: "hercules-factory",
+			sector: "Fitness",
+			sector_zh: "健身",
+			headline: "Class booking and membership system for a Muay Thai gym",
+			headline_zh: "泰拳馆课程预约与会员管理系统",
+			description:
+				"How a Muay Thai gym in Malaysia moved class bookings off a WhatsApp group and paper package records onto a booking system members use from their phone.",
+			description_zh:
+				"马来西亚一家泰拳馆如何把课程预约从 WhatsApp 群和纸本配套记录，搬到学员用手机就能操作的预约系统。",
 			imageUrl: "/images/hercules.webp",
 			alt: "hercules-factory",
 			summary:
@@ -124,7 +141,54 @@ export const PROJECT_LIST: {
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
 		},
 		{
+			name: "Cheng Yo Garage",
+			imageUrl: "/images/chengyo-garage.webp",
+			alt: "cheng-yo-garage",
+			slug: "chengyo-garage",
+			sector: "Transport",
+			sector_zh: "交通出行",
+			headline: "Dispatch system and booking website for a chauffeur service",
+			headline_zh: "包车服务的派车系统与预约网站",
+			description:
+				"Cheng Yo Garage, an Alphard chauffeur service in Kuala Lumpur, dispatches drivers from a weekly calendar, runs jobs from a driver app and takes bookings online.",
+			description_zh:
+				"吉隆坡 Alphard 包车服务 Cheng Yo Garage，用每周派车日历安排司机，司机用手机 App 跑单，客户在网站上直接预约。",
+			summary:
+				"Dispatch platform and bilingual website for Cheng Yo Garage, a Toyota Alphard chauffeur service in Kuala Lumpur: admin dispatch calendar, mobile driver app, fleet renewals, finance and reports, and an EN/中文 booking site with its own CMS",
+			summary_zh:
+				"为吉隆坡 Toyota Alphard 包车服务 Cheng Yo Garage 打造的派车平台与双语网站：后台派车日历、司机手机 App、车队续期提醒、财务与报表，以及自带 CMS 的中英文预约网站。",
+			problem:
+				"A chauffeur service running airport transfers, day tours and hourly charters needed one place to assign drivers, follow every job and its payment, and take bookings from its own website.",
+			problem_zh:
+				"一家提供机场接送、一日游与按时包车的服务商，需要一个地方统一安排司机、跟进每一单的进度与付款，并从自家网站接收预约。",
+			outcome:
+				"Admins dispatch from a weekly calendar, drag a job to reassign it and see double-bookings flagged. Drivers run their day from a mobile app with job status, payment slips, claims and leave, and website booking requests land on the calendar as pending jobs.",
+			outcome_zh:
+				"管理员在每周日历上派车，拖动即可改派，重复排班会自动标示。司机用手机 App 更新行程状态、上传付款凭证、申请报销与请假；网站预约则直接成为日历上的待处理订单。",
+			tagline:
+				"Driver dispatch, a mobile driver app and a booking website for an Alphard chauffeur service.",
+			tagline_zh: "Alphard 包车服务的派车系统、司机 App 与预约网站。",
+			link: "https://beta.chengyogarage.com",
+			tech: [
+				"NextJS",
+				"TailwindCSS",
+				"Typescript",
+				"TRPC",
+				"Drizzle",
+				"PostgreSQL",
+			],
+		},
+		{
 			name: "Regal Global",
+			slug: "regal-global",
+			sector: "Property",
+			sector_zh: "房产",
+			headline: "Tenancy management platform for tenants, landlords and agents",
+			headline_zh: "租客、房东与经纪共用的租赁管理平台",
+			description:
+				"A Malaysian property business moved listings, tenant applications and agent follow-ups out of WhatsApp, email and spreadsheets into one role-based platform.",
+			description_zh:
+				"一家马来西亚房产公司把房源、租客申请与经纪跟进，从 WhatsApp、电邮和 Excel 搬进同一个分权限的平台。",
 			imageUrl: "/images/regal.webp",
 			alt: "regal-global",
 			summary:
@@ -146,7 +210,54 @@ export const PROJECT_LIST: {
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
 		},
 		{
+			name: "Regal ERP",
+			imageUrl: "/images/regal-erp.webp",
+			alt: "regal-erp",
+			slug: "regal-erp",
+			sector: "Property",
+			sector_zh: "房产",
+			headline: "Commission and claims ERP for a real estate agency",
+			headline_zh: "房地产中介的佣金与报销 ERP 系统",
+			description:
+				"Regal's agents and team leaders see their commission, career-ladder progress and downline in one login, and submit claims and payout requests there too.",
+			description_zh:
+				"Regal 的经纪与团队领袖用同一个账号查看佣金、晋升进度与下线，并在系统内提交报销与佣金领取申请。",
+			summary:
+				"Back-office ERP for Regal Global's real estate team: sales records, commission calculated across the agent ladder and upline overrides, claims and payout requests, with each agent and leader seeing only their own and their team's numbers",
+			summary_zh:
+				"为 Regal Global 房地产团队打造的后台 ERP：成交记录、按经纪晋升阶梯与上线分成计算的佣金、报销与佣金领取申请；每位经纪与领袖只看到自己及团队的数据。",
+			problem:
+				"Regal pays agents on a layered plan: a commission rate that rises with each agent's level, plus overrides for several generations of uplines. Every deal touches several people's pay, and agents needed a clear view of what they were owed and how close they were to the next level.",
+			problem_zh:
+				"Regal 的经纪佣金分好几层：佣金比例随经纪级别提升，上线还能按代数获得分成。每一笔成交都牵动好几个人的收入，经纪需要清楚知道自己应得多少、离下一级还差多少。",
+			outcome:
+				"Each agent and leader signs in to see their commission on every deal, their progress up the career ladder and, for leaders, their downline. Claims and payout requests are submitted and tracked in the same system, through to payment.",
+			outcome_zh:
+				"每位经纪与领袖登录后，就能看到每笔成交的佣金、自己的晋升进度，领袖还能看到下线。报销与佣金领取申请在同一个系统里提交与跟进，直到付款。",
+			tagline:
+				"Commission, career ladder and claims for every agent in a real estate team.",
+			tagline_zh: "房地产团队的佣金、晋升阶梯与报销，每位经纪一目了然。",
+			link: "https://erp.regalglobal.com.my",
+			tech: [
+				"NextJS",
+				"TailwindCSS",
+				"Typescript",
+				"oRPC",
+				"Drizzle",
+				"PostgreSQL",
+			],
+		},
+		{
 			name: "TCGKL",
+			slug: "tcgkl",
+			sector: "Events",
+			sector_zh: "活动",
+			headline: "Event and registration website for a trading card convention",
+			headline_zh: "集换式卡牌展会的活动与报名网站",
+			description:
+				"TCGKL, a trading card game convention in Malaysia, replaced Facebook posts and manual sign-up forms with one site for events, registration and community updates.",
+			description_zh:
+				"马来西亚集换式卡牌展会 TCGKL，用一个网站取代 Facebook 贴文和手动报名表，统一处理活动、报名与社群公告。",
 			imageUrl: "/images/tcgkl.webp",
 			alt: "tcgkl",
 			summary:
@@ -175,6 +286,15 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "MagGrading",
+			slug: "maggrading",
+			sector: "Collectibles",
+			sector_zh: "收藏品",
+			headline: "Card grading order system with QR-verified certificates",
+			headline_zh: "附可扫码验证证书的卡牌评级订单系统",
+			description:
+				"MagGrading, a card grading service in Malaysia, moved from hand-tracked orders to a grading pipeline with QR-verified certificates and live order status.",
+			description_zh:
+				"马来西亚卡牌评级服务 MagGrading，从人工记录订单转为完整评级流程，提供可扫码验证的证书与实时订单进度。",
 			imageUrl: "/images/maggrading.webp",
 			alt: "maggrading",
 			summary:
@@ -197,6 +317,15 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "AeroGrading",
+			slug: "aerograding",
+			sector: "Collectibles",
+			sector_zh: "收藏品",
+			headline: "Card submission and custody platform for overseas grading",
+			headline_zh: "代送海外评级的卡牌托管平台",
+			description:
+				"AeroGrading sends Malaysian collectors' cards to PSA, CGC and Beckett. Its platform replaced manual intake records and WhatsApp chasing with tracked status.",
+			description_zh:
+				"AeroGrading 代马来西亚收藏家把卡牌送往 PSA、CGC 与 Beckett 评级，平台取代人工入库记录与 WhatsApp 追问，全程追踪进度。",
 			imageUrl: "/images/aerograding.jpg",
 			alt: "aerograding",
 			summary:
@@ -219,6 +348,15 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "HaiKahLang Inventory Management System",
+			slug: "haikahlang-inventory",
+			sector: "F&B",
+			sector_zh: "餐饮",
+			headline: "Inventory management system for an F&B business",
+			headline_zh: "餐饮企业库存管理系统",
+			description:
+				"HaiKahLang, a Malaysian F&B business, replaced stock and purchasing spreadsheets with a live inventory system: one stock record, updated as goods move.",
+			description_zh:
+				"马来西亚餐饮企业 HaiKahLang 以实时库存系统取代库存与采购 Excel：一份库存记录，随货品进出即时更新。",
 			imageUrl: "/images/hkl.webp",
 			alt: "hkl",
 			summary:
@@ -239,6 +377,15 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "N1X Space",
+			slug: "n1x-space",
+			sector: "Design",
+			sector_zh: "设计",
+			headline: "Portfolio website for an interior designer",
+			headline_zh: "室内设计师作品集网站",
+			description:
+				"Interior designer Nyx Zhu's work was scattered across social posts. N1X Space gives every project a permanent, image-first home she can update herself.",
+			description_zh:
+				"室内设计师 Nyx Zhu 的作品原本散落在社交贴文中，N1X Space 让每个项目都有一个以图片为主、可自行更新的固定展示平台。",
 			imageUrl: "/images/n1x-space.webp",
 			alt: "n1x_space",
 			summary:
@@ -404,6 +551,11 @@ export const PROJECT_LIST: {
 		},
 	],
 };
+
+// client work with its own /work/<slug> page (sitemap, llms.txt and the case pages read this)
+export const CASE_LIST = PROJECT_LIST["project.freelance"].filter(
+	(p) => p.slug && p.problem && p.outcome,
+);
 
 export const CLIENT_LIST: { name: string; logo: string; url?: string }[] = [
 	{

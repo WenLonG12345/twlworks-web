@@ -1,4 +1,4 @@
-import { ORIGIN } from "@/constants";
+import { CASE_LIST, ORIGIN } from "@/constants";
 import { DEFAULT_LOCALE, LOCALES, localizedPath } from "@/i18n";
 import { getPosts } from "@/utils/blog";
 
@@ -19,6 +19,13 @@ const STATIC_ROUTES: Entry[] = [
 	{ path: "/about", changefreq: "monthly", priority: 0.8 },
 	{ path: "/insights", changefreq: "weekly", priority: 0.8 },
 	{ path: "/contact", changefreq: "yearly", priority: 0.5 },
+	...CASE_LIST.map(
+		(p): Entry => ({
+			path: `/work/${p.slug}`,
+			changefreq: "monthly",
+			priority: 0.7,
+		}),
+	),
 ];
 
 const url = (locale: (typeof LOCALES)[number], path: string) =>

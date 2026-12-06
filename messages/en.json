@@ -11,7 +11,7 @@
 	},
 	"home": {
 		"hero_2": "Build the system your business runs on.",
-		"hero_3": "Custom platforms, CRM and integrations for businesses in Malaysia — so your team, your customers and your partners all work in one place.",
+		"hero_3": "Custom platforms, CRM and integrations for businesses in Malaysia, so your team, your customers and your partners all work in one place.",
 		"resume": "Resume",
 		"contact_me": "Contact Me",
 		"available": "Taking on 2 projects this quarter",
@@ -25,7 +25,7 @@
 		"wordmark_tagline": "Custom software · Kuala Lumpur",
 		"direct": "You work directly with me — no account manager, no handover to a stranger.",
 		"trusted_by": "Recent client work",
-		"sectors": "Property · Collectibles · F&B · Events · Design",
+		"sectors": "Property · Collectibles · F&B · Events · Transport · Design",
 		"seo_title": "Custom Software & CRM for Malaysian SMEs | twlworks",
 		"seo_description": "Custom platforms, CRM and system integrations for Malaysian SMEs, built by one engineer in Kuala Lumpur. Start with a RM500 System Audit, credited to your build."
 	},
@@ -46,7 +46,7 @@
 	},
 	"project": {
 		"badge": "Case Studies",
-		"title": "Client work",
+		"title": "Client work: custom systems for Malaysian businesses",
 		"description_1": "Systems I have built for real businesses.",
 		"description_2": "List of projects that I involved or have made in the past.",
 		"works": "Enterprise Experience",
@@ -56,8 +56,18 @@
 		"outcome": "Outcome",
 		"built_with": "Built with",
 		"view_all": "See all work",
-		"page_description": "Custom systems built for Malaysian businesses: the problem each one had, and what the system does now.",
-		"seo_title": "Client Work & Case Studies"
+		"page_description": "Case studies of custom systems for Malaysian SMEs: gym bookings, a tenancy platform, card grading and inventory. What was broken, and what each system does now.",
+		"seo_title": "Custom Software Case Studies in Malaysia",
+		"case_study": "Case study",
+		"client": "Client",
+		"sector": "Sector",
+		"visit_site": "Visit the live site",
+		"built": "What was built",
+		"more_cases": "More client work",
+		"cta_title": "Dealing with something similar?",
+		"read_case": "Read the case study",
+		"view_project": "View project",
+		"private": "Private"
 	},
 	"about": {
 		"badge": "About the founder",
@@ -74,7 +84,8 @@
 		"role": "Founder, twlworks",
 		"day_job": "Day job",
 		"services_cta": "See services",
-		"portfolio": "Engineering portfolio"
+		"portfolio": "Engineering portfolio",
+		"seo_description": "Teo Wen Long founded twlworks to build custom software, CRM and integrations for Malaysian SMEs, after seven years shipping national news platforms and banking AI."
 	},
 	"contact": {
 		"badge": "Contact",
@@ -141,7 +152,7 @@
 		"title": "Top and latest technologies that I always use."
 	},
 	"footer": {
-		"tagline": "Custom software for businesses in Malaysia — platforms, CRM and integrations, built and supported by one engineer in Kuala Lumpur.",
+		"tagline": "Custom software for businesses in Malaysia: platforms, CRM and integrations, built and supported by one engineer in Kuala Lumpur.",
 		"quick_links": "Quick Links",
 		"connect": "Connect With Me"
 	},
@@ -164,7 +175,7 @@
 	"services": {
 		"badge": "Services",
 		"title": "How we can work together",
-		"description": "Fixed scopes, clear prices. Every project starts with a paid audit, so we both know what is being built before anyone commits.",
+		"description": "Every project starts with a paid audit, so we both know what is being built, and what it costs, before anyone commits.",
 		"cta": "Book a Free Call",
 		"note": "Starting points, not quotes. What a project actually costs comes out of the audit, once we both know what is being built.",
 		"popular": "Most popular",
@@ -243,6 +254,7 @@
 				"q": "What happens after launch?",
 				"a": "Every build is deployed, monitored and handed over. If you want me to keep it running, the Care Plan at RM600 a month covers hosting, monitoring, bug fixes, security updates, a block of change requests each month and a direct WhatsApp line."
 			}
-		]
+		],
+		"page_title": "Custom software, CRM and integration services"
 	}
 }

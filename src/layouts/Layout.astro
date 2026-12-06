@@ -69,17 +69,28 @@ const businessJsonLd = {
 		"System integration",
 		"Business process automation",
 	],
-	// the one fixed-price entry point; builds are scoped from it
-	makesOffer: {
-		"@type": "Offer",
-		name: "System Audit",
-		url: `${ORIGIN}/services`,
-		price: SERVICE_LIST.find((s) => s.key === "audit")?.price.replace(
-			/\D/g,
-			"",
-		),
-		priceCurrency: "MYR",
-	},
+	// all four services; only the fixed-fee ones (audit, care) carry a price, builds are scoped from the audit
+	makesOffer: SERVICE_LIST.map(({ key, price }) => {
+		const amount = price.replace(/[^\d]/g, "");
+		const fixed = key === "audit" || key === "care";
+		return {
+			"@type": "Offer",
+			url: `${ORIGIN}/services`,
+			itemOffered: {
+				"@type": "Service",
+				name: t(`services.items.${key}.title`),
+				description: t(`services.items.${key}.description`),
+			},
+			...(fixed && {
+				priceSpecification: {
+					"@type": "UnitPriceSpecification",
+					price: amount,
+					priceCurrency: "MYR",
+					...(key === "care" && { unitCode: "MON" }),
+				},
+			}),
+		};
+	}),
 	areaServed: { "@type": "Country", name: "Malaysia" },
 	address: {
 		"@type": "PostalAddress",

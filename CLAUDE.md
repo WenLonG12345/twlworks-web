@@ -27,6 +27,7 @@ src/pages/[...lang]/           every page; lang is undefined for en (no prefix) 
   index|services|work|about|contact.astro
   insights/index.astro         blog posts + Medium feed (fetched at build), tabs
   insights/[slug].astro        markdown post from the content collection
+  work/[slug].astro            case study per CASE_LIST entry (client work with a slug), en + zh
 src/pages/404.astro            single English 404 (Vercel serves one for all paths)
 src/pages/robots.txt.ts, sitemap.xml.ts, llms.txt.ts   static endpoints
 src/components/                .astro components (Button/Badge replace shadcn; variants.ts holds the cva classes)
@@ -66,7 +67,7 @@ Pages ship HTML + CSS only. Interactivity is small vanilla `<script>` blocks ins
 
 ## SEO
 
-`METADATA.url` / `ORIGIN` in `src/constants/index.ts` is the single source of truth for the site origin (also `site` in `astro.config.mjs`). `<Layout>` emits title (template `%s | twlworks`, or `absoluteTitle`), description, canonical, hreflang, OG/Twitter, and the ProfessionalService JSON-LD; pages add their own JSON-LD via `slot="head"`. When adding a route, add it to `STATIC_ROUTES` in `src/pages/sitemap.xml.ts`. When adding a post, its `/blog/<slug>` 301 is generated automatically from `content/blog`.
+`METADATA.url` / `ORIGIN` in `src/constants/index.ts` is the single source of truth for the site origin (also `site` in `astro.config.mjs`). `<Layout>` emits title (template `%s | twlworks`, or `absoluteTitle`), description, canonical, hreflang, OG/Twitter, and the ProfessionalService JSON-LD; pages add their own JSON-LD via `slot="head"`. When adding a route, add it to `STATIC_ROUTES` in `src/pages/sitemap.xml.ts`. When adding a post, its `/blog/<slug>` 301 is generated automatically from `content/blog`. Case pages (`/work/<slug>`) come from `CASE_LIST` and reach the sitemap and `llms.txt` on their own: give a `PROJECT_LIST` entry a `slug`, `headline`, `description` and `sector` (plus `_zh`) to add one.
 
 ## Known gotchas
 

@@ -1,0 +1,175 @@
+---
+/* case study: one written-up client project per page, the landing page for that kind of system
+ * (gym bookings, tenancy, inventory...). Content is the same data the /work cards use. */
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Button from "@/components/Button.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { CASE_LIST, ORIGIN, SITE_CONFIG } from "@/constants";
+import { localeStaticPaths, localizedPath, useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { asset } from "@/utils/image";
+
+export function getStaticPaths() {
+	return localeStaticPaths().flatMap(({ params, props }) =>
+		CASE_LIST.map((project) => ({
+			params: { ...params, slug: project.slug },
+			props: { ...props, project },
+		})),
+	);
+}
+
+const { locale, project } = Astro.props;
+const t = useTranslations(locale);
+const isEn = locale === "en";
+const pick = (en?: string, zh?: string) => (isEn ? en : (zh ?? en)) ?? "";
+
+const headline = pick(project.headline, project.headline_zh);
+const description = pick(project.description, project.description_zh);
+const sector = pick(project.sector, project.sector_zh);
+const summary = pick(project.summary, project.summary_zh);
+const problem = pick(project.problem, project.problem_zh);
+const outcome = pick(project.outcome, project.outcome_zh);
+
+const path = `/work/${project.slug}`;
+const url = `${ORIGIN}${localizedPath(locale, path)}`;
+const cover = asset(project.imageUrl);
+const others = CASE_LIST.filter((p) => p.slug !== project.slug).slice(0, 3);
+
+const caseJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Article",
+	headline,
+	description,
+	image: new URL(cover.src, ORIGIN).href,
+	inLanguage: locale,
+	url,
+	mainEntityOfPage: url,
+	about: project.name,
+	author: { "@id": `${ORIGIN}/about#person` },
+	publisher: { "@id": `${ORIGIN}/#business` },
+};
+const breadcrumbJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: [
+		[t("navbar.home"), localizedPath(locale, "")],
+		[t("navbar.work"), localizedPath(locale, "/work")],
+		[project.name, localizedPath(locale, path)],
+	].map(([name, href], i) => ({
+		"@type": "ListItem",
+		position: i + 1,
+		name,
+		item: `${ORIGIN}${href}`,
+	})),
+};
+
+const h2 = "mb-3 text-xl font-semibold tracking-tight md:text-2xl";
+const body = "text-base leading-relaxed text-muted-foreground";
+---
+
+<Layout locale={locale} path={path} title={headline} description={description} image={cover.src}>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(caseJsonLd)} />
+		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+	</Fragment>
+
+	<article class="container py-16 md:py-24">
+		<div class="max-w-3xl mx-auto">
+			<nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted-foreground">
+				<ol class="flex flex-wrap items-center gap-1.5">
+					<li><a href={localizedPath(locale, "/work")} class="hover:text-foreground">{t("navbar.work")}</a></li>
+					<li aria-hidden="true"><Icon name="lucide:chevron-right" size={14} /></li>
+					<li aria-current="page" class="text-foreground">{project.name}</li>
+				</ol>
+			</nav>
+
+			<p class="text-sm font-medium text-primary">{t("project.case_study")} · {sector}</p>
+			<h1 class="mt-2 text-3xl font-bold leading-tight tracking-tight md:text-5xl text-balance">
+				{headline}
+			</h1>
+			<p class="mt-5 text-lg leading-relaxed text-muted-foreground">{description}</p>
+
+			<dl class="flex flex-wrap mt-8 text-sm gap-x-10 gap-y-3">
+				<div>
+					<dt class="text-muted-foreground">{t("project.client")}</dt>
+					<dd class="font-medium">{project.name}</dd>
+				</div>
+				<div>
+					<dt class="text-muted-foreground">{t("project.sector")}</dt>
+					<dd class="font-medium">{sector}</dd>
+				</div>
+				<div>
+					<dt class="text-muted-foreground">{t("project.built_with")}</dt>
+					<dd class="font-medium">{project.tech.join(" · ")}</dd>
+				</div>
+			</dl>
+		</div>
+
+		<Image
+			src={cover}
+			alt={`${project.name}: ${headline}`}
+			widths={[640, 960, 1280]}
+			sizes="(max-width: 1024px) 100vw, 1024px"
+			loading="eager"
+			fetchpriority="high"
+			class="object-cover w-full max-w-5xl mx-auto mt-12 border aspect-video rounded-2xl border-border bg-muted"
+		/>
+
+		<div class="max-w-3xl mx-auto mt-14 space-y-12">
+			<section>
+				<h2 class={h2}>{t("project.problem")}</h2>
+				<p class={body}>{problem}</p>
+			</section>
+			<section>
+				<h2 class={h2}>{t("project.built")}</h2>
+				<p class={body}>{summary}</p>
+			</section>
+			<section>
+				<h2 class={h2}>{t("project.outcome")}</h2>
+				<p class="text-base leading-relaxed text-foreground/90">{outcome}</p>
+			</section>
+			{
+				project.link && (
+					<a
+						href={project.link}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+					>
+						{t("project.visit_site")}
+						<Icon name="lucide:arrow-up-right" size={16} />
+					</a>
+				)
+			}
+
+			<section class="p-8 border rounded-2xl border-border bg-card">
+				<h2 class={h2}>{t("project.cta_title")}</h2>
+				<p class={body}>{t("home.cta_body")}</p>
+				<div class="flex flex-wrap items-center gap-3 mt-6">
+					<Button size="lg" class="text-base font-semibold" href={SITE_CONFIG.contact.booking}>
+						<Icon name="lucide:phone" size={16} />
+						{t("home.book_call")}
+					</Button>
+					<Button variant="outline" size="lg" href={SITE_CONFIG.contact.whatsapp}>
+						<Icon name="lucide:message-circle" size={16} />
+						{t("home.whatsapp")}
+					</Button>
+				</div>
+			</section>
+		</div>
+	</article>
+
+	<section class="container pb-16 md:pb-24">
+		<h2 class="text-2xl font-bold tracking-tight md:text-3xl">{t("project.more_cases")}</h2>
+		<ul class="grid grid-cols-1 gap-6 mt-8 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				others.map((p) => (
+					<li class="min-w-0">
+						<ProjectCard project={p} locale={locale} compact />
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Layout>

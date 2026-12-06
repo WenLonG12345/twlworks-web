@@ -33,7 +33,11 @@ const personJsonLd = {
 	url: `${ORIGIN}/about`,
 	image: new URL(profilePicture.src, ORIGIN).href,
 	jobTitle: NOW.role,
-	worksFor: { "@type": "Organization", name: NOW.title, url: NOW.url },
+	// twlworks first: the business this site is about, then the day job
+	worksFor: [
+		{ "@id": `${ORIGIN}/#business` },
+		{ "@type": "Organization", name: NOW.title, url: NOW.url },
+	],
 	email: SITE_CONFIG.contact.email,
 	address: {
 		"@type": "PostalAddress",
@@ -60,7 +64,7 @@ const external = { target: "_blank", rel: "me noopener" };
 	path="/about"
 	title={t("about.seo_title")}
 	absoluteTitle
-	description={t("about.summary_career")}
+	description={t("about.seo_description")}
 >
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />

@@ -1,11 +1,8 @@
-import { ORIGIN, PROJECT_LIST, SERVICE_LIST, SITE_CONFIG } from "@/constants";
+import { CASE_LIST, ORIGIN, SERVICE_LIST, SITE_CONFIG } from "@/constants";
 import en from "../../messages/en.json";
 
 // llms.txt (llmstxt.org): plain-text brief for AI assistants, built from the same data as the site
 const price = (key: string) => SERVICE_LIST.find((s) => s.key === key)?.price;
-const cases = PROJECT_LIST["project.freelance"].filter(
-	(p) => p.problem && p.outcome,
-);
 
 const body = `# twlworks
 
@@ -20,7 +17,7 @@ const body = `# twlworks
 
 ## Client work
 
-${cases.map((p) => `- ${p.name}${p.link ? ` (${p.link})` : ""}: ${p.problem} ${p.outcome}`).join("\n")}
+${CASE_LIST.map((p) => `- [${p.name}: ${p.headline}](${ORIGIN}/work/${p.slug}): ${p.problem} ${p.outcome}`).join("\n")}
 
 ## Pages
 
