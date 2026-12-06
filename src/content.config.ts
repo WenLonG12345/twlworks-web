@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// engineering write-ups from client work; served at /notes/<file name> (zh copies below)
+// write-ups from client work, for business owners; served at /notes/<file name> (zh copies below)
 const notes = defineCollection({
 	loader: glob({ pattern: "*.md", base: "./content/notes" }),
 	schema: z.object({

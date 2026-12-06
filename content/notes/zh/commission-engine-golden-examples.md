@@ -1,120 +1,71 @@
 ---
-title: "用 25 个 golden example 校验的佣金引擎"
-description: "我怎样把 ERP 的佣金引擎写成纯函数：每次计算连同输入快照一起保存，费率改了也动不到旧记录，再用 25 个手算样例当作规格。"
-tags: ["TypeScript", "PostgreSQL", "Testing", "Architecture"]
+title: "佣金系统绝不改写已经发出的佣金"
+description: "我怎样为一家房产中介的 ERP 做佣金计算：费率改了，去年的佣金依然算得对，并用 25 个手算样例逐一核对。"
+tags: ["ERP", "Commission", "Property", "Finance"]
 ---
 
-中介谈成一笔房产买卖，中介费进账。这笔钱要分给成交的中介本人（按他的等级定比例），还要分给他上面好几代的 upline。到了明年，财务改了费率。如果系统拿今年的费率去重算去年的成交，已经发出去的佣金就和记录对不上，谁也说不清哪个数字才是对的。
+中介谈成一笔房产买卖，中介费进账。其中一部分归成交的中介，比例按他的等级定；另一部分分给他上面好几代的 upline。到了明年，财务改了费率。如果系统拿今年的费率去重算去年的成交，已经发出去的佣金就和记录对不上，谁也说不清哪个数字才是对的。
 
-我替 Regal Global 的 ERP 做佣金引擎时，就是冲着这个问题去设计的。下文所有费率和金额都只是举例，不是 Regal 的真实数字。
+我为 Regal Global 的 ERP 做佣金计算，就是为了杜绝这种情况。下文所有费率和金额都只是举例，不是 Regal 的真实数字。
 
-![从已登记的成交到纯函数 calculate 的流程，用 25 个 golden example 校验，再经过 hash 校验的确认步骤保存一次佣金计算，最后由第二个人完成付款凭单](../../../src/assets/images/notes/commission-engine-golden-examples/commission-flow.zh.webp)
+## 每一笔佣金都保留当时的规则副本
 
-## 引擎是一个纯函数
+这个计算器就像一个封好的盒子：放进一笔成交和一套规则，就告诉你谁该拿多少。它从不自己去查任何东西，所以同一笔成交配上同一套规则，答案永远一样。金额一律用整数 sen（仙）计算，小数不会带来四舍五入的意外。
 
-模块规划里排在第一的原则是：`calculate(input) -> lines`，不碰数据库、不读时钟、不用浮点数，这样才能做穷尽式测试。金额一律用整数 sen（仙）表示，费率用千分之一个百分点做单位，所以 12.5%写成 `12_500`。
+![Regal ERP 的成交列表](../../../src/assets/images/notes/2026-wrapped/regal-erp-sales.webp)
 
-所有跟日期有关的事实，都在引擎运行之前定好：成交日期当天中介属于哪个团队、当天生效的是哪个版本的 ladder（等级阶梯）、哪些 upline 当时还在职、还持有执照。`server/commission.ts` 从数据库读出这些，再以普通值的形式交给引擎。
+所有会随时间改变的事情，都在盒子运行之前定好：成交日期当天中介属于哪个团队、当天生效的是哪一份费率表、哪些 upline 当时还在职、还持有执照。
 
-核心循环：
+财务按下 Confirm 时，系统会把计算结果连同这些输入的完整副本一起保存。明年改费率，改的是费率表，不是这份副本，所以去年的佣金随时都能重算，算出来的令吉一分不差。费率编辑器也会拒绝保存任何有可能超出封顶的费率表。
 
-```ts
-const distributable = input.grossSen - input.sstSen - input.externalsSen;
-// ... seller line at sellerPct, rates and gap ceiling picked by seller level
-for (let t = 0; t < Math.min(rates.length, input.uplines.length); t++) {
-  const u = input.uplines[t];
-  lines.push(line(u.agentId, "tier", rates[t], t + 1));
-  paidPct += rates[t];
-  if (gapPaid) continue;
-  const uplinePct = levelTotal(ladder, payLevelIndex(ladder, u.lifetimeSen, u.levelPct));
-  if (uplinePct > sellerPct) {
-    gapPaid = true; // only the first higher upline earns a gap
-    const gap = Math.min(uplinePct, ceiling) - sellerPct;
-    if (gap > 0) lines.push(line(u.agentId, "gap", gap, t + 1));
-    paidPct += Math.max(gap, 0);
-  }
-}
-if (paidPct > ladder.capPct) throw new CommissionError("CAP_EXCEEDED");
-return finish(distributable, lines); // the company keeps the remainder
-```
+## 财务批准的，就是存下来的
 
-每一代 upline 都能拿一笔按代计算的 override 佣金，比例取决于成交中介的等级。第一个等级比成交中介高的 upline，还可以拿两级之间的差额（gap），但有上限。ladder 编辑器会拒绝保存那种在最坏情况下可能突破自身封顶（cap）的 ladder。
+财务确认之前会先看到预览。如果预览和按下确认之间有任何改动，比如有人在另一个分页改了费率，系统会发现输入对不上，直接拒绝。存下来的金额，就是财务看过的金额。
 
-`line` 这个 helper 会把每笔金额向下取整到 sen，零头归公司。我最初的版本用的是四舍五入，直到一次独立审查发现，这样可能让一笔交易超出封顶一两 sen。
+## 出错了就新增，绝不修改
 
-## 保存每次计算时连输入一起存
+佣金明细永远不修改、不删除。重算一笔成交时，旧的结果会保留并标记为已被取代，再存一个新版本。作废一笔成交时，它的结果会标记为已撤销，并写明原因。总额只计算最新的版本，所以历史记录一直看得到，只是不再计入。
 
-每次计算都存成一个 run，run 把输入和结果放在一起：
+人工更正放在另一份调整清单里，每一笔都要写原因，而且谁都不能调整自己的佣金。
 
-```sql
-CREATE TABLE erp_commission_runs (
-  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  sale_id     uuid NOT NULL REFERENCES erp_sales(id) ON DELETE RESTRICT,
-  version     integer NOT NULL,
-  status      varchar(20) NOT NULL DEFAULT 'active'
-              CHECK (status IN ('active', 'superseded', 'reversed')),
-  input       jsonb NOT NULL,       -- 完整的引擎输入
-  input_hash  varchar(64) NOT NULL, -- 该输入的sha256
-  -- ladder_version_id, distributable, company_amount, ended_at ...
-  UNIQUE (sale_id, version)
-);
+## 25 个手算样例就是合约
 
--- 每笔成交最多只有一个active的run。
-CREATE UNIQUE INDEX erp_commission_runs_one_active
-  ON erp_commission_runs (sale_id) WHERE status = 'active';
-```
+这个计算器先有规格，后有代码。我根据客户的营销计划简报把规则整理成文，分两轮发了 42 个编号问题过去。客户看不懂某个问题时，我就把它改写成一个以令吉计算的实例，客户一句话就能回答。
 
-`input` 这一栏就是快照：财务按下 Confirm 那一刻的费率、ladder 和 upline 链，原封不动。因为引擎是纯函数，`calculate(run.input)` 永远会算出同样的佣金明细。
+这些答复变成了 25 个 golden example（标准样例）。每个样例都是一笔成交，写明每个人该拿的确切金额。第一个样例，中介费 RM 10,000：
 
-财务会先看到预览，预览会返回它那份输入的 hash。按 Confirm 时，系统在锁住这笔成交那一行的情况下重新组装输入，hash 不一致就拒绝，确保存下来的明细就是财务看过的那一份。
+| | 所得 |
+|---|---|
+| 成交中介，最低等级 | RM 4,500 |
+| 第一代 upline | RM 400 |
+| 第二代 upline | RM 200 |
+| 公司保留 | RM 4,900 |
 
-## 更正就是新增一行
+每一次改动上线之前，都要对照全部 25 个样例核对一遍，另外还有 2,000 笔随机成交，每一笔都必须加起来分毫不差。整套检查大约十分之一秒就跑完。
 
-佣金明细永远不修改、不删除。重算时，旧的 run 标记为 `superseded`，再插入下一个版本。作废一笔成交时，它的 run 标记为 `reversed` 并写明原因。累计总额和待发余额只统计 `active` 的 run，所以旧明细原地保留，只是不再计入。业务上没有 clawback（追回佣金），所以我没有做负数的冲销明细。
+取整规则也是这样来的。我的第一版用四舍五入，一次独立审查发现，这样可能让一笔成交超出封顶一两 sen。现在每笔金额一律向下取整，零头归公司。
 
-人工更正放在另一张表，记录带正负号的调整金额，每笔都要写原因，而且谁都不能调整自己的佣金。
+25 个样例里，只有两个的金额是客户给的。另外 23 个是我按双方确认的规则手算出来的。财务在全部 25 个上签字确认之前，这个功能不会上线。
 
-## 用 golden example 当规格
+## 25 个样例全都没抓到的 bug
 
-这个引擎先有规格，后有代码。我根据客户的营销计划简报把规则整理成文，分两轮发了 42 个编号问题过去。客户看不懂某个问题时，我就改写成一个以令吉计算的实例，换回一句话的答复。
+计算器合并进系统的当天，我发现它只根据中介的累计佣金来判断等级。那些在入职时就定了等级、或者靠晋升升级的中介，都被按最低一级发钱。25 个样例全都是从累计佣金推算等级，所以 25 个全过了。
 
-这些答复变成了 `fixtures/golden.ts` 里的 25 个 golden example（标准样例）。每个样例都有标题、出自哪条规则或哪个问题、一份输入，以及预期的确切明细和公司所得：
+修复后改成取两者中较高的那个。教训在样例本身：计算器读取的每一项资料，都应该有一个样例对应，可选的也不例外。下次我也会请客户先自己算几个难的案例，这样我们比对的是两份各自算出的答案，而不是一个人审批另一个人的答案。
 
-```ts
-{
-  id: "G01",
-  title: "Seller on the bottom step, two uplines",
-  source: "Worked example from the client",
-  input: deal({ grossSen: rm(10_000), uplines: up(0, 0) }),
-  expected: {
-    lines: [["S", "seller", null, 4500], ["U1", "tier", 1, 400], ["U2", "tier", 2, 200]],
-    companyRm: 4900,
-  },
-},
-// engine.test.ts还会检查每一sen都有着落
-expect(paid + r.companySen).toBe(r.distributableSen);
-```
+同一个星期还有一个小问题：第一版查的是中介现在所在的团队，而不是成交日期当天的团队。凡是要问“这个人属于哪个组？”的规则，从第一天起就该带上日期。
 
-金额以令吉表示，跟财务的写法一致。预期会失败的样例则带上错误代码，例如 `CAP_EXCEEDED`。另外还有一个 property test（属性测试）随机生成 2,000 笔交易；整个引擎测试文件共 37 个测试，大约 120 ms 跑完。
+## 每笔佣金都要两个人经手
 
-25 个样例里，只有两个的金额是客户给的。另外 23 个是我按双方确认的规则手算出来的。财务对全部 25 个签字确认之前，这个功能仍然不能上线。
+只有在 Regal 收齐这笔成交的款项之后，才能申请佣金。财务把每笔申请放进一张付款凭单，再由另一个人完成。如果完成凭单的人就是开凭单的人，数据库本身会拒绝；如果完成凭单的人正是这张凭单要付钱的中介，系统也会拒绝。
 
-## 每笔发放都要两个人经手
+![佣金发放页面：Regal 收到款项后才能申请佣金，由财务核对，再由另一个人完成付款凭单](../../../src/assets/images/notes/commission-engine-golden-examples/payouts.webp)
 
-只有在 Regal 收齐这笔成交的款项之后，才能提出佣金申请。财务把每笔申请放进一张付款凭单（payment voucher），再由另一个人完成。endpoint 之外还有一道 check 约束 `completed_by IS NULL OR completed_by <> created_by` 兜底。如果完成凭单的人正是这张凭单要付钱的中介，endpoint 也会拒绝。
+已完成的付款凭单目前还没办法撤销，因为财务还没定好这部分的规则。
 
-## 如果重来我会怎么做
+## 如果你的生意靠佣金运转
 
-golden example 只能测到我想得到要放进去的情况。引擎合并的当天，我发现它只根据累计佣金来判断中介的等级，结果那些在启用时设定等级、或靠晋升升级的中介，都被按最低一级发钱。25 个样例全都是从累计佣金推算等级，所以 25 个全过了。修复（commit `6238df5`）改成取两者中较高的那个。现在的我会为引擎读取的每个字段都写一个 golden example，可选字段也不例外。
-
-下次我也会请客户先自己算几个难的案例，这样我们比对的是两份独立的答案，而不是一个人审批另一个人的答案。
-
-第一版 `resolveLadder` 读取的是成交中介当前所在的团队，后来我改成读成交日期当天的团队。凡是要问“这个人属于哪个组”的规则，从第一天起就该带上日期。
-
-已完成的付款凭单目前仍然没办法撤销，因为财务还没定好这部分的规则。
-
-## 如果你也在做类似的系统
-
-- 调用引擎之前，先把所有跟日期有关的事实定下来，以普通值的形式传进去。
-- 用整数的最小货币单位，每条明细向下取整，并断言明细加上余数等于总额。
-- 两人经手的规则除了在 endpoint 检查，也要用数据库约束强制执行。
+- 问你的开发者：改了今年的费率之后，去年的佣金重算出来还会一样吗？如果答案是“我们会重新计算”，那就不会一样。
+- 在任何人动手开发之前，先写下 20 笔左右真实的成交，以及每个人该拿的确切金额。这份清单就是规格，日后有争议也靠它解决。
+- 把棘手的情况也放进清单：晋升、已离职的中介、刚好碰到封顶的成交。
+- 让发佣金成为一件必须两个人经手、由系统强制执行的事，而不是靠习惯。

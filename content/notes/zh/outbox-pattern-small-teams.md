@@ -1,106 +1,52 @@
 ---
-title: "小团队的 Outbox 模式：电邮、GA4 和 WhatsApp"
-description: "我如何把电邮、GA4 purchase 事件和 WhatsApp 发送写成 outbox 记录，跟业务数据放在同一个 Postgres 事务里，再用 SKIP LOCKED worker 逐一发出去。"
-tags: ["Postgres", "TypeScript", "Outbox Pattern", "Reliability", "WhatsApp"]
+title: "客户付了钱，确认电邮呢？"
+description: "我怎样确保付了款的客户一定收到电邮或 WhatsApp 消息，以及为什么收据重复发一次没关系，营业额重复算一次却不行。"
+tags: ["Payments", "Email", "WhatsApp", "Reliability"]
 ---
 
-Stripe webhook 把订单标记为已付款，commit，然后才去调用电邮服务商。结果服务商超时了。客户付了钱，却一直没收到你的消息，而数据库里也没有任何地方记得还欠客户一封电邮。反过来做更糟：电邮先发出去，事务却 rollback 了，客户手上拿着一封确认信，确认的却是一张根本不存在的订单。
+客户在网上付了款。你的系统把订单标记为已付款，接着请电邮服务发出确认信。偏偏那一分钟电邮服务很慢，干脆放弃了。客户付了钱却什么都没收到，而系统里也没有任何地方记得还欠客户一封电邮。顺序反过来更糟：电邮先发出去，订单却没存进去，客户手上拿着一封确认信，确认的是一张根本不存在的订单。
 
-今年我遇到这个问题两次。一次是在 MagGrading（一家马来西亚的卡牌评级服务），涉及客户电邮和服务端的 GA4 purchase 事件。另一次是给一家车行做的 AI WhatsApp 销售助理，那里的副作用是一条发到买家手机上的消息。两个项目最后都在 Postgres 里放了一张 outbox 表，不同的地方在于发送出错之后怎么处理。
+今年我遇到这个问题两次。一次是在 MagGrading（一家马来西亚的卡牌评级服务），涉及客户电邮，以及发给 Google Analytics 的购买数据。另一次是给一家车行做的 AI WhatsApp 销售助理，消息直接落在买家的手机上。两个项目最后用了同一个解法，不同的地方在于发送出错之后怎么处理。
 
-![Outbox 架构：业务写入和 outbox 记录在同一个 Postgres 事务里 commit，然后由 MagGrading 的分发器和车行项目的 jobs worker 把记录发送到 AutoSend、GA4 和 Meta，每个都有自己的重试规则](../../../src/assets/images/notes/outbox-pattern-small-teams/outbox-architecture.zh.webp)
+## 把承诺和付款记在同一个地方
 
-## 目录
+保存订单和发电邮没办法一步完成，哪个排在后面，哪个就可能在前一个已经发生之后失败。所以保存订单时，系统会在同一个数据库、同一次保存里，顺手写下一笔记录：“这位客户还欠一封确认电邮”。工程师把这叫做 outbox。它就像跟销售记录写在同一本簿子里的待办清单，再由另一个发送程序按清单逐一发出。
 
-- [为什么要把副作用写成一行记录](#为什么要把副作用写成一行记录)
-- [在业务事务里入队](#在业务事务里入队)
-- [Dispatcher 怎么跑](#dispatcher-怎么跑)
-- [重复发送比漏发更糟的时候](#重复发送比漏发更糟的时候)
-- [我踩过的坑](#我踩过的坑)
-- [如果你这周就要加 outbox](#如果你这周就要加-outbox)
+如果订单没存成功，这笔记录也跟着消失，就不会为一张不存在的订单发出电邮。如果电邮服务挂了，记录下一轮还在。MagGrading 付款程序里有一句注释说得很好：提醒是 "in the same transaction as the confirmation so a reminder obligation is exactly as durable as the payment record it belongs to."，意思是提醒和确认写在一起，所以“要发提醒”这件事和它所属的付款记录一样可靠。
 
-## 为什么要把副作用写成一行记录
+Stripe 有时会把同一笔付款通知两次，所以每张订单的每一种消息只能欠一次，第二次通知不会在清单上多加任何东西。
 
-数据库事务和对 AutoSend 或 Meta 的 HTTP 调用，没办法一起 commit。哪个后执行，哪个就可能在前一个已经生效之后失败。Outbox 模式的思路是干脆不去追求两者的原子性：在业务事务里写一行记录，表示“这里欠了一封电邮”，再由另一个 worker 稍后把这些欠着的记录变成 API 调用。
+分析数据有一个例外：如果 Google Analytics 的记录生成失败，系统只记下错误然后跳过。一张已付款的订单，绝不能因为一份报表而被撤销。
 
-如果事务 rollback，这行记录也跟着 rollback，就不会凭空多出一封电邮。如果服务商挂了，下一轮执行时记录还在。MagGrading 的 Stripe webhook 里有一句注释说得很好：提醒是 "in the same transaction as the confirmation so a reminder obligation is exactly as durable as the payment record it belongs to."，意思是提醒和确认写在同一个事务里，所以“要发提醒”这件事和它所属的付款记录一样持久。
+## 收据重复发没关系，营业额重复算不行
 
-## 在业务事务里入队
+发送程序每 30 分钟跑一次，每轮最多发 25 封电邮，到目前为止最忙的一个小时也能一轮清完。两轮之间数据库可以关掉休息，主机费用因此省下来。发送失败的电邮会隔一段越来越长的时间重试，失败 10 次就标记为失败。
 
-下面是收件柜台收到客户卡牌时的代码。电邮是事务关闭前的最后一次写入。
+电邮偶尔会发两次：如果发送程序刚发出去、还没来得及打勾就崩溃了，客户就会收到两封。收据的话，这可以接受。
 
-```ts
-await db.transaction(async (tx) => {
-  await tx.update(submissions)
-    .set({ status: "received", receivedBy: staffId })
-    .where(and(eq(submissions.id, id), eq(submissions.status, fromStatus)));
-  await tx.insert(auditLog).values({ entityType: "submission", entityId: id, action: "intake_received" });
+Google Analytics 就不行。Google 没办法认出同一笔购买被报了两次。我的第一版对不确定有没有发成功的数据，也像电邮那样重发，结果 Google Analytics 把 22 笔交易算成 24 笔购买，营业额多报了 4.4%。现在只要发送程序无法确定某笔购买有没有被记录，就会标记出来交给人工检查，不再重发。我宁可偶尔少一笔数据，也不要让营业额报表虚高。
 
-  // 用 ON CONFLICT DO NOTHING 插入一行 message_outbox
-  await queueSubmissionReceivedNotification(tx, id);
-});
-```
+## WhatsApp 的要求更严格
 
-这个 helper 接收的是 `tx`，而不是全局的 `db`，所以除非刻意绕路，否则你没办法在事务之外把客户电邮排进队列。Outbox 表在 `(related_submission_id, message_type)` 上有唯一键。Stripe 会重复投递 webhook，第二次投递撞上冲突，就什么都不会入队。这是队列层面的幂等（idempotency），它的承诺比 exactly-once delivery（恰好送达一次）要弱。
+买家手机上收到重复的消息，比收到重复的电邮难看得多，而且 WhatsApp 有自己的规则。买家回复 STOP 之后，只会收到一条确认，之后什么都不会再收到。自由文字消息只能在买家最后一条消息后的 24 小时内发出。助理主动发出的模板消息，每间门店每天最多 40 条。
 
-GA4 是唯一一个可以通融这条规则的地方。它的 payload builder 可能会抛错（比如价格变动导致商品总额和实际扣款总额对不上），而 analytics 绝对不能让一笔已付款的订单 rollback，所以这个错误会被 catch 下来并记录。这之所以行得通，是因为它在任何 SQL 执行之前就抛错了。在 Postgres 事务里，只要有一条语句失败，整个事务就会被 abort，就算 catch 住 JavaScript 错误也救不回来。
+所以助理发出的每一条消息，都要经过同一道关卡：检查这些规则，再把它加进清单，而且只加一次。不管买家发了多少条消息、系统重试了多少次，买家只会收到一次问候。真正发送之前还会再检查一次 STOP，因为买家可能在消息排队之后才回复 STOP。
 
-## Dispatcher 怎么跑
+当 WhatsApp 的回应不明确，例如请求超时、消息可能已经送达，这条消息就绝不会再发。WhatsApp 之后会回报消息是已送达、已读还是失败，以那个为准。
 
-一个定时任务每 30 分钟调用一次内部路由。每次迭代都在自己的短事务里认领一行：
+## 一路上出过的错
 
-```sql
-SELECT id, recipient, subject, body, metadata, attempt_count
-FROM message_outbox
-WHERE channel = 'email'
-  AND ((status = 'pending'
-        AND (attempt_count = 0
-             OR updated_at < now() - (interval '1 minute' * least(attempt_count, 30))))
-    OR (status = 'sending' AND updated_at < now() - interval '10 minutes'))
-  AND approval_status IN ('auto', 'approved')
-  AND (scheduled_for IS NULL OR scheduled_for <= now())
-ORDER BY created_at
-LIMIT 1
-FOR UPDATE SKIP LOCKED;
-```
+- 旧的出货提醒被标上了一个数据库不接受的状态。每次尝试都失败，于是同一条提醒每一轮都重试，永无止境。
+- 加入 App 推送通知时，没有告诉数据库多了这种消息类型。因为“欠一条消息”的记录和业务本身是一起保存的，收件、出货和取件三个画面全都出错，直到修好为止。
+- 加入定时发送时，所有现有消息都没有发送时间。如果检查写得马虎，这些消息会被当成“还没到时间”，所有客户电邮就会悄悄停掉。
 
-`SKIP LOCKED` 可以防止两次重叠的 tick 抢到同一行。Dispatcher 先把这行标记为 `sending`，把 `attempt_count` 加一，然后 commit，之后才去调用服务商，所以在慢吞吞的 HTTP 请求期间不会一直持有锁。`sending` 加上 `updated_at` 就相当于一个 10 分钟的租约（lease）：如果进程在发送途中挂掉，这行会重新回到队列。
+用假数据跑的测试全都过了，因为假数据没有真实数据库的那些规则。拿一份真实数据库的临时副本来跑，才把它们抓出来。
 
-同一条查询也负责退避（backoff）：第一次失败后等一分钟，第二次失败后等两分钟，最多等 30 分钟。尝试 10 次之后，或者 AutoSend 返回 4xx（408 和 429 除外，这两个会继续重试），这行就会被标记为 `failed`，当作死信处理。每个 tick 在 50 秒的时间预算内最多发送 25 封电邮。30 分钟的间隔让 Neon 数据库在两次执行之间可以 scale to zero，而每次 25 封，已经足够一次清完我们到目前为止最忙的那个小时。
+还剩一个取舍：每 30 分钟一轮，MagGrading 的电邮最多可能要等半小时。收据的话，这没问题。
 
-## 重复发送比漏发更糟的时候
+## 如果你的系统会发电邮或 WhatsApp 消息
 
-电邮是 at-least-once（至少一次）。如果 AutoSend 已经接收了消息，进程却在写入 `sent` 之前崩溃，租约过期后客户可能会收到两封。对收据来说，这可以接受。
-
-对 GA4 就不行了。Measurement Protocol 没有幂等键，也不会根据 `transaction_id` 去重。GA4 的循环一开始也像电邮那样重发过期的 `sending` 记录，结果正式环境里 22 笔交易出现了 24 个 purchase 事件，营收多算了 4.4%。现在过期的 GA4 记录会被标记为 `failed`，附上 `delivery_status_unknown`，留给人来处理。我宁可偶尔丢一个事件，也不要让营收报表虚高。
-
-WhatsApp 助理的要求又更严格。回复 STOP 的买家只会收到一条确认，之后什么都不会再收到。自由文本只能在买家最后一条消息之后的 24 小时内发送，模板消息每个门店每天最多 40 条，而且同一条消息在别人手机上出现两次，比重复的电邮难看得多。所以每条外发消息都要经过同一个 `send()` 函数，而这个函数从不直接调用 Meta。它会锁住对话（thread）那一行，检查上面这些规则，然后写入一行带唯一键的 outbox 记录，例如问候语的键是 `greet:${threadId}`。不管买家发了多少条消息、job 重试了多少次，问候语都只有一条。
-
-一张通用的 `jobs` 表负责消化 outbox，用的是同样的 `SKIP LOCKED` 认领方式，加上 60 秒的租约。Worker 在发出 HTTP 调用之前会再检查一次 STOP，然后把 Meta 的响应分成三类：
-
-```ts
-if (code === "ECONNREFUSED") return { retry: true };            // 根本没离开本机
-if (timedOut) return { uncertain: true };                        // 可能已经到了 Meta
-if (res.ok && json?.messages?.[0]?.id) return { ok: true };
-if (res.status === 429 || res.status >= 500) return { retry: true };
-return { retry: false };                                         // 被永久拒绝
-```
-
-结果不确定的记录永远不会重试。每次发送都会把自己的 outbox id 放进 `biz_opaque_callback_data`，之后由 Meta 的状态 webhook 来确定最终结果（sent、delivered、read 或 failed）。另外还有一道防线：只有 outbox 模块可以 import Cloud API client，由一个小小的 import 检查脚本来强制执行。
-
-## 我踩过的坑
-
-- 过期的出货提醒被标记成 `status = 'skipped'`，但表的 CHECK 约束不允许这个值。UPDATE 抛错，认领被 rollback，结果这条提醒每个 tick 都在重试，永无止境。手机推送上线时，channel 约束里漏了 `push`，而 outbox 的插入是跟着业务事务一起跑的，所以收件、出货和取件全部返回 500，直到约束修好为止。
-- 加上 `scheduled_for` 的时候，所有现有记录的这一栏都是 NULL。如果只写 `scheduled_for <= now()`，就一行都匹配不到，所有客户电邮会悄无声息地停掉。
-- 这两个问题单元测试都通过了，因为 mock 出来的数据库既没有 CHECK 约束，也没有 NULL 语义。最后是在一个临时的 Neon branch 上跑了一遍，才把它们抓出来。
-- MagGrading 的电邮、GA4 和推送各有一套几乎一模一样的循环。车行项目就干净得多：jobs 表负责认领、租约和退避，每个 sink 只需要决定什么算成功、什么算重试、什么算不确定。下次再做 MagGrading，我会照这个方式来写。
-
-30 分钟一次的 tick，意味着 MagGrading 的电邮最多可能要等半小时。对收据来说没问题。哪天不行了，下一步就是 LISTEN/NOTIFY。
-
-## 如果你这周就要加 outbox
-
-- 让入队 helper 接收事务 handle，用类型把调用方推向正确的写法。
-- 给每一行一个天然的幂等键，加上唯一约束，插入时用 `ON CONFLICT DO NOTHING`。
-- 在 HTTP 调用之前先 commit `sending`，并针对每个 sink 决定过期的 `sending` 记录代表什么：电邮就重发，GA4 或 WhatsApp 就隔离起来。
-- 把服务商的错误分成可重试、永久失败和未知三类，只让可重试的回到队列。
-- 上线之前，先用真正的 Postgres 跑一遍 dispatcher。
+- 问你的开发者：客户付了款，而电邮服务刚好停了十分钟，会怎样？“那封就丢了”是错误答案。
+- 问一问：同一笔付款被通知两次，会不会发出两封确认信，或者算成两笔销售？
+- 按渠道决定，无法确定消息有没有发出时该怎么办：收据重发没关系，销售数据或 WhatsApp 消息靠猜来重发就不行。
+- 确认系统用真实数据库的副本测试过，而不只是假数据。

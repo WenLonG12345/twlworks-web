@@ -1,97 +1,74 @@
 ---
-title: "Cashless Event Coins: Booth QRs, Rate Limits and First-Payment Locks"
+title: "Cashless Coins at a Card Convention: Every Payment Counted Once"
 date: "2026-11-14"
-description: "How I built Kokoro Coins for TCGKL Convention 2026: a double-entry ledger, booth QR payments that post once, per-action rate limits and vendor locks."
-tags: ["PostgreSQL", "TypeScript", "Payments", "System Design", "Load Testing"]
+description: "How Kokoro Coins let visitors pay booths at TCGKL Convention 2026 without a coin lost or counted twice, even when the hall Wi-Fi dropped mid-payment."
+tags: ["Events", "Payments", "Cashless", "Vendors"]
 coverImage: "/images/notes/cashless-event-coins.png"
 ---
 
-TCGKL Convention 2026 ran at KLCC from 6 to 8 November, and for those three days visitors could pay vendor booths with Kokoro Coins, an in-event currency. A member gets coins from a voucher code or a stamp rally, scans a booth QR and slides to pay. After the show, finance pays each vendor real money for the coins they collected, so every coin has to land exactly once, even when the hall Wi-Fi drops mid-payment or two people scan the same QR.
+TCGKL Convention 2026 ran at KLCC from 6 to 8 November, and visitors could pay vendor booths with Kokoro Coins, a currency that only works at the event. A member gets coins from a voucher code or the stamp rally, scans a booth's QR code and slides to pay.
 
-The member wallet on tcgkl.com, the vendor app on vendor.tcgkl.com and `/admin/coins` share one tRPC API and one Postgres database through Drizzle. A `coins` feature flag gated everything and doubled as the kill switch.
+After the show, finance pays each vendor real money for the coins they collected, so every coin has to land exactly once. A coin counted twice is money paid out for nothing. A coin lost is a vendor who says they were short-changed, and nobody can prove otherwise. Both get likelier when the hall Wi-Fi drops mid-payment or two people scan the same QR at once.
 
-![Flowchart of a Kokoro Coins payment: a one-time charge QR and a static booth QR both lead into spend() inside one database transaction, while the loser of a QR race and a retried booth payment end up as harmless duplicates](../../src/assets/images/notes/cashless-event-coins/pay-flow.webp)
+## Every coin movement is written down and never erased
 
-## A ledger, with the balance column as a cache
+Each payment and top-up is recorded like a line in a receipt book: never edited, never torn out, and no wallet can go below zero. A check every night confirms the balances still match the lines, and alerts me if they don't.
 
-A single `balance` column can't explain itself when a vendor questions a payout. A pure ledger can, but every spend would have to sum a growing table and there is no single row to lock. I kept both. Every movement is one `coin_transactions` row plus ledger entries that sum to zero, and `coin_accounts.balance` caches the entry sum in the same database transaction. A `CHECK (balance >= 0)` on every account except the system `issuance` account backstops bugs, and entries are never updated or deleted.
+A wallet handles one payment at a time. In testing, five people tried to spend 30 coins each from the same 90-coin wallet at the same moment, and exactly three went through. One switch controlled the whole feature, so the organiser could turn coins off for everyone at once.
 
-Every write goes through one function that inserts the transaction first and treats a duplicate idempotency key as already done:
+## Two people, one QR, one payment
 
-```ts
-const [txn] = await tx
-  .insert(coinTransactions)
-  .values(values)
-  .onConflictDoNothing({ target: coinTransactions.idempotencyKey })
-  .returning();
-if (!txn) {
-  throw new TRPCError({ code: "CONFLICT", message: "This coin operation was already processed." });
-}
-```
+At a busy booth, the vendor keys in an amount and shows a QR that lasts two minutes. Their screen turns green only when the system confirms the payment, not when the member's phone says so.
 
-Keys come from the thing being paid for, such as `spend:{chargeId}` or `voucher:{codeId}:{userId}`, so a retry of the same action produces the same key. Every spend starts with `SELECT ... FOR UPDATE` on the member's account row, which serialises a wallet, and takes the soonest-expiring coin lot first. A database test fires five concurrent 30-coin spends at a 90-coin wallet and asserts exactly three succeed. A daily reconcile cron checks that cached balances still match their entries and alerts Sentry if they don't.
+![A test booth's vendor screen: coins collected today and each payment with its receipt code (payer names blurred)](../../src/assets/images/notes/cashless-event-coins/vendor-today.webp)
 
-## Two QR flows at a busy booth
+Sometimes two members slide on the same QR. Only one can claim it, and the other is told it's already paid. If the winner doesn't have enough coins, nothing moves and the QR is free again.
 
-For a one-time charge QR, the vendor keys an amount and the server creates a pending charge with a random token that lives two minutes. Only its SHA-256 hash is stored. The vendor's screen polls every 1.5 seconds and turns green only when the server says paid. The double-pay guard is the `WHERE` clause:
+Both phones then show a 4-character receipt code. It leaves out 0 and O, and 1, I and L, because the code gets read aloud across a table in a noisy hall.
 
-```ts
-const [charge] = await tx
-  .update(coinCharges)
-  .set({ status: "paid", paidByUserId: ctx.user.id, receiptCode: newReceiptCode() })
-  .where(and(
-    eq(coinCharges.tokenHash, tokenHash),
-    eq(coinCharges.status, "pending"),
-    gt(coinCharges.expiresAt, sql`now()`),
-  ))
-  .returning();
-if (!charge) throw new TRPCError({ code: "BAD_REQUEST", message: "Already paid, cancelled or expired." });
-return spend(tx, { userId: ctx.user.id, vendorProfileId: charge.vendorProfileId,
-                   amount: charge.amount, chargeId: charge.id, actorUserId: ctx.user.id });
-```
+## A paper poster that can't charge twice
 
-Two members sliding on the same QR both run it, and only one gets a row back. If `spend()` then fails, say for lack of coins, the transaction rolls back and the charge returns to `pending`. Both screens show a 4-character receipt code with no `0/O` or `1/I/L`, because it gets read aloud across a table.
+Each booth also had an A4 poster with a fixed QR code, where the member types the amount on their own phone. Here a double slide or a page reload could easily send the same payment twice. So the phone gives each payment its own reference number and holds on to it until it knows the outcome. If the payment arrives again, the system shows the original receipt instead of charging again.
 
-The static booth QR is an A4 poster with a fixed QR, and the member types the amount. There is no pending charge to flip, so the page mints a `paymentId` UUID, keeps it in sessionStorage until the outcome is known, and the server uses it as the charge's primary key. A double slide or a reload posts once and replays the receipt. A pre-event review found the first replay could return another vendor's receipt, so a replay must now match payer, booth and amount. The same review fixed the wording: the page says "nothing was taken" only on a 4xx, and "couldn't confirm" on a dropped connection or a 5xx, because on venue Wi-Fi the request may have committed.
+A review before the event found a hole: a repeated payment could show another vendor's receipt. Now a repeat must match the same payer, booth and amount.
 
-## Rate limits sized to the input
+The same review fixed the wording. The page says "nothing was taken" only when the system clearly refused the payment. When the connection drops or the server fails, it says "couldn't confirm", because on venue Wi-Fi the payment may well have gone through.
 
-Each coin mutation gets a per-actor fixed-window limit:
+## Free coins can't be farmed
 
-```ts
-const COIN_LIMITS = {
-  redeem:       { windowS: 60, max: 10 },
-  pay:          { windowS: 60, max: 20 },
-  createCharge: { windowS: 60, max: 60 }, // keyed per booth
-} as const;
-```
+Admins create batches of voucher codes, each worth a set number of coins, with a redeem-by time and a limit per member. Every coin issued also counts against a budget for the event, and the system won't go over it even when hundreds of people redeem at once.
 
-Charge and booth tokens are 18 random bytes, so the `pay` limit is there for runaway clients more than attackers. Voucher codes like `TCG-7QM2-9XK4` are short enough to type, which makes `redeem` the tight one. Limits are keyed by user or booth, never IP. The event-day load test a week later showed a per-IP limit of 60 sign-in codes a minute would cap a whole venue Wi-Fi at one sign-in a second. `checkRateLimit` uses Redis `INCR` and falls back to a Postgres counter, added after the 28 October review noted that a Redis outage would otherwise have taken coin payments down.
+![The stamp rally page with 984 prizes claimed](../../src/assets/images/notes/2026-wrapped/tcgkl-stamp.webp)
 
-## Issuing coins without farming
+Stamp rally codes give coins only when an attendee finishes the rally. Photos of the rally QRs could get passed around, and I accepted that, because the payout can never exceed the number of codes times the coins per code.
 
-Admins create voucher batches with coins per code, a redeem-by time and a per-member limit. Redeeming locks the code row, then the wallet, and `UNIQUE(code_id, user_id)` backs that up. Every issue also passes an event budget, one conditional `UPDATE ... WHERE issued + n <= cap`, so parallel redeems can't overshoot. Stamp rally codes issue coins only when the attendee finishes the rally. Rally booth QRs can leak as photos, and I accepted that because the payout can never exceed codes times coins per code.
+Limits on how often someone can try codes or payments count per person, not per internet connection. A whole hall shares one venue Wi-Fi, and a per-connection limit would have let only one person in the hall sign in each second.
 
-## Locking a vendor after the first payment
+## Once a vendor has been paid, they can't be switched off
 
-On 4 November, two days out, the owner ruled that admins must not turn coins off for a vendor once a transaction may have happened. A server-side check joins roster rows to paid charges at that event, and `bulkSetCoins` refuses to switch off any vendor it finds, names them and changes nothing. Email changes and removals are refused for locked vendors too, since the roster email decides which login owns the booth.
+On 4 November, two days before doors opened, the owner made a rule: once a vendor may have taken a coin payment, admins must not turn coins off for them. The system now refuses, names those vendors and changes nothing. Their login email is locked too, since it decides who owns the booth.
 
-An unpaid QR locks nothing, so setup mistakes stay fixable until someone pays. Admins can still stop a bad vendor by rejecting their registration, which kills charges and booth QRs at once, or flip the `coins` flag for everyone. Rejecting and paying both take a Postgres advisory lock on the vendor id first, so a payment that began before a rejection is refused.
+A QR nobody has paid locks nothing, so setup mistakes stay fixable until the first real payment. A bad vendor can still be stopped by rejecting their registration, which kills their QR codes at once.
 
-## Load testing the pay path
+## A rehearsal with 1,600 fake members
 
-The k6 script ran against a disposable database seeded with 1,600 members at 50 coins each and 10 vendors. It covered 20 races where two members pay the same QR at the same instant, one-time QR payments with 3× and 5× bursts, booth QR retries that must return the same receipt, and each vendor's Today screen polled from two devices. A read-only checker then ran ten invariants, including "no paid charge exists that k6 didn't see confirmed".
+Before the event I rehearsed on a throwaway copy of the system: 1,600 fake members with 50 coins each and 10 vendors. It staged 20 races where two members pay the same QR at the same instant, sudden bursts of payments, and repeated poster payments that must return the same receipt.
 
-The recorded run on 28 October used Postgres 16 in Docker on my Mac: 623 payments plus 20 races, `pay` p95 of 85 ms, no 5xx, all ten invariants passing. That run checks correctness. It says little about latency on the production database.
+Afterwards a separate check confirmed ten rules in the records, such as "no booth has a paid charge the test never saw confirmed". The run on 28 October handled 623 payments and the 20 races with no errors and all ten rules holding. It ran on my laptop, so it proves the money adds up, not how fast the live system is.
 
-## Running it on the day
+## On the day
 
-The pilot was planned for 5 to 10 vendors. My commits during the show were admin tooling. The biggest was a Booth QRs tab on day 2, with a "Download all" that writes one A4 poster per PDF page for vendors who had never opened their booth QR. Coins expired at 11pm on the last day, the expiry sweep ran at 00:05 Malaysia time and the reconcile check at 00:30.
+The pilot was planned for 5 to 10 vendors, and my changes during the show were tools for the organiser's staff. The biggest came on day 2: a "Download all" button that prints one A4 booth poster per page, for vendors who had never opened their booth QR. Coins expired at 11pm on the last day.
 
-## Trade-offs and what I'd change
+## What I'd still fix
 
-Every mint updates the same `issuance` row, so issues serialise. That's fine at event scale, but a giveaway to thousands at once would queue there, and sharding issuance per event is the fix.
+The vendor rule has a gap. The "has this vendor been paid?" check and the first payment don't wait for each other, so a payment landing in between can slip past. The coins stay correct, and only the admin guard can be beaten.
 
-The vendor lock has a gap. The roster check and the first payment don't share a lock, so a payment landing between them can slip past. The ledger stays correct and only the admin guard can be raced. Taking the vendor advisory lock in the roster mutations would close it.
+The money tests don't run automatically on every change yet, the rehearsal never covered vouchers or refunds, and the fraud warnings I planned were never built. Two of the nine must-fix items from the review were the app sounding more certain than it was, so next time I'd write the "couldn't confirm" screen before the happy path.
 
-The coin database tests aren't in CI, k6 has no redeem or refund scenarios, and the fraud flags I planned were never built. Two of the nine must-fix review items were the client claiming certainty it didn't have, so next time I'd write the "couldn't confirm" path before the happy path.
+## If you're running cashless payments at an event
+
+- Ask what the customer's phone says when the Wi-Fi drops mid-payment. "Couldn't confirm" is honest. "Nothing was taken" may not be true.
+- Rehearse two people paying the same QR at the same instant, and check only one pays.
+- Set a total budget for free coins before you hand out any codes.
+- Decide early who may switch a vendor off, and block it once money has moved.

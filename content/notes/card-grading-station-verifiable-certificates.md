@@ -1,117 +1,76 @@
 ---
-title: "Card Grading Software: From Intake to a Certificate Anyone Can Verify"
+title: "A Certificate Number Is a Promise: Building Software for Card Grading"
 date: "2026-12-01"
-description: "A card's trip through two grading systems as a forward-only state machine, and why a voided cert number must still resolve years later."
-tags: ["PostgreSQL", "TypeScript", "State Machines", "System Design"]
+description: "What broke in two card grading shops' software, from WhatsApp messages about cards still overseas to a real certificate that looked fake, and how I fixed it."
+tags: ["Card Grading", "Collectibles", "Operations", "Customer Trust"]
 coverImage: "/images/notes/card-grading-station-verifiable-certificates.png"
 ---
 
-A buyer at a card show scans the QR code on a graded Pokémon slab and decides whether to pay. That scan might happen three years after grading, long after anyone remembers the card. Whatever the page says has to be true, and the page has to exist.
+A buyer at a card show scans the QR code on a graded Pokémon slab and decides whether to pay. That scan might happen three years after grading, long after anyone at the shop remembers the card. Whatever the page says has to be true, and the page has to exist. If it says "not found", the buyer walks away thinking the slab is fake.
 
-I've built software on both sides of that slab. At MagGrading (MAG), a grading company in Malaysia, I worked on the staff app where certificates are minted. At AeroGrading, a walk-in counter that sends collectors' cards to PSA, CGC, Beckett and MAG, I worked on per-card tracking and grader batches. Both use a forward-only state machine for the card, and MAG adds one hard rule: a cert number that has been minted never comes back as "not found".
+I've built software on both sides of that slab. At MagGrading (MAG), a grading company in Malaysia, I worked on the staff app where certificates are issued. At AeroGrading, a walk-in counter that sends collectors' cards to PSA, CGC, Beckett and MAG, I worked on tracking each card and each parcel sent to a grader.
 
-![State machine of a MAG certificate: intake and grading, second-person review, cert assigned, encased slab; a voided or regressed card has its number copied to retired_certs by a trigger and can be reopened back to grading, and the public verify page answers OK for live certs and VOIDED for retired ones](../../src/assets/images/notes/card-grading-station-verifiable-certificates/cert-lifecycle.webp)
+## One customer visit, many cards, many places
 
-## Table of Contents
+At AeroGrading a card is logged on an iPad at the counter, photographed, and packed into a parcel for one grader. It spends weeks or months overseas and comes back as a slab.
 
-- [Two systems, one physical card](#two-systems-one-physical-card)
-- [Stages only move forward](#stages-only-move-forward)
-- [Confirming every move](#confirming-every-move)
-- [A cert number is a public contract](#a-cert-number-is-a-public-contract)
-- [Typeahead from verified cards only](#typeahead-from-verified-cards-only)
-- [Nightly checks for stuck cards](#nightly-checks-for-stuck-cards)
-- [Trade-offs and what I'd change](#trade-offs-and-what-id-change)
+![The customer's view of one visit: each card has its own stage and certificate status (demo data)](../../src/assets/images/notes/card-grading-station-verifiable-certificates/customer-card-stages.webp)
 
-## Two systems, one physical card
+The first system gave each visit one status. That broke as soon as a customer's cards split up, some going to PSA and others staying behind for restoration. The rewrite tracks every card on its own, and the visit is only as far along as its slowest card.
 
-At AeroGrading a card is logged on an iPad at the counter, photographed, and put in a batch, which is one parcel to one grader. It spends weeks or months overseas and comes back as a slab.
+An early version also had no "graded" step. Marking a parcel as back jumped straight to "ready", and customers got a "ready to collect" WhatsApp message for cards that were still overseas.
 
-At MAG the card is the unit of work at the grading station: intake, grade entry, a second-person review, cert assignment, encasing, slab photos. A grader enters four whole-number subgrades (centering, corners, edges, surface) and the final grade is derived from them. A cert number only exists once the grade passes review. Where a site lets one operator approve their own grade, that approval is always audit-logged.
+## A double tap told customers their cards were ready
 
-## Stages only move forward
+Staff said one press sometimes made cards "ready to collect". The card history showed why. On the iPad, each button is replaced in the same spot by the next step's button, so a quick double tap ran two steps. Two parcels went from "sent" to "ready" in four to five seconds.
 
-AeroGrading's first system had one status per visit, which broke as soon as some cards went to PSA and others stayed for restoration. The rewrite gives every card its own stage, and the visit's status comes from the slowest card. An early version also had no `graded` step, so "mark back" jumped straight from `at_grader` to `ready` and sent a "ready to collect" WhatsApp message for cards still overseas.
+![Every card keeps a history of who moved it, when and why (demo data)](../../src/assets/images/notes/card-grading-station-verifiable-certificates/card-history.webp)
 
-The forward-only rule lives in the `WHERE` clause, and the history row is written from what actually moved:
+An undo button was out, because a step can send a WhatsApp message or settle money, and you can't unsend either. Now every one-tap step asks first. It shows where the card is moving from and to, and whether the customer gets a message. The button stays disabled until the step is done. It costs staff one extra tap, and I'd keep it.
 
-```ts
-const STAGE_ORDER: CardStage[] = [
-  "received", "restoring", "pending_grade",
-  "at_grader", "graded", "ready", "collected",
-];
+Cards also only move forward. If two staff press buttons on the same card at the same moment, it can't end up further back. Going back is a separate action for an admin, and it needs a written reason.
 
-const moved = await db
-  .update(submissionItems)
-  .set({ stage: args.stage, stageChangedAt: new Date() })
-  .where(and(
-    inArray(submissionItems.id, args.itemIds),
-    or(isNull(submissionItems.stage),
-       inArray(submissionItems.stage, stagesBefore(args.stage))),
-  ))
-  .returning({ id: submissionItems.id, submissionId: submissionItems.submissionId });
-// insert one history row per `moved` row, then recompute each submission's status
-```
+## Dozens of cards were marked back while PSA still had them
 
-Two staff members can press buttons on the same card at once. With the condition in the `UPDATE`, Postgres decides, so a race can't move a card backward. Going backward is a separate, named action: an admin can undo a mistaken "Arrived" with a required reason.
+A records audit at the end of November found dozens of PSA cards marked as returned while PSA said it still had them. Now marking a card as arrived checks what the grader last reported for it, and refuses if the grader hasn't finished. Staff can override with a reason, which goes into the card's history. I kept the override because one grader's status updates were down at the time.
 
-## Confirming every move
+![A parcel of four cards at PSA, with a button to pull the grader's latest status (demo data)](../../src/assets/images/notes/card-grading-station-verifiable-certificates/batch-at-grader.webp)
 
-Staff said one press sometimes made cards "ready to collect". The stage history showed why. Each move button on the iPad is replaced in place by the next stage's button, so a double tap ran two moves, and two batches went from sent to ready within four to five seconds.
+## The certificate number is a public promise
 
-An undo toast was out, because a move can send a WhatsApp message and settle money. So every one-tap move now goes through a `ConfirmMoveButton` that shows the from and to stages and whether the customer gets a message, and stays open with its button disabled until the move lands. It costs one extra tap, and I'd keep it.
+A MAG certificate number is "MAG-" plus eight digits, issued in order and never reused. The slab carries the number and a QR code that opens the certificate page. Once it's laser-engraved, the number ends up in photos and eBay listings. The shop can't take it back.
 
-A records audit at the end of November added one more guard. Dozens of PSA cards had been marked back while PSA said it still had them. "Arrived" now checks each card's last grader status and refuses if the grader hasn't finished, unless staff give a reason that goes into the stage history and audit log. I kept that override because one grader's sync was down at the time.
+![MAG's review queue: a second person approves the grade before a certificate number exists (demo card)](../../src/assets/images/notes/card-grading-station-verifiable-certificates/station-review.webp)
 
-## A cert number is a public contract
+![MAG's public certificate check, which accepts the number with or without "MAG-"](../../src/assets/images/notes/2026-wrapped/maggrading-verify.webp)
 
-A MAG cert number is `MAG-` plus eight digits, sequential and never reused. The slab carries the eight digits and a QR code that opens `/card/<cert>`. Once it's laser-engraved, the number ends up in photos and eBay listings.
+So a number is only issued after a second person has reviewed the grade, and every issue is logged. If a certificate has to be cancelled, say after a refund or a lost dispute, the record and number stay, and the public page says "CERTIFICATE VOIDED".
 
-The sequence call sits inside a guarded `UPDATE`, so a card that isn't approved or already has a number consumes no sequence value:
+The bug was in what happened when a card went back for re-grading. The system quietly wiped its certificate number, and the public check only looked at current cards. A number still engraved on a real slab came back "not found". To a buyer, that reads as a fake.
 
-```sql
-UPDATE cards
-SET cert_number = next_cert_number(),  -- 'MAG-' || lpad(nextval(...), 8, '0')
-    cert_status = 'issued', void_reason = NULL, voided_at = NULL
-WHERE id = $1 AND status = 'approved'
-  AND cert_number IS NULL AND removed_at IS NULL
-RETURNING cert_number;
-```
+The fix keeps a permanent list of every number that has been retired, with the reason. The public check falls back to that list and answers "voided", never "not found". Three numbers had already been lost this way, and I recovered all three from the log of issued numbers. Typing the number with or without "MAG-" finds the same card, and a re-graded card gets a fresh number when it's approved again.
 
-Every mint writes a `cert_assigned` audit row. Voiding, by an admin with a reason or automatically after a refund or lost dispute, keeps the row and the number, and the public page shows "CERTIFICATE VOIDED".
+## One typo spread to other orders
 
-The bug was a trigger, `clear_cert_on_regression`, that nulls `cert_number` when a card moves back before `approved`. The verify lookup only searched `cards`, so an erased number came back "not found" while it was still on a slab. To a buyer that reads as a fake. The fix keeps the trigger and records what it erases:
+The grading station suggests card names, sets and numbers from earlier cards, to save typing. A typo on a card still being graded, or one later cancelled, got suggested on other orders and spread.
 
-```sql
-IF OLD.cert_number IS NOT NULL
-   AND NEW.cert_number IS NOT DISTINCT FROM OLD.cert_number
-   AND NEW.status NOT IN ('approved', 'encased') THEN
-  INSERT INTO retired_certs (cert_number, card_id, card_name, game_category, reason)
-  VALUES (OLD.cert_number, OLD.id, OLD.card_name, OLD.game_category,
-          CASE WHEN OLD.cert_status = 'voided' THEN OLD.void_reason
-               ELSE 'regressed to ' || NEW.status END)
-  ON CONFLICT (cert_number) DO NOTHING;
-  NEW.cert_number := NULL;
-END IF;
-```
+Now only finished, approved cards feed the suggestions. The order on the bench still sees its own drafts, marked "This order · not verified", so a ten-card order of the same printing isn't typed ten times.
 
-The same migration backfilled the three numbers already lost from the audit log. The lookup now falls back to `retired_certs` and returns `voided` for a retired number, never `not-found`. Input is normalized first, so `MAG-00098765` and the bare `00098765` find the same card. A reopen endpoint moves a voided card back to `pending_grade`, and it gets a fresh number at approval.
+## The app knew what staff clicked, not what actually happened
 
-## Typeahead from verified cards only
+The same audit found orders past the grader's deadline, a pickup request nobody saw, slabs shipped back but never marked, and cards at a grader with no order number. The app recorded what staff pressed. Nothing compared that with what the grader, the bank or the shelf said.
 
-The station suggests card names, sets and numbers from earlier cards, so a typo on an in-progress or later voided card spread to other orders. Now only verified cards feed the typeahead: status `approved` or `encased`, a cert number, not voided, not removed. That's one SQL fragment, and the population report uses the same four conditions. The order on the bench still sees its own drafts, tagged "This order · not verified", so a ten-card order of one printing isn't typed ten times.
+A "Needs chasing" page now lists cards at a grader that need a person. Every night at 1am, ten checks run, and the shop gets an email only when a count is higher than the night before. The backlog was already known, and an alert that says the same thing every night gets ignored within a week.
 
-## Nightly checks for stuck cards
+## What I'd do differently
 
-The audit also found orders past the grader's deadline, a pickup request nobody saw, slabs shipped back but never marked, and cards at a grader with no order number. The app recorded what staff clicked, and nothing compared it with what the grader, the bank or the shelf said.
+Wiping the number was the wrong default. Anything with an identifier that leaves the building should get a permanent record the day it's issued. The recovery only worked because issues and cancellations were logged from the start.
 
-A Needs chasing page now lists cards at a grader that need a person. A GitHub Actions workflow runs ten checks at 01:00 Malaysia time and stores each run in `nightly_check_runs`. Any count higher than the previous run's goes to the shop by email and to Sentry. I alert on growth because the backlog was already counted, and the same alert every night gets ignored within a week.
+A re-graded card also nearly got a fresh number that the public page showed as VOIDED, because the old cancellation stuck to the card. Keeping one record per certificate, instead of per card, would have prevented both bugs.
 
-## Trade-offs and what I'd change
+## If you run a grading shop or anything with serial numbers
 
-Nulling the cert number was the wrong default. `retired_certs` patches it, but any identifier that leaves the building should get an append-only record the day it's minted. The backfill only worked because mints and voids were audited from the start.
-
-One card row also holds several certificate lifetimes. Voiding leaves `cert_status = 'voided'` on the card, so without the reset in the mint `UPDATE` a re-graded card would get a fresh number that the verify page called VOIDED. A certificates table with one row per minted number would have prevented both bugs.
-
-`next_cert_number()` and its sequence were applied straight to production for a while and never committed, so a rebuild from migrations would have broken cert assignment. A later migration re-declared them without resetting the sequence.
-
-The chase rule is an estimate: send date plus turnaround in business days times 7/5, plus 14 days of shipping. A grader that's slow by its own standards shows as overdue, which is the point, but it's noisy.
+- Ask your developer what the public page shows for a number that was cancelled or reissued. The only acceptable answers are the card or "voided".
+- For any step that messages a customer or moves money, make staff confirm it. Don't rely on undo.
+- Compare your records against the outside world on a schedule: the grader's status, the bank, the shelf.
+- Alert when a backlog grows, not every time it exists.

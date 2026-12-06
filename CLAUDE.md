@@ -27,7 +27,7 @@ src/layouts/Layout.astro       <html>, all <head> SEO (title template, canonical
 src/pages/[...lang]/           every page; lang is undefined for en (no prefix) and "zh" for /zh/...
   index|services|work|about|contact.astro
   work/[slug].astro            case study per CASE_LIST entry (client work with a slug), en + zh
-  notes/index.astro            engineering write-ups from client work (content/notes)
+  notes/index.astro            write-ups from client work, for business owners (content/notes)
   notes/[slug].astro           one note; /zh renders content/notes/zh/<slug>.md when it exists (bilingual, hreflang), else English text canonicalised to en
 src/pages/404.astro            single English 404 (Vercel serves one for all paths)
 src/pages/robots.txt.ts, sitemap.xml.ts, llms.txt.ts   static endpoints

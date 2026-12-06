@@ -48,9 +48,9 @@
 	},
 	"notes": {
 		"title": "Notes from client work",
-		"lede": "How the systems behind each project are built: the schemas, tests and trade-offs, written up after they ship.",
-		"seo_title": "Engineering Notes from Client Projects in Malaysia",
-		"seo_description": "Technical write-ups from twlworks client projects: payments, load testing, ERP commission maths, grading workflows and AI agents, with code from the real systems.",
+		"lede": "What went wrong, or nearly did, in the systems I build for Malaysian businesses, and what each fix means for the people running them.",
+		"seo_title": "Notes from Client Projects in Malaysia",
+		"seo_description": "Stories from twlworks client projects: event payments, commission payouts, card grading, an AI sales assistant and convention-day traffic, written for business owners.",
 		"back": "All notes"
 	},
 	"project": {

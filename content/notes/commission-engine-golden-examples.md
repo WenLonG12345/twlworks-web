@@ -1,122 +1,73 @@
 ---
-title: "A Commission Engine Checked Against 25 Golden Examples"
+title: "Commission That Never Rewrites a Past Payout"
 date: "2026-11-20"
-description: "How I built an ERP commission engine as a pure function, with snapshotted runs that rate edits can't touch and 25 worked examples as the spec."
-tags: ["TypeScript", "PostgreSQL", "Testing", "Architecture"]
+description: "How I built the commission calculator in a property agency's ERP so last year's payouts stay true when rates change, checked against 25 worked examples."
+tags: ["ERP", "Commission", "Property", "Finance"]
 coverImage: "/images/notes/commission-engine-golden-examples.png"
 ---
 
-An agent closes a property sale and the agency fee comes in. That fee pays the seller, at a rate set by their level, and several generations of uplines above them. Next year finance edits the rates. If the system recalculates last year's sale with this year's rates, a payout that already went out stops matching the record, and nobody can say which number is true.
+An agent closes a property sale and the agency fee comes in. Part of it goes to the agent, at a rate set by their level, and part goes to several generations of uplines above them. Next year finance changes the rates. If the system works out last year's sale again with this year's rates, a payout that already went out no longer matches the record, and nobody can say which number is right.
 
-I designed against that failure when I built the commission engine for Regal Global's ERP. Every rate and amount below is illustrative, not Regal's.
+I built the commission calculator in Regal Global's ERP to stop that happening. Every rate and amount below is illustrative, not Regal's.
 
-![Flow from a booked sale to the pure calculate function, checked against 25 golden examples, then a hash-checked confirm that saves a commission run, and a voucher a second person completes](../../src/assets/images/notes/commission-engine-golden-examples/commission-flow.webp)
+## Every payout keeps a copy of the rules it was paid under
 
-## The engine is a pure function
+The calculator works like a sealed box. It takes a sale and the rules, and gives back who gets what. It never looks anything up on its own, so the same sale and the same rules always give the same answer. Money is counted in whole sen, so decimals can't cause rounding surprises.
 
-The module plan put one principle first: `calculate(input) -> lines`, with no database access, no clock and no floats, so it can be tested exhaustively. Money is integer sen, and rates are thousandths of a percent, so 12.5% is `12_500`.
+![The sales list in Regal's ERP](../../src/assets/images/notes/2026-wrapped/regal-erp-sales.webp)
 
-Every fact with a date in it is settled before the engine runs: the seller's team on the booking date, the ladder version in force that day, and which uplines were still active and licensed. `server/commission.ts` reads those from the database and hands the engine plain values.
+Anything that changes over time is settled before the box runs: which team the agent was in on the booking date, which rate table was in force that day, and which uplines were still active and licensed.
 
-The core loop:
+When finance presses Confirm, the system saves the result together with a full copy of those inputs. A rate change next year edits the rate table, not the saved copy, so last year's payout can be worked out again at any time and comes to the same ringgit. The rate editor also refuses to save a table that could ever pay out more than the cap.
 
-```ts
-const distributable = input.grossSen - input.sstSen - input.externalsSen;
-// ... seller line at sellerPct, rates and gap ceiling picked by seller level
-for (let t = 0; t < Math.min(rates.length, input.uplines.length); t++) {
-  const u = input.uplines[t];
-  lines.push(line(u.agentId, "tier", rates[t], t + 1));
-  paidPct += rates[t];
-  if (gapPaid) continue;
-  const uplinePct = levelTotal(ladder, payLevelIndex(ladder, u.lifetimeSen, u.levelPct));
-  if (uplinePct > sellerPct) {
-    gapPaid = true; // only the first higher upline earns a gap
-    const gap = Math.min(uplinePct, ceiling) - sellerPct;
-    if (gap > 0) lines.push(line(u.agentId, "gap", gap, t + 1));
-    paidPct += Math.max(gap, 0);
-  }
-}
-if (paidPct > ladder.capPct) throw new CommissionError("CAP_EXCEEDED");
-return finish(distributable, lines); // the company keeps the remainder
-```
+## Finance approves exactly what gets saved
 
-Each upline earns a generational override at a rate that depends on the seller's level. The first upline ranked above the seller can also earn the gap between the two levels, up to a ceiling. The ladder editor refuses to save a ladder whose worst case could break its own cap.
+Finance sees a preview before confirming. If anything changed between the preview and the click, say someone edited a rate in another tab, the system sees that the inputs no longer match and refuses. The amounts saved are the amounts finance looked at.
 
-The `line` helper rounds each amount down to the sen, and the company keeps the fractions. My first version rounded half-up, until an independent review found it could push a deal a sen or two over the cap.
+## Mistakes are fixed by adding, never by editing
 
-## Saving the run, inputs included
+Commission lines are never edited or deleted. Recalculating a sale keeps the old result, marks it replaced, and saves a new version. Voiding a sale marks its result reversed, with a reason. Totals count only the current version, so the history stays visible and simply stops counting.
 
-A calculation is stored as a run, and the run keeps its input next to the result:
+Manual corrections go into a separate list of adjustments, each with a reason, and nobody can adjust their own commission.
 
-```sql
-CREATE TABLE erp_commission_runs (
-  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  sale_id     uuid NOT NULL REFERENCES erp_sales(id) ON DELETE RESTRICT,
-  version     integer NOT NULL,
-  status      varchar(20) NOT NULL DEFAULT 'active'
-              CHECK (status IN ('active', 'superseded', 'reversed')),
-  input       jsonb NOT NULL,       -- the full engine input
-  input_hash  varchar(64) NOT NULL, -- sha256 of that input
-  -- ladder_version_id, distributable, company_amount, ended_at ...
-  UNIQUE (sale_id, version)
-);
+## 25 worked examples were the contract
 
--- At most one active run per sale.
-CREATE UNIQUE INDEX erp_commission_runs_one_active
-  ON erp_commission_runs (sale_id) WHERE status = 'active';
-```
+The calculator had a spec before it had code. I wrote the rules up from the client's marketing plan deck and sent 42 numbered questions over two rounds. When a question didn't land, I rewrote it as a worked example in ringgit, and the client could answer it in one line.
 
-The `input` column is the snapshot: the rates, the ladder and the upline chain exactly as they were when finance pressed Confirm. Because the engine is pure, `calculate(run.input)` gives back the same lines forever.
+Those answers became 25 golden examples. Each is a sale with the exact amount every person should get. The first one, on an RM 10,000 fee:
 
-Finance sees a preview first, and the preview returns the hash of its input. Confirm rebuilds the input under the sale's row lock and refuses if the hash differs, so the lines saved are the lines finance looked at.
+| | Gets |
+|---|---|
+| Seller, bottom level | RM 4,500 |
+| First upline | RM 400 |
+| Second upline | RM 200 |
+| Company keeps | RM 4,900 |
 
-## Corrections are new rows
+Every change is checked against all 25 before it ships, along with 2,000 random sales that must each add up to the last sen. The whole check takes about a tenth of a second.
 
-Commission lines are never edited or deleted. Recalculating marks the old run `superseded` and inserts the next version. Voiding a sale marks its run `reversed` with a reason. Lifetime totals and payout balances only count `active` runs, so the old lines stay put and stop counting. There is no clawback, so I skipped negative mirror lines.
+The rounding rule came out of this too. My first version rounded half-up, and an independent review found that could push a sale a sen or two over the cap. Now each amount rounds down and the company keeps the fractions.
 
-Manual corrections go in a separate table of signed adjustments, each with a reason, and nobody can adjust their own commission.
+Only two of the 25 carry amounts the client gave me. I worked the other 23 by hand from the agreed rules, and the feature doesn't go live until finance signs off all 25.
 
-## Golden examples as the spec
+## The bug all 25 examples missed
 
-The engine had a spec before it had code. I wrote the rules up from the client's marketing plan deck and sent 42 numbered questions over two rounds. When the client didn't follow a question, I rewrote it as a worked example in ringgit and got a one-line answer.
+On the day the calculator merged, I found it read an agent's level only from their lifetime commission. An agent whose level was set when they joined, or raised by a promotion, got paid at the bottom rate. All 25 examples worked the level out from lifetime commission, so all 25 passed.
 
-Those answers became 25 golden examples in `fixtures/golden.ts`. Each has a title, the rule or question it comes from, an input, and the exact lines and company share expected:
+The fix pays the higher of the two. The lesson is about the examples: there should be one for every piece of information the calculator reads, including the optional ones. Next time I'd also ask the client to work a few hard cases on their own first, so we compare two independent answers instead of one person approving the other's.
 
-```ts
-{
-  id: "G01",
-  title: "Seller on the bottom step, two uplines",
-  source: "Worked example from the client",
-  input: deal({ grossSen: rm(10_000), uplines: up(0, 0) }),
-  expected: {
-    lines: [["S", "seller", null, 4500], ["U1", "tier", 1, 400], ["U2", "tier", 2, 200]],
-    companyRm: 4900,
-  },
-},
-// engine.test.ts also checks that every sen is accounted for
-expect(paid + r.companySen).toBe(r.distributableSen);
-```
+A smaller one from the same week: the first version looked up the agent's current team, not their team on the booking date. Any rule that asks "which group is this person in?" needs a date from day one.
 
-Amounts are in ringgit, the way finance writes them. Examples that should fail carry an error code such as `CAP_EXCEEDED`. A property test adds 2,000 random deals, and the engine test file runs 37 tests in roughly 120 ms.
+## Two people for every payout
 
-Only two of the 25 carry amounts the client gave me. I worked the other 23 by hand from the agreed rules, and finance sign-off on all 25 is still a release blocker.
+Commission can be requested only after Regal has been paid in full for the sale. Finance puts each request on a payment voucher, and a different person completes it. The database itself refuses a voucher completed by the person who created it, and the system refuses when the person completing it is the agent being paid.
 
-## Two people per payout
+![The Payouts screen: commission is requested once Regal has been paid, finance checks it, and someone else completes the voucher](../../src/assets/images/notes/commission-engine-golden-examples/payouts.webp)
 
-Commission requests open only after Regal has been paid in full for the sale. Finance puts each request on a payment voucher, and a different person completes it. A check constraint, `completed_by IS NULL OR completed_by <> created_by`, backs up the endpoint. The endpoint also refuses when the person completing the voucher is the agent it pays.
+There is still no way to reverse a completed voucher, because finance hasn't agreed the rules for it yet.
 
-## What I'd do differently
+## If commission runs your business
 
-The golden examples only tested what I thought to put in them. On the day the engine merged, I found it read an agent's level only from lifetime commission, so an agent whose level was set at activation or by a promotion got paid at the bottom step. All 25 examples derived the level from lifetime commission, so all 25 passed. The fix (commit `6238df5`) pays the higher of the two. Now I'd write one golden example for every field the engine reads, optional ones included.
-
-Next time I'd also ask the client to work a few hard cases on their own first, so we compare two answers instead of one person approving the other's.
-
-The first `resolveLadder` read the seller's current team. I changed it to read the team on the booking date. Any rule that asks which group a person is in needs a date from day one.
-
-There is still no way to reverse a completed voucher, because finance hasn't agreed the rules for it.
-
-## If you're building something similar
-
-- Resolve every date-dependent fact before calling the engine, and pass it in as a plain value.
-- Use integer minor units, round each line down, and assert that the lines plus the remainder equal the total.
-- Enforce the two-person rule in a database constraint as well as in the endpoint.
+- Ask your developer whether last year's payouts would come out the same after you change this year's rates. If the answer is "we recalculate", they won't.
+- Before anyone builds, write down 20 or so real sales with the exact amount each person should get. That list is the spec, and it settles arguments later.
+- Put the awkward cases in that list: a promotion, an agent who left, a sale that hits the cap.
+- Make paying commission a two-person job that the system enforces, not one that relies on habit.
