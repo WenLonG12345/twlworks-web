@@ -1,0 +1,67 @@
+---
+import { Icon } from "astro-icon/components";
+import { NAV_ITEM_LIST, SITE_CONFIG } from "@/constants";
+import { type Locale, localizedPath, useTranslations } from "@/i18n";
+import Logo from "./Logo.astro";
+import { SOCIAL_ICONS } from "./social";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<!-- Ft1 mast-headed: one band — wordmark + tagline, nav beside, socials + copyright below.
+     Bottom padding clears the fixed WhatsApp / back-to-top buttons on small screens. -->
+<footer class="w-full mt-8 border-t border-border">
+	<div class="container py-10 pb-28 sm:pb-10">
+		<div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+			<div class="max-w-sm">
+				<a href={localizedPath(locale, "")} class="inline-block" aria-label="twlworks">
+					<Logo />
+				</a>
+				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+					{t("footer.tagline")}
+				</p>
+			</div>
+
+			<nav aria-label={t("footer.quick_links")} class="flex flex-wrap gap-x-5 gap-y-2">
+				{
+					NAV_ITEM_LIST.map(({ href, label }) => (
+						<a
+							href={localizedPath(locale, href === "/" ? "" : href)}
+							class="text-sm transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground"
+						>
+							{t(label)}
+						</a>
+					))
+				}
+			</nav>
+		</div>
+
+		<div
+			class="flex flex-col gap-4 pt-6 mt-8 border-t border-border sm:flex-row sm:items-center sm:justify-between"
+		>
+			<ul class="flex items-center gap-1" aria-label={t("footer.connect")}>
+				{
+					SITE_CONFIG.footer.accounts.map((acc) => (
+						<li>
+							<a
+								href={acc.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={acc.name}
+								class="flex items-center justify-center transition-colors rounded-md size-9 text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+							>
+								<Icon name={SOCIAL_ICONS[acc.name].icon} size={18} />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<p class="text-xs text-muted-foreground">{SITE_CONFIG.footer.copyright}</p>
+		</div>
+	</div>
+</footer>

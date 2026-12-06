@@ -1,0 +1,183 @@
+---
+import "@fontsource-variable/hanken-grotesk";
+import "@/styles.css";
+import fontUrl from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import { Icon } from "astro-icon/components";
+import Footer from "@/components/Footer.astro";
+import Navbar from "@/components/Navbar.astro";
+import { METADATA, ORIGIN, SERVICE_LIST, SITE_CONFIG } from "@/constants";
+import {
+	DEFAULT_LOCALE,
+	LOCALES,
+	type Locale,
+	localizedPath,
+	useTranslations,
+} from "@/i18n";
+
+interface Props {
+	locale: Locale;
+	// the page's path without the locale prefix: "" for home, "/services", ...
+	path: string;
+	title?: string;
+	// skip the "%s | twlworks" template
+	absoluteTitle?: boolean;
+	description?: string;
+	image?: string;
+	ogType?: "website" | "article";
+	// defaults to this page's own URL; null drops it (404)
+	canonical?: string | null;
+	// hreflang links; off for English-only posts and the 404
+	alternates?: boolean;
+}
+
+const {
+	locale,
+	path,
+	title,
+	absoluteTitle = false,
+	description = METADATA.description,
+	image = "/og_image.png",
+	ogType = "website",
+	canonical = localizedPath(locale, path),
+	alternates = true,
+} = Astro.props;
+
+const t = useTranslations(locale);
+const fullTitle = !title
+	? METADATA.title
+	: absoluteTitle
+		? title
+		: METADATA.titleTemplate.replace("%s", title);
+const abs = (p: string) => new URL(p, ORIGIN).href;
+const ogUrl = abs(canonical ?? localizedPath(locale, path));
+
+// one graph, two entities: the business here, the founder Person on /about
+const businessJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	"@id": `${ORIGIN}/#business`,
+	name: "twlworks",
+	url: ORIGIN,
+	description: METADATA.description,
+	image: `${ORIGIN}/og_image.png`,
+	email: SITE_CONFIG.contact.email,
+	telephone: SITE_CONFIG.contact.phone,
+	knowsAbout: [
+		"Custom software development",
+		"CRM systems",
+		"System integration",
+		"Business process automation",
+	],
+	// the one fixed-price entry point; builds are scoped from it
+	makesOffer: {
+		"@type": "Offer",
+		name: "System Audit",
+		url: `${ORIGIN}/services`,
+		price: SERVICE_LIST.find((s) => s.key === "audit")?.price.replace(
+			/\D/g,
+			"",
+		),
+		priceCurrency: "MYR",
+	},
+	areaServed: { "@type": "Country", name: "Malaysia" },
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Kuala Lumpur",
+		addressCountry: "MY",
+	},
+	// personal profiles (GitHub, LinkedIn...) belong to the founder Person, not the business
+	founder: { "@id": `${ORIGIN}/about#person` },
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- before first paint, so there is no light flash; same "theme" key as the old next-themes -->
+		<script is:inline>
+			{
+				const theme = localStorage.getItem("theme");
+				const dark =
+					theme === "dark" ||
+					(theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+				document.documentElement.classList.toggle("dark", dark);
+			}
+		</script>
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		{canonical !== null && <link rel="canonical" href={abs(canonical)} />}
+		{
+			alternates &&
+				[...LOCALES, "x-default" as const].map((l) => (
+					<link
+						rel="alternate"
+						hreflang={l}
+						href={abs(localizedPath(l === "x-default" ? DEFAULT_LOCALE : l, path))}
+					/>
+				))
+		}
+		<meta property="og:type" content={ogType} />
+		<meta property="og:title" content={title ?? METADATA.title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={ogUrl} />
+		<meta property="og:image" content={abs(image)} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title ?? METADATA.title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={abs(image)} />
+		<link rel="icon" href="/icon.png" type="image/png" />
+		<link rel="apple-touch-icon" href="/apple-icon.png" />
+		<link rel="manifest" href="/manifest.json" />
+		<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+		<script type="application/ld+json" set:html={JSON.stringify(businessJsonLd)} />
+		<slot name="head" />
+		<SpeedInsights />
+	</head>
+	<body class="min-h-screen bg-background">
+		<!-- warm glow behind the navbar on every page -->
+		<div
+			aria-hidden="true"
+			class="absolute top-2 lg:-top-20 left-1/2 -translate-x-1/2 w-[90%] h-24 lg:h-60 bg-primary/50 rounded-full blur-3xl -z-10 pointer-events-none"
+		>
+		</div>
+		<Navbar locale={locale} path={path} />
+		<!-- float-up on every page load; pure CSS, honours prefers-reduced-motion -->
+		<main
+			class="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500 motion-safe:ease-out"
+		>
+			<slot />
+		</main>
+		<Footer locale={locale} />
+
+		<button
+			type="button"
+			data-back-to-top
+			aria-label="Back to top"
+			class="fixed z-50 flex items-center justify-center invisible text-primary-foreground transition-opacity rounded-full shadow-lg opacity-0 bottom-22 right-6 size-11 bg-primary hover:bg-primary/90 data-visible:visible data-visible:opacity-100"
+		>
+			<Icon name="lucide:arrow-up" size={18} />
+		</button>
+		<a
+			href={SITE_CONFIG.contact.whatsapp}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={t("home.whatsapp")}
+			class="fixed bottom-6 right-6 z-50 flex items-center justify-center rounded-full w-12 h-12 bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+		>
+			<Icon name="fa6-brands:whatsapp" size={24} />
+		</a>
+	</body>
+</html>
+
+<script>
+	const toTop = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+	if (toTop) {
+		const update = () => toTop.toggleAttribute("data-visible", window.scrollY > 300);
+		window.addEventListener("scroll", update, { passive: true });
+		update();
+		toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+	}
+</script>

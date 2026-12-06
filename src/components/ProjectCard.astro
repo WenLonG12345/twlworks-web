@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { PROJECT_LIST } from "@/constants";
+import { type Locale, useTranslations } from "@/i18n";
+import { cn } from "@/utils/cn";
+import { asset } from "@/utils/image";
+
+interface Props {
+	project: (typeof PROJECT_LIST)[string][number];
+	locale: Locale;
+	// compact: image + name + one line + stack — the home grid; /work gets the full story
+	compact?: boolean;
+}
+
+const { project, locale, compact = false } = Astro.props;
+const t = useTranslations(locale);
+const isEn = locale === "en";
+const problem = isEn ? project.problem : project.problem_zh;
+const outcome = isEn ? project.outcome : project.outcome_zh;
+const tagline = isEn
+	? (project.tagline ?? project.summary)
+	: (project.tagline_zh ?? project.summary_zh);
+const Wrapper = project.link ? "a" : "div";
+// a couple of app icons are hot-linked from the Play Store; those get sized at build
+const remote = /^https?:\/\//.test(project.imageUrl);
+---
+
+<Wrapper
+	{...project.link
+		? { href: project.link, target: "_blank", rel: "noopener noreferrer" }
+		: {}}
+	class="block h-full reveal"
+>
+	<div
+		class={cn(
+			"h-full flex flex-col rounded-2xl border border-border bg-card overflow-hidden transition-all duration-300",
+			project.link && "cursor-pointer hover:border-primary/40 hover:shadow-lg group",
+		)}
+	>
+		<div class="relative overflow-hidden aspect-video shrink-0">
+			<Image
+				{...remote
+					? { src: project.imageUrl, inferSize: true as const }
+					: { src: asset(project.imageUrl) }}
+				alt={project.alt}
+				widths={[400, 640, 960]}
+				sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+				class="absolute inset-0 object-cover w-full h-full transition-transform duration-500 group-hover:scale-[1.04] bg-gray-400"
+			/>
+
+			{
+				project.link ? (
+					<div class="absolute inset-0 bg-primary/85 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+						<span class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white border rounded-full border-white/30 bg-white/10">
+							View Project
+							<Icon name="lucide:arrow-right" size={14} />
+						</span>
+					</div>
+				) : (
+					<div class="absolute top-3 right-3 flex items-center gap-1 text-xs bg-background/80 text-muted-foreground px-2.5 py-1 rounded-full backdrop-blur-xs border border-border/60">
+						<Icon name="lucide:lock" size={10} />
+						Private
+					</div>
+				)
+			}
+		</div>
+
+		<div class="flex flex-col flex-1 p-5">
+			<div class="flex items-start justify-between gap-2 mb-2">
+				<h3 class="text-base font-semibold leading-tight">{project.name}</h3>
+				{
+					project.link && (
+						<Icon
+							name="lucide:external-link"
+							size={14}
+							class="text-muted-foreground/40 group-hover:text-primary shrink-0 mt-0.5 transition-colors duration-200"
+						/>
+					)
+				}
+			</div>
+
+			<p class="mb-4 text-sm leading-relaxed text-muted-foreground">
+				{compact ? tagline : isEn ? project.summary : project.summary_zh}
+			</p>
+
+			{
+				!compact && (problem || outcome) && (
+					<div class="flex-1 mb-4 space-y-3">
+						{problem && (
+							<div>
+								<p class="text-xs font-semibold tracking-wider uppercase text-muted-foreground/70 mb-0.5">
+									{t("project.problem")}
+								</p>
+								<p class="text-sm leading-relaxed text-muted-foreground">{problem}</p>
+							</div>
+						)}
+						{outcome && (
+							<div>
+								<p class="text-xs font-semibold tracking-wider uppercase text-primary mb-0.5">
+									{t("project.outcome")}
+								</p>
+								<p class="text-sm leading-relaxed text-foreground/90">{outcome}</p>
+							</div>
+						)}
+					</div>
+				)
+			}
+
+			<div class="mt-auto">
+				<p class="text-[11px] leading-relaxed text-muted-foreground/60">
+					<span class="font-medium">{t("project.built_with")}</span>
+					{project.tech?.join(" · ")}
+				</p>
+			</div>
+		</div>
+	</div>
+</Wrapper>

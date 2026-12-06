@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/utils/cn";
+import { type ButtonVariants, buttonVariants } from "./variants";
+
+// renders <a> when given href (replaces shadcn's asChild), otherwise <button>
+type Props = ButtonVariants &
+	Omit<HTMLAttributes<"a">, "type"> &
+	Omit<HTMLAttributes<"button">, keyof HTMLAttributes<"a">>;
+
+const { variant, size, class: className, href, ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
+// external links open in a new tab, same as the old <a target="_blank"> buttons
+const own = !href
+	? { type: "button" as const }
+	: /^https?:\/\//.test(String(href))
+		? { href, target: "_blank", rel: "noopener noreferrer" }
+		: { href };
+---
+
+<Tag {...own} class={cn(buttonVariants({ variant, size }), className)} {...rest}>
+	<slot />
+</Tag>
