@@ -25,5 +25,12 @@ export default defineConfig({
 		]),
 	),
 	integrations: [icon()],
+	markdown: {
+		// colours come from CSS vars so the code blocks follow the .dark class
+		shikiConfig: {
+			themes: { light: "github-light", dark: "github-dark" },
+			defaultColor: false,
+		},
+	},
 	vite: { plugins: [tailwindcss()] },
 });

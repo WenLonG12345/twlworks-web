@@ -25,6 +25,10 @@ export const NAV_ITEM_LIST: NavItemProps[] = [
 		label: "navbar.work",
 	},
 	{
+		href: "/notes",
+		label: "navbar.notes",
+	},
+	{
 		href: "/about",
 		label: "navbar.about",
 	},

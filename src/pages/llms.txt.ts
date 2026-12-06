@@ -1,8 +1,10 @@
 import { CASE_LIST, ORIGIN, SERVICE_LIST, SITE_CONFIG } from "@/constants";
+import { getNotes } from "@/utils/notes";
 import en from "../../messages/en.json";
 
 // llms.txt (llmstxt.org): plain-text brief for AI assistants, built from the same data as the site
 const price = (key: string) => SERVICE_LIST.find((s) => s.key === key)?.price;
+const notes = await getNotes();
 
 const body = `# twlworks
 
@@ -19,10 +21,15 @@ const body = `# twlworks
 
 ${CASE_LIST.map((p) => `- [${p.name}: ${p.headline}](${ORIGIN}/work/${p.slug}): ${p.problem} ${p.outcome}`).join("\n")}
 
+## Notes
+
+${notes.map((n) => `- [${n.data.title}](${ORIGIN}/notes/${n.id}): ${n.data.description}`).join("\n")}
+
 ## Pages
 
 - [Services and pricing](${ORIGIN}/services): what each engagement includes, with FAQ
 - [Client work](${ORIGIN}/work): case studies
+- [Notes](${ORIGIN}/notes): engineering write-ups from client projects, in English
 - [About the founder](${ORIGIN}/about): Teo Wen Long
 - [Contact](${ORIGIN}/contact): WhatsApp, free 30-minute call, or email
 - [Design Library](${SITE_CONFIG.design}): free web animation demos, each with its source and an AI prompt

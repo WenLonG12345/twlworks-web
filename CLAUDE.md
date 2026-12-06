@@ -21,12 +21,14 @@ Verify changes with `bun run build` (it fails on a missing message key or image 
 ## Layout
 
 ```
-astro.config.mjs               site, Vercel adapter, trailingSlash "never", old /blog + /insights → portfolio blog 301s
+astro.config.mjs               site, Vercel adapter, trailingSlash "never", old /blog + /insights → portfolio blog 301s, Shiki
 src/layouts/Layout.astro       <html>, all <head> SEO (title template, canonical, hreflang, OG, business
                                JSON-LD), theme script, navbar/footer, back-to-top, WhatsApp button
 src/pages/[...lang]/           every page; lang is undefined for en (no prefix) and "zh" for /zh/...
   index|services|work|about|contact.astro
   work/[slug].astro            case study per CASE_LIST entry (client work with a slug), en + zh
+  notes/index.astro            engineering write-ups from client work (content/notes)
+  notes/[slug].astro           one note; English-only, /zh copy canonicalises to the en URL
 src/pages/404.astro            single English 404 (Vercel serves one for all paths)
 src/pages/robots.txt.ts, sitemap.xml.ts, llms.txt.ts   static endpoints
 src/components/                .astro components (Button/Badge replace shadcn; variants.ts holds the cva classes)
@@ -34,10 +36,11 @@ src/constants/index.ts         METADATA, ORIGIN, NAV_ITEM_LIST, SITE_CONFIG, PRO
                                SERVICE_LIST, SKILL_LIST, CAREER_LIST — content lives here
 src/i18n.ts                    locales, localizedPath, localeStaticPaths, useTranslations (t / t.raw)
 src/utils/image.ts             asset("/images/x.webp") → optimisable image from src/assets/images
-src/content.config.ts          work collection, glob over content/work/*.yaml (case-study bodies)
-src/styles.css                 Tailwind entry + theme tokens + .reveal
+src/content.config.ts          work collection (content/work/*.yaml) + notes collection (content/notes/*.md)
+src/styles.css                 Tailwind entry + theme tokens + .reveal + prose + Shiki dark-mode vars
 messages/en.json, zh.json      all UI copy
 content/work/*.yaml            case-study bodies, one per CASE_LIST slug
+content/notes/*.md             notes (front matter: title, date, description, tags, coverImage "/images/notes/x.png")
 ```
 
 Import alias: `@/*` → `src/*`.

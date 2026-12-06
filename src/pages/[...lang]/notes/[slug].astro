@@ -1,0 +1,111 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import ShareButtons from "@/components/ShareButtons.astro";
+import { ORIGIN } from "@/constants";
+import {
+	DEFAULT_LOCALE,
+	localeStaticPaths,
+	localizedPath,
+	useTranslations,
+} from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { asset } from "@/utils/image";
+import { formatDate, getNotes } from "@/utils/notes";
+
+export async function getStaticPaths() {
+	const notes = await getNotes();
+	return localeStaticPaths().flatMap(({ params, props }) =>
+		notes.map((note) => ({
+			params: { ...params, slug: note.id },
+			props: { ...props, note },
+		})),
+	);
+}
+
+const { locale, note } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(note);
+const { title, description, date, tags, coverImage } = note.data;
+
+const path = `/notes/${note.id}`;
+// notes are English-only: /zh copies canonicalise to the en URL, no hreflang
+const canonical = localizedPath(DEFAULT_LOCALE, path);
+const url = `${ORIGIN}${canonical}`;
+const cover = coverImage ? asset(coverImage) : undefined;
+const image = cover?.src ?? "/og_image.png";
+
+const articleJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "BlogPosting",
+	headline: title,
+	description,
+	datePublished: date,
+	image: new URL(image, ORIGIN).href,
+	inLanguage: "en",
+	keywords: tags.join(", "),
+	url,
+	mainEntityOfPage: url,
+	author: { "@id": `${ORIGIN}/about#person` },
+	publisher: { "@id": `${ORIGIN}/#business` },
+};
+---
+
+<Layout
+	locale={locale}
+	path={path}
+	title={title}
+	description={description}
+	image={image}
+	ogType="article"
+	canonical={canonical}
+	alternates={false}
+>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+	<div class="container py-16 md:py-24">
+		<div class="max-w-3xl mx-auto">
+			<a
+				href={localizedPath(locale, "/notes")}
+				class="inline-flex items-center gap-1.5 mb-8 text-sm rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+			>
+				<Icon name="lucide:arrow-left" size={16} aria-hidden="true" />
+				{t("notes.back")}
+			</a>
+
+			<header class="mb-10" lang="en">
+				<time datetime={date} class="block mb-4 text-sm text-muted-foreground">
+					{formatDate(date, "long")}
+				</time>
+				<h1 class="mb-4 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{title}</h1>
+				<p class="mb-6 text-lg text-muted-foreground">{description}</p>
+				<ul class="flex flex-wrap gap-2 mb-6">
+					{tags.map((tag) => <li class="px-2.5 py-0.5 text-xs rounded-full bg-muted text-muted-foreground">{tag}</li>)}
+				</ul>
+				<ShareButtons title={title} url={url} />
+			</header>
+
+			{
+				cover && (
+					<Image
+						src={cover}
+						alt=""
+						widths={[768, 1200, 1536]}
+						sizes="(max-width: 768px) 100vw, 768px"
+						loading="eager"
+						fetchpriority="high"
+						class="w-full mb-10 border aspect-16/9 rounded-xl border-border object-cover"
+					/>
+				)
+			}
+
+			<article class="prose" lang="en">
+				<Content />
+			</article>
+
+			<div class="pt-8 mt-12 border-t border-border">
+				<ShareButtons title={title} url={url} />
+			</div>
+		</div>
+	</div>
+</Layout>

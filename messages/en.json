@@ -4,7 +4,8 @@
 		"about": "About",
 		"contact": "Contact",
 		"services": "Services",
-		"work": "Work"
+		"work": "Work",
+		"notes": "Notes"
 	},
 	"home": {
 		"hero_2": "Build the system your business runs on.",
@@ -37,6 +38,13 @@
 	"testimonials": {
 		"badge": "Testimonials",
 		"title": "What People Say About Me"
+	},
+	"notes": {
+		"title": "Notes from client work",
+		"lede": "How the systems behind each project are built: the schemas, tests and trade-offs, written up after they ship.",
+		"seo_title": "Engineering Notes from Client Projects in Malaysia",
+		"seo_description": "Technical write-ups from twlworks client projects: payments, load testing, ERP commission maths, grading workflows and AI agents, with code from the real systems.",
+		"back": "All notes"
 	},
 	"project": {
 		"title": "Client work: custom systems for Malaysian businesses",

@@ -1,0 +1,69 @@
+---
+/* Hallmark · /notes · engineering write-ups from client work, same card rhythm as /work.
+ * Notes are English-only; the zh index lists the same English titles. */
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { localeStaticPaths, localizedPath, useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { asset } from "@/utils/image";
+import { formatDate, getNotes } from "@/utils/notes";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const notes = await getNotes();
+---
+
+<Layout
+	locale={locale}
+	path="/notes"
+	title={t("notes.seo_title")}
+	description={t("notes.seo_description")}
+>
+	<section class="container py-16 md:py-24">
+		<h1 class="max-w-3xl text-3xl font-bold tracking-tight md:text-4xl wrap-anywhere">
+			{t("notes.title")}
+		</h1>
+		<p class="max-w-2xl mt-4 text-lg text-muted-foreground">{t("notes.lede")}</p>
+		<ul class="grid grid-cols-1 mt-10 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				notes.map(({ id, data }) => (
+					<li class="min-w-0">
+						<a
+							href={localizedPath(locale, `/notes/${id}`)}
+							class="block h-full rounded-xl group reveal focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+						>
+							<figure class="overflow-hidden border rounded-xl border-border bg-muted aspect-16/9">
+								{data.coverImage && (
+									<Image
+										src={asset(data.coverImage)}
+										alt=""
+										widths={[400, 640, 960]}
+										sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+										class="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+									/>
+								)}
+							</figure>
+							<time datetime={data.date} class="block mt-4 text-xs text-muted-foreground">
+								{formatDate(data.date)}
+							</time>
+							<h2 class="mt-1 font-semibold leading-snug transition-colors group-hover:text-primary" lang="en">
+								{data.title}
+								<Icon
+									name="lucide:arrow-right"
+									size={14}
+									aria-hidden="true"
+									class="inline ml-1 align-[-1px] transition-transform text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
+								/>
+							</h2>
+							<p class="mt-1 text-sm leading-relaxed text-muted-foreground line-clamp-2" lang="en">
+								{data.description}
+							</p>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Layout>
