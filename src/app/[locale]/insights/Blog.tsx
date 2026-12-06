@@ -42,9 +42,9 @@ const BlogClient = ({ posts }: BlogClientProps) => {
 					transition: { duration: 0.5 },
 				}}
 			>
-				<h2 className="block mb-2 text-lg tracking-wider text-center text-primary md:hidden">
+				<p className="block mb-2 text-lg tracking-wider text-center text-primary md:hidden">
 					{t("blog.badge")}
-				</h2>
+				</p>
 				<h1 className="mb-4 text-3xl font-bold text-center md:text-4xl">
 					{t("blog.title")}
 				</h1>

@@ -15,24 +15,27 @@ export async function generateMetadata({
 	const t = await getTranslations({ locale });
 
 	return {
-		title: t("blog.badge"),
+		title: t("blog.seo_title"),
 		description: t("blog.seo_description"),
 		alternates: localeAlternates(locale, "/insights"),
 		openGraph: {
 			type: "website",
-			title: t("blog.title"),
+			title: t("blog.seo_title"),
 			url: localizedPath(locale, "/insights"),
 			description: t("blog.seo_description"),
 			images: ["/og_image.png"],
 		},
 		twitter: {
 			card: "summary_large_image",
-			title: t("blog.title"),
+			title: t("blog.seo_title"),
 			description: t("blog.seo_description"),
 			images: ["/og_image.png"],
 		},
 	};
 }
+
+// page is prerendered; refresh the Medium feed daily
+export const revalidate = 86400;
 
 const BlogPage = async () => {
 	const posts = getAllPosts();

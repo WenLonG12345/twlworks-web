@@ -11,7 +11,7 @@ import { Navbar } from "@/components/layout/navbar";
 import ReactQueryProvider from "@/components/layout/react-query-provider";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import WhatsAppButton from "@/components/layout/whatsapp-button";
-import { METADATA, SITE_CONFIG } from "@/constants";
+import { METADATA, SERVICE_LIST, SITE_CONFIG } from "@/constants";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/utils/cn";
 
@@ -62,17 +62,38 @@ const BUSINESS_JSON_LD = {
 	description: METADATA.description,
 	image: `${ORIGIN}/og_image.png`,
 	email: SITE_CONFIG.contact.email,
+	telephone: SITE_CONFIG.contact.phone,
+	knowsAbout: [
+		"Custom software development",
+		"CRM systems",
+		"System integration",
+		"Business process automation",
+	],
+	// the one fixed-price entry point; builds are scoped from it
+	makesOffer: {
+		"@type": "Offer",
+		name: "System Audit",
+		url: `${ORIGIN}/services`,
+		price: SERVICE_LIST.find((s) => s.key === "audit")?.price.replace(
+			/\D/g,
+			"",
+		),
+		priceCurrency: "MYR",
+	},
 	areaServed: { "@type": "Country", name: "Malaysia" },
 	address: {
 		"@type": "PostalAddress",
 		addressLocality: "Kuala Lumpur",
 		addressCountry: "MY",
 	},
+	// personal profiles (GitHub, LinkedIn...) belong to the founder Person, not the business
 	founder: { "@id": `${ORIGIN}/about#person` },
-	sameAs: SITE_CONFIG.footer.accounts
-		.map((a) => a.url)
-		.filter((u) => u.startsWith("https://")),
 };
+
+// prerender both locales at build instead of rendering every request
+export function generateStaticParams() {
+	return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function RootLayout({
 	children,

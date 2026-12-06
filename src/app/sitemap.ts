@@ -7,7 +7,6 @@ const BASE_URL = METADATA.url.replace(/\/+$/, "");
 
 type Route = {
 	path: string;
-	lastModified: Date;
 	changeFrequency: NonNullable<
 		MetadataRoute.Sitemap[number]["changeFrequency"]
 	>;
@@ -31,7 +30,6 @@ function localizedEntries(route: Route): MetadataRoute.Sitemap {
 
 	return routing.locales.map((locale) => ({
 		url: localizedUrl(locale, route.path),
-		lastModified: route.lastModified,
 		changeFrequency: route.changeFrequency,
 		priority: route.priority,
 		alternates: { languages },
@@ -42,34 +40,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const now = new Date();
 
 	const staticRoutes: Route[] = [
-		{ path: "", lastModified: now, changeFrequency: "monthly", priority: 1 },
+		{ path: "", changeFrequency: "monthly", priority: 1 },
 		{
 			path: "/services",
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.9,
 		},
 		{
 			path: "/work",
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.9,
 		},
 		{
 			path: "/about",
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 0.8,
 		},
 		{
 			path: "/insights",
-			lastModified: now,
 			changeFrequency: "weekly",
 			priority: 0.8,
 		},
 		{
 			path: "/contact",
-			lastModified: now,
 			changeFrequency: "yearly",
 			priority: 0.5,
 		},

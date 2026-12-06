@@ -26,8 +26,8 @@
 		"direct": "You work directly with me — no account manager, no handover to a stranger.",
 		"trusted_by": "Recent client work",
 		"sectors": "Property · Collectibles · F&B · Events · Design",
-		"seo_title": "twlworks | Custom Software for Malaysian Businesses",
-		"seo_description": "I build the systems businesses run on — custom platforms, CRM and integrations that bring your team, your customers and your partners into one place."
+		"seo_title": "Custom Software & CRM for Malaysian SMEs | twlworks",
+		"seo_description": "Custom platforms, CRM and system integrations for Malaysian SMEs, built by one engineer in Kuala Lumpur. Start with a RM500 System Audit, credited to your build."
 	},
 	"stats": {
 		"badge": "My Impact",
@@ -46,7 +46,7 @@
 	},
 	"project": {
 		"badge": "Case Studies",
-		"title": "My Projects",
+		"title": "Client work",
 		"description_1": "Systems I have built for real businesses.",
 		"description_2": "List of projects that I involved or have made in the past.",
 		"works": "Enterprise Experience",
@@ -56,7 +56,8 @@
 		"outcome": "Outcome",
 		"built_with": "Built with",
 		"view_all": "See all work",
-		"page_description": "Client platforms, internal systems and enterprise work — what the business needed, and what it does now."
+		"page_description": "Custom systems built for Malaysian businesses: the problem each one had, and what the system does now.",
+		"seo_title": "Client Work & Case Studies"
 	},
 	"about": {
 		"badge": "About the founder",
@@ -99,7 +100,7 @@
 				"cta": "Write an email"
 			}
 		},
-		"title": "Get in Touch with Me",
+		"title": "Tell me what's not working",
 		"description_1": "Have a project in mind or need more information? I am here to help!",
 		"description_2": "Reach out to me for any inquiries, and I'll get back to you promptly.",
 		"first_name": "First Name",
@@ -132,7 +133,8 @@
 		"current_tools": "What do you use today?",
 		"current_tools_placeholder": "Spreadsheets, WhatsApp, an existing system...",
 		"message_placeholder": "What is not working today?",
-		"seo_description": "Talk to twlworks about custom software, CRM or integrations for your Malaysian business. WhatsApp, book a free 30-minute call, or email directly."
+		"seo_description": "Talk to twlworks about custom software, CRM or integrations for your Malaysian business. WhatsApp, book a free 30-minute call, or email directly.",
+		"seo_title": "Contact: WhatsApp, Free Call or Email"
 	},
 	"skills": {
 		"badge": "Skills",
@@ -144,18 +146,20 @@
 		"connect": "Connect With Me"
 	},
 	"blog": {
-		"badge": "Writing",
-		"title": "My Blog & Articles",
+		"badge": "Insights",
+		"title": "Notes from building business software",
 		"description_1": "Technical posts I write here and on Medium — tutorials, insights, and lessons from real projects.",
 		"description_2": "Written from experience. Feel free to share!",
 		"empty": "No posts yet. Check back soon!",
 		"tab_label": "Blog Posts",
 		"seo_description": "Practical writing on custom software, CRM and system integrations for Malaysian businesses, plus technical posts from real client projects.",
-		"back": "Back to Insights"
+		"back": "Back to Insights",
+		"seo_title": "Insights: Building Software for Malaysian SMEs"
 	},
 	"notFound": {
 		"description": "Oops! The page you're looking for doesn't exist or has been moved.",
-		"back_home": "Back to Home"
+		"back_home": "Back to Home",
+		"title": "Page not found"
 	},
 	"services": {
 		"badge": "Services",
@@ -210,6 +214,35 @@
 					"Direct WhatsApp line"
 				]
 			}
-		}
+		},
+		"seo_title": "Services & Pricing: Audit, CRM, Custom Platforms",
+		"seo_description": "Every project starts with a RM500 System Audit: 90 minutes, a written report, and the fee credited to your build. Then CRM, integrations or a custom platform.",
+		"faq_title": "Questions before you book",
+		"faq": [
+			{
+				"q": "How much does custom software cost?",
+				"a": "Every project starts with a System Audit at RM500. After 90 minutes on how your business runs, you get a written report with a rough scope and budget for the build. If we go ahead, the RM500 comes off the project fee. Ongoing support is a Care Plan at RM600 a month."
+			},
+			{
+				"q": "What happens in the System Audit?",
+				"a": "A 90-minute working session on how your business runs today: the spreadsheets, WhatsApp groups and tools your team already uses. Afterwards I send written findings on what is worth automating, what is not, and a rough scope and budget. The fee is credited toward the build."
+			},
+			{
+				"q": "Can you replace our spreadsheets and WhatsApp groups?",
+				"a": "Usually, yes. That is most of what I build. A Muay Thai gym moved class bookings off a WhatsApp group and paper package records; members now book against real class capacity from their phone. Data already in your spreadsheets gets migrated into the new system."
+			},
+			{
+				"q": "Who will I be working with?",
+				"a": "Me, Teo Wen Long. I run twlworks alongside senior engineering work and handle every project myself, from the first call to launch. There is no account manager and no handover to a stranger, and WhatsApp reaches me directly."
+			},
+			{
+				"q": "What kinds of businesses do you work with?",
+				"a": "Small and mid-sized businesses in Malaysia. Recent projects include a tenancy platform for tenants, landlords and agents, a card grading service, a trading card convention, and class bookings and memberships for a gym."
+			},
+			{
+				"q": "What happens after launch?",
+				"a": "Every build is deployed, monitored and handed over. If you want me to keep it running, the Care Plan at RM600 a month covers hosting, monitoring, bug fixes, security updates, a block of change requests each month and a direct WhatsApp line."
+			}
+		]
 	}
 }

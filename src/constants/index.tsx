@@ -41,6 +41,7 @@ export const SITE_CONFIG = {
 		url: "/contact",
 		name: "home.contact_me",
 		email: "teowenlong0316@gmail.com",
+		phone: "+60169456367",
 		whatsapp:
 			"https://wa.me/60169456367?text=Hello%20Teo%2C%20I%20came%20across%20twlworks.com%20and%20would%20like%20to%20discuss%20a%20project%20for%20my%20business.",
 		booking: "https://cal.com/teo-wen-long/30min",

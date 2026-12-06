@@ -11,19 +11,19 @@ export async function generateMetadata({
 	const t = await getTranslations({ locale });
 
 	return {
-		title: t("project.title"),
+		title: t("project.seo_title"),
 		description: t("project.page_description"),
 		alternates: localeAlternates(locale, "/work"),
 		openGraph: {
 			type: "website",
-			title: t("project.title"),
+			title: t("project.seo_title"),
 			url: localizedPath(locale, "/work"),
 			description: t("project.page_description"),
 			images: ["/og_image.png"],
 		},
 		twitter: {
 			card: "summary_large_image",
-			title: t("project.title"),
+			title: t("project.seo_title"),
 			description: t("project.page_description"),
 			images: ["/og_image.png"],
 		},

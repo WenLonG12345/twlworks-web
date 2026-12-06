@@ -18,14 +18,14 @@ export async function generateMetadata({
 		alternates: localeAlternates(locale, "/about"),
 		openGraph: {
 			type: "website",
-			title: t("about.badge"),
+			title: t("about.seo_title"),
 			description: t("about.summary_career"),
 			url: localizedPath(locale, "/about"),
 			images: ["/og_image.png"],
 		},
 		twitter: {
 			card: "summary_large_image",
-			title: t("about.badge"),
+			title: t("about.seo_title"),
 			description: t("about.summary_career"),
 			images: ["/og_image.png"],
 		},

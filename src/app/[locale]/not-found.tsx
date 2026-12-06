@@ -11,7 +11,7 @@ const NotFoundPage = () => {
 		<div className="container flex flex-col items-center justify-center min-h-[70vh] text-center gap-6 py-32">
 			<div className="space-y-4">
 				<div className="text-8xl font-bold text-primary leading-none">404</div>
-				<h1 className="text-3xl font-semibold">Page Not Found</h1>
+				<h1 className="text-3xl font-semibold">{t("notFound.title")}</h1>
 				<p className="text-muted-foreground max-w-md mx-auto">
 					{t("notFound.description")}
 				</p>
@@ -19,7 +19,7 @@ const NotFoundPage = () => {
 
 			<div>
 				<Link href="/">
-					<Button size="lg" aria-label="Back to home">
+					<Button size="lg" aria-label={t("notFound.back_home")}>
 						{t("notFound.back_home")}
 					</Button>
 				</Link>
