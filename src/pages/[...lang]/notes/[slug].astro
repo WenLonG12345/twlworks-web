@@ -12,26 +12,34 @@ import {
 } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
 import { asset } from "@/utils/image";
-import { formatDate, getNotes } from "@/utils/notes";
+import { formatDate, getNotes, getZhNotes } from "@/utils/notes";
 
 export async function getStaticPaths() {
 	const notes = await getNotes();
+	const zhNotes = await getZhNotes();
 	return localeStaticPaths().flatMap(({ params, props }) =>
 		notes.map((note) => ({
 			params: { ...params, slug: note.id },
-			props: { ...props, note },
+			props: { ...props, note, zh: zhNotes.get(note.id) },
 		})),
 	);
 }
 
-const { locale, note } = Astro.props;
+const { locale, note, zh } = Astro.props;
 const t = useTranslations(locale);
-const { Content } = await render(note);
-const { title, description, date, tags, coverImage } = note.data;
+// /zh renders the Chinese copy when there is one; otherwise the English text
+const translated = locale === "zh" && zh !== undefined;
+const lang = translated ? "zh" : "en";
+const { Content } = await render(translated ? zh : note);
+const { date, coverImage } = note.data;
+const { title, description } = translated ? zh.data : note.data;
+const tags = (translated && zh.data.tags) || note.data.tags;
 
 const path = `/notes/${note.id}`;
-// notes are English-only: /zh copies canonicalise to the en URL, no hreflang
-const canonical = localizedPath(DEFAULT_LOCALE, path);
+// a note with a zh copy is bilingual (self canonical + hreflang); without one,
+// the /zh page is the English text and canonicalises to the en URL
+const bilingual = zh !== undefined;
+const canonical = localizedPath(bilingual ? locale : DEFAULT_LOCALE, path);
 const url = `${ORIGIN}${canonical}`;
 const cover = coverImage ? asset(coverImage) : undefined;
 const image = cover?.src ?? "/og_image.png";
@@ -43,7 +51,7 @@ const articleJsonLd = {
 	description,
 	datePublished: date,
 	image: new URL(image, ORIGIN).href,
-	inLanguage: "en",
+	inLanguage: translated ? "zh-Hans" : "en",
 	keywords: tags.join(", "),
 	url,
 	mainEntityOfPage: url,
@@ -60,7 +68,7 @@ const articleJsonLd = {
 	image={image}
 	ogType="article"
 	canonical={canonical}
-	alternates={false}
+	alternates={bilingual}
 >
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
 	<div class="container py-16 md:py-24">
@@ -73,9 +81,9 @@ const articleJsonLd = {
 				{t("notes.back")}
 			</a>
 
-			<header class="mb-10" lang="en">
+			<header class="mb-10" lang={lang}>
 				<time datetime={date} class="block mb-4 text-sm text-muted-foreground">
-					{formatDate(date, "long")}
+					{formatDate(date, "long", lang)}
 				</time>
 				<h1 class="mb-4 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{title}</h1>
 				<p class="mb-6 text-lg text-muted-foreground">{description}</p>
@@ -99,7 +107,7 @@ const articleJsonLd = {
 				)
 			}
 
-			<article class="prose" lang="en">
+			<article class="prose" lang={lang}>
 				<Content />
 			</article>
 

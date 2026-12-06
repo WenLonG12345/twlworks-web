@@ -1,13 +1,13 @@
 import { CASE_LIST, ORIGIN } from "@/constants";
 import { DEFAULT_LOCALE, LOCALES, localizedPath } from "@/i18n";
-import { getNotes } from "@/utils/notes";
+import { getNotes, getZhNotes } from "@/utils/notes";
 
 type Entry = {
 	path: string;
 	changefreq: "weekly" | "monthly" | "yearly";
 	priority: number;
 	lastmod?: string;
-	// English-only content (notes) gets a single entry, no hreflang
+	// English-only content (a note without a zh copy) gets a single entry, no hreflang
 	localized?: boolean;
 };
 
@@ -57,12 +57,13 @@ function toXml({
 }
 
 export async function GET() {
+	const zhNotes = await getZhNotes();
 	const notes: Entry[] = (await getNotes()).map((note) => ({
 		path: `/notes/${note.id}`,
 		changefreq: "monthly",
 		priority: 0.6,
 		lastmod: note.data.date,
-		localized: false,
+		localized: zhNotes.has(note.id),
 	}));
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>

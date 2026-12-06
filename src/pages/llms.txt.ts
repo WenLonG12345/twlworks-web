@@ -29,7 +29,7 @@ ${notes.map((n) => `- [${n.data.title}](${ORIGIN}/notes/${n.id}): ${n.data.descr
 
 - [Services and pricing](${ORIGIN}/services): what each engagement includes, with FAQ
 - [Client work](${ORIGIN}/work): case studies
-- [Notes](${ORIGIN}/notes): engineering write-ups from client projects, in English
+- [Notes](${ORIGIN}/notes): engineering write-ups from client projects, in English and Chinese (/zh/notes/<slug>)
 - [About the founder](${ORIGIN}/about): Teo Wen Long
 - [Contact](${ORIGIN}/contact): WhatsApp, free 30-minute call, or email
 - [Design Library](${SITE_CONFIG.design}): free web animation demos, each with its source and an AI prompt

@@ -1,18 +1,28 @@
 ---
 /* Hallmark · /notes · engineering write-ups from client work, same card rhythm as /work.
- * Notes are English-only; the zh index lists the same English titles. */
+ * On /zh a note shows its Chinese title when it has a zh copy, else the English one. */
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { localeStaticPaths, localizedPath, useTranslations } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
 import { asset } from "@/utils/image";
-import { formatDate, getNotes } from "@/utils/notes";
+import { formatDate, getNotes, getZhNotes } from "@/utils/notes";
 
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const notes = await getNotes();
+const zhNotes = locale === "zh" ? await getZhNotes() : new Map();
+const notes = (await getNotes()).map((note) => {
+	const zh = zhNotes.get(note.id);
+	return {
+		id: note.id,
+		data: zh
+			? { ...note.data, title: zh.data.title, description: zh.data.description }
+			: note.data,
+		lang: zh ? ("zh" as const) : ("en" as const),
+	};
+});
 ---
 
 <Layout
@@ -28,7 +38,7 @@ const notes = await getNotes();
 		<p class="max-w-2xl mt-4 text-lg text-muted-foreground">{t("notes.lede")}</p>
 		<ul class="grid grid-cols-1 mt-10 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
 			{
-				notes.map(({ id, data }) => (
+				notes.map(({ id, data, lang }) => (
 					<li class="min-w-0">
 						<a
 							href={localizedPath(locale, `/notes/${id}`)}
@@ -46,9 +56,9 @@ const notes = await getNotes();
 								)}
 							</figure>
 							<time datetime={data.date} class="block mt-4 text-xs text-muted-foreground">
-								{formatDate(data.date)}
+								{formatDate(data.date, "short", lang)}
 							</time>
-							<h2 class="mt-1 font-semibold leading-snug transition-colors group-hover:text-primary" lang="en">
+							<h2 class="mt-1 font-semibold leading-snug transition-colors group-hover:text-primary" lang={lang}>
 								{data.title}
 								<Icon
 									name="lucide:arrow-right"
@@ -57,7 +67,7 @@ const notes = await getNotes();
 									class="inline ml-1 align-[-1px] transition-transform text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
 								/>
 							</h2>
-							<p class="mt-1 text-sm leading-relaxed text-muted-foreground line-clamp-2" lang="en">
+							<p class="mt-1 text-sm leading-relaxed text-muted-foreground line-clamp-2" lang={lang}>
 								{data.description}
 							</p>
 						</a>

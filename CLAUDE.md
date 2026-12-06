@@ -28,7 +28,7 @@ src/pages/[...lang]/           every page; lang is undefined for en (no prefix) 
   index|services|work|about|contact.astro
   work/[slug].astro            case study per CASE_LIST entry (client work with a slug), en + zh
   notes/index.astro            engineering write-ups from client work (content/notes)
-  notes/[slug].astro           one note; English-only, /zh copy canonicalises to the en URL
+  notes/[slug].astro           one note; /zh renders content/notes/zh/<slug>.md when it exists (bilingual, hreflang), else English text canonicalised to en
 src/pages/404.astro            single English 404 (Vercel serves one for all paths)
 src/pages/robots.txt.ts, sitemap.xml.ts, llms.txt.ts   static endpoints
 src/components/                .astro components (Button/Badge replace shadcn; variants.ts holds the cva classes)
@@ -41,6 +41,7 @@ src/styles.css                 Tailwind entry + theme tokens + .reveal + prose +
 messages/en.json, zh.json      all UI copy
 content/work/*.yaml            case-study bodies, one per CASE_LIST slug
 content/notes/*.md             notes (front matter: title, date, description, tags, coverImage "/images/notes/x.png")
+content/notes/zh/*.md          Simplified Chinese copy of a note, same file name (front matter: title, description, optional tags; image paths one ../ deeper; diagrams use <name>.zh.webp)
 ```
 
 Import alias: `@/*` → `src/*`.

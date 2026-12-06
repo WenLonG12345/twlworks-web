@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// engineering write-ups from client work, English only; served at /notes/<file name>
+// engineering write-ups from client work; served at /notes/<file name> (zh copies below)
 const notes = defineCollection({
 	loader: glob({ pattern: "*.md", base: "./content/notes" }),
 	schema: z.object({
@@ -46,4 +46,15 @@ const work = defineCollection({
 	}),
 });
 
-export const collections = { notes, work };
+// Simplified Chinese copy of a note, served at /zh/notes/<file name>. The file name must
+// match content/notes/<slug>.md; date, cover and pin always come from the English note.
+const notesZh = defineCollection({
+	loader: glob({ pattern: "*.md", base: "./content/notes/zh" }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		tags: z.array(z.string()).optional(),
+	}),
+});
+
+export const collections = { notes, notesZh, work };

@@ -12,8 +12,18 @@ export async function getNotes() {
 	);
 }
 
-export const formatDate = (date: string, month: "short" | "long" = "short") =>
-	new Date(date).toLocaleDateString("en-US", {
+// zh copies keyed by note id; a note without one stays English on /zh too
+export async function getZhNotes() {
+	const notes = await getCollection("notesZh");
+	return new Map(notes.map((note) => [note.id, note]));
+}
+
+export const formatDate = (
+	date: string,
+	month: "short" | "long" = "short",
+	locale: "en" | "zh" = "en",
+) =>
+	new Date(date).toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
 		month,
 		day: "numeric",
 		year: "numeric",
