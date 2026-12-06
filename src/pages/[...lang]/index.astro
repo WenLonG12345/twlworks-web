@@ -30,7 +30,7 @@ const featured = PROJECT_LIST["project.freelance"]
 	<Hero locale={locale} />
 	<Services locale={locale} full={false} />
 
-	<!-- Hallmark · projects section · archetype: F1 card grid, 3 × 2 — same ProjectCard as /work, compact body -->
+	<!-- Hallmark · projects section · archetype: F1 card grid, 3 × 2 — same ProjectCard as /work -->
 	<section id="projects" class="container py-16 md:py-24">
 		<div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
 			<h2 class="text-3xl font-bold tracking-tight md:text-4xl wrap-anywhere">
@@ -45,7 +45,7 @@ const featured = PROJECT_LIST["project.freelance"]
 			{
 				featured.map((project) => (
 					<li class="min-w-0">
-						<ProjectCard project={project} locale={locale} compact />
+						<ProjectCard project={project} locale={locale} />
 					</li>
 				))
 			}

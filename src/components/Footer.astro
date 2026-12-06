@@ -25,6 +25,18 @@ const t = useTranslations(locale);
 				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
 					{t("footer.tagline")}
 				</p>
+				<p class="mt-3 text-sm text-muted-foreground">
+					{t("footer.also")}
+					<a
+						href={SITE_CONFIG.design}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-0.5 font-medium whitespace-nowrap rounded-sm text-foreground hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						Design Library
+						<Icon name="lucide:arrow-up-right" size={12} aria-hidden="true" />
+					</a>{t("footer.design")}
+				</p>
 			</div>
 
 			<nav aria-label={t("footer.quick_links")} class="flex flex-wrap gap-x-5 gap-y-2">

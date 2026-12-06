@@ -1,9 +1,10 @@
 // @ts-check
-import { readdirSync } from "node:fs";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
+
+const PORTFOLIO_BLOG = "https://teowenlong.vercel.app/blog";
 
 export default defineConfig({
 	site: "https://www.twlworks.com",
@@ -12,26 +13,17 @@ export default defineConfig({
 	adapter: vercel({ webAnalytics: { enabled: true } }),
 	// matches the old Next URLs exactly: /services, /zh/services, no trailing slash
 	trailingSlash: "never",
-	// /blog was renamed to /insights; keep old links and indexed URLs alive.
-	// Astro won't redirect /blog/[...slug] to a route with different params, so list them.
+	// Insights was retired; its one post lives on the engineering portfolio now.
+	// Old /blog URLs went to /insights first, so both lead there.
 	redirects: Object.fromEntries(
-		[
-			"",
-			...readdirSync("content/blog").map((f) => `/${f.replace(/\.md$/, "")}`),
-		].flatMap((p) => [
-			[`/blog${p}`, `/insights${p}`],
-			[`/zh/blog${p}`, `/zh/insights${p}`],
+		["blog", "insights", "zh/blog", "zh/insights"].flatMap((base) => [
+			[`/${base}`, PORTFOLIO_BLOG],
+			[
+				`/${base}/connectrpc-golang-react`,
+				`${PORTFOLIO_BLOG}/connectrpc-golang-react`,
+			],
 		]),
 	),
-	// hot-linked Play Store app icons in PROJECT_LIST get optimised like local images
-	image: { domains: ["play-lh.googleusercontent.com"] },
 	integrations: [icon()],
-	markdown: {
-		// colours come from CSS vars so the code blocks follow the .dark class
-		shikiConfig: {
-			themes: { light: "github-light", dark: "github-dark" },
-			defaultColor: false,
-		},
-	},
 	vite: { plugins: [tailwindcss()] },
 });

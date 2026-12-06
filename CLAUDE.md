@@ -21,33 +21,30 @@ Verify changes with `bun run build` (it fails on a missing message key or image 
 ## Layout
 
 ```
-astro.config.mjs               site, Vercel adapter, trailingSlash "never", /blog → /insights 301s, Shiki
+astro.config.mjs               site, Vercel adapter, trailingSlash "never", old /blog + /insights → portfolio blog 301s
 src/layouts/Layout.astro       <html>, all <head> SEO (title template, canonical, hreflang, OG, business
                                JSON-LD), theme script, navbar/footer, back-to-top, WhatsApp button
 src/pages/[...lang]/           every page; lang is undefined for en (no prefix) and "zh" for /zh/...
   index|services|work|about|contact.astro
-  insights/index.astro         blog posts + Medium feed (fetched at build), tabs
-  insights/[slug].astro        markdown post from the content collection
   work/[slug].astro            case study per CASE_LIST entry (client work with a slug), en + zh
 src/pages/404.astro            single English 404 (Vercel serves one for all paths)
 src/pages/robots.txt.ts, sitemap.xml.ts, llms.txt.ts   static endpoints
 src/components/                .astro components (Button/Badge replace shadcn; variants.ts holds the cva classes)
-src/scripts/tabs.ts            the only shared client script (Work + Insights tabs)
-src/constants/index.ts         METADATA, ORIGIN, NAV_ITEM_LIST, SITE_CONFIG, PROJECT_LIST, CLIENT_LIST,
+src/constants/index.ts         METADATA, ORIGIN, NAV_ITEM_LIST, SITE_CONFIG, PROJECT_LIST, OPEN_SOURCE_LIST, CLIENT_LIST,
                                SERVICE_LIST, SKILL_LIST, CAREER_LIST — content lives here
 src/i18n.ts                    locales, localizedPath, localeStaticPaths, useTranslations (t / t.raw)
 src/utils/image.ts             asset("/images/x.webp") → optimisable image from src/assets/images
-src/content.config.ts          blog collection, glob over content/blog/*.md
-src/styles.css                 Tailwind entry + theme tokens + prose + Shiki dark-mode vars
+src/content.config.ts          work collection, glob over content/work/*.yaml (case-study bodies)
+src/styles.css                 Tailwind entry + theme tokens + .reveal
 messages/en.json, zh.json      all UI copy
-content/blog/*.md              posts (front matter: title, date, description, tags, coverImage)
+content/work/*.yaml            case-study bodies, one per CASE_LIST slug
 ```
 
 Import alias: `@/*` → `src/*`.
 
 ## Zero-JS rule
 
-Pages ship HTML + CSS only. Interactivity is small vanilla `<script>` blocks inside the component that needs it (theme toggle + mobile menu in Navbar, hero screenshot deck, copy-link, back-to-top, tabs). Prefer native HTML/CSS first (`<details>`, `hidden`, `aria-*`/`data-*` Tailwind variants, scroll-driven `.reveal`). Don't add `@astrojs/react` or other UI-framework islands without a real need.
+Pages ship HTML + CSS only. Interactivity is small vanilla `<script>` blocks inside the component that needs it (theme toggle + mobile menu in Navbar, hero screenshot deck, copy-link, back-to-top). Prefer native HTML/CSS first (`<details>`, `hidden`, `aria-*`/`data-*` Tailwind variants, scroll-driven `.reveal`). Don't add `@astrojs/react` or other UI-framework islands without a real need.
 
 ## i18n rules (get these wrong and pages 404 or SEO breaks)
 
@@ -55,7 +52,6 @@ Pages ship HTML + CSS only. Interactivity is small vanilla `<script>` blocks ins
 - Every page under `src/pages/[...lang]/` exports `getStaticPaths = localeStaticPaths` (or extends it, see `insights/[slug].astro`) and reads `Astro.props.locale`.
 - Build internal links with `localizedPath(locale, "/path")`; pass the unprefixed `path` to `<Layout>` so canonical/hreflang/language switch are right.
 - All user-facing strings go in `messages/en.json` **and** `messages/zh.json`; `useTranslations(locale)` throws at build on a missing key.
-- Posts are English-only: `/zh/insights/<slug>` exists but canonicalises to the en URL with no hreflang.
 - Endpoints outside `[...lang]` are locale-independent: if they emit URLs, they emit them for every locale (see `sitemap.xml.ts`).
 
 ## Conventions
@@ -68,9 +64,8 @@ Pages ship HTML + CSS only. Interactivity is small vanilla `<script>` blocks ins
 
 ## SEO
 
-`METADATA.url` / `ORIGIN` in `src/constants/index.ts` is the single source of truth for the site origin (also `site` in `astro.config.mjs`). `<Layout>` emits title (template `%s | twlworks`, or `absoluteTitle`), description, canonical, hreflang, OG/Twitter, and the ProfessionalService JSON-LD; pages add their own JSON-LD via `slot="head"`. When adding a route, add it to `STATIC_ROUTES` in `src/pages/sitemap.xml.ts`. When adding a post, its `/blog/<slug>` 301 is generated automatically from `content/blog`. Case pages (`/work/<slug>`) come from `CASE_LIST` and reach the sitemap and `llms.txt` on their own: give a `PROJECT_LIST` entry a `slug`, `headline`, `description` and `sector` (plus `_zh`) to add one, write `content/work/<slug>.yaml`, then run `bun run og` (add its screenshots to `SHOTS` in `scripts/og.ts`); the build fails without both.
+`METADATA.url` / `ORIGIN` in `src/constants/index.ts` is the single source of truth for the site origin (also `site` in `astro.config.mjs`). `<Layout>` emits title (template `%s | twlworks`, or `absoluteTitle`), description, canonical, hreflang, OG/Twitter, and the ProfessionalService JSON-LD; pages add their own JSON-LD via `slot="head"`. When adding a route, add it to `STATIC_ROUTES` in `src/pages/sitemap.xml.ts`. There is no blog here: writing lives on the portfolio, and the old `/blog` + `/insights` URLs 301 there. Case pages (`/work/<slug>`) come from `CASE_LIST` and reach the sitemap and `llms.txt` on their own: give a `PROJECT_LIST` entry a `slug`, `headline`, `description` and `sector` (plus `_zh`) to add one, write `content/work/<slug>.yaml`, then run `bun run og` (add its screenshots to `SHOTS` in `scripts/og.ts`); the build fails without both.
 
 ## Known gotchas
 
-- The Medium feed reads `MEDIUM_USERNAME` at build time and returns `[]` when it is unset; new Medium posts only appear after a redeploy.
 - `@astrojs/vercel` forces `build.format: "directory"`; `/about` is served from `about/index.html` and `/about/` 308s to `/about`.

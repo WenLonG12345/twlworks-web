@@ -1,5 +1,12 @@
 [
 	{
+		"date": "2026-12-06",
+		"macrostructure": "component-scope (ProjectCard) + /work page cleanup",
+		"theme": "project palette preserved (shadcn HSL amber/cream · Hanken Grotesk)",
+		"enrichment": "none",
+		"brief": "twlworks /work — boxless card (framed shot, name+sector, one-line tagline), tabs removed, open-source ledger rows mirroring /services FAQ"
+	},
+	{
 		"date": "2026-09-13",
 		"macrostructure": "Split Studio (home, sections redesigned)",
 		"theme": "project palette preserved (shadcn HSL amber/cream · Hanken Grotesk)",

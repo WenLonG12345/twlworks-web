@@ -2,18 +2,6 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const blog = defineCollection({
-	loader: glob({ pattern: "*.md", base: "./content/blog" }),
-	schema: z.object({
-		title: z.string(),
-		date: z.string(),
-		description: z.string(),
-		tags: z.array(z.string()).default([]),
-		// "/images/x.webp", resolved through src/utils/image.ts
-		coverImage: z.string().optional(),
-	}),
-});
-
 // one bilingual text: every case-study string ships in both locales
 const text = z.object({ en: z.string(), zh: z.string() });
 const list = z.object({ en: z.array(z.string()), zh: z.array(z.string()) });
@@ -43,4 +31,4 @@ const work = defineCollection({
 	}),
 });
 
-export const collections = { blog, work };
+export const collections = { work };

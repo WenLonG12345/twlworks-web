@@ -24,8 +24,8 @@ ${CASE_LIST.map((p) => `- [${p.name}: ${p.headline}](${ORIGIN}/work/${p.slug}): 
 - [Services and pricing](${ORIGIN}/services): what each engagement includes, with FAQ
 - [Client work](${ORIGIN}/work): case studies
 - [About the founder](${ORIGIN}/about): Teo Wen Long
-- [Insights](${ORIGIN}/insights): writing on building business software
 - [Contact](${ORIGIN}/contact): WhatsApp, free 30-minute call, or email
+- [Design Library](${SITE_CONFIG.design}): free web animation demos, each with its source and an AI prompt
 - Chinese (Simplified) versions of every page live under ${ORIGIN}/zh
 
 ## Contact

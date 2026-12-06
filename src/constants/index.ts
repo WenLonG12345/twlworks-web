@@ -29,10 +29,6 @@ export const NAV_ITEM_LIST: NavItemProps[] = [
 		label: "navbar.about",
 	},
 	{
-		href: "/insights",
-		label: "navbar.insights",
-	},
-	{
 		href: "/contact",
 		label: "navbar.contact",
 	},
@@ -40,6 +36,7 @@ export const NAV_ITEM_LIST: NavItemProps[] = [
 
 export const SITE_CONFIG = {
 	portfolio: "https://teowenlong.vercel.app",
+	design: "https://design.twlworks.com",
 	contact: {
 		url: "/contact",
 		name: "home.contact_me",
@@ -409,6 +406,10 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "Ideasss",
+			sector: "Web3",
+			sector_zh: "Web3",
+			tagline: "An NFT marketplace where designers compete on client briefs.",
+			tagline_zh: "设计师竞稿接单的 NFT 市场。",
 			imageUrl: "/images/ideasss.webp",
 			alt: "ideasss",
 			summary:
@@ -420,6 +421,10 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "3CommasClub NFT",
+			sector: "Web3",
+			sector_zh: "Web3",
+			tagline: "NFC business cards, each linked to its own NFT.",
+			tagline_zh: "每张都绑定专属 NFT 的 NFC 名片。",
 			imageUrl: "/images/3commas.webp",
 			alt: "3commasclub",
 			summary:
@@ -431,6 +436,10 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "KlusterX Player Portal",
+			sector: "Gaming",
+			sector_zh: "游戏",
+			tagline: "Player portal for an online gaming platform.",
+			tagline_zh: "在线游戏平台的玩家门户。",
 			imageUrl: "/images/klusterx_player.webp",
 			alt: "klusterx",
 			summary:
@@ -441,6 +450,10 @@ export const PROJECT_LIST: {
 		},
 		{
 			name: "KlusterX Tenant Portal",
+			sector: "Gaming",
+			sector_zh: "游戏",
+			tagline: "Tenant back office for an online gaming platform.",
+			tagline_zh: "在线游戏平台的租户后台。",
 			imageUrl: "/images/klusterx_tenant.png",
 			alt: "klusterx",
 			summary: "Online Gaming Tenant Portal, built with Ant Design Pro",
@@ -448,115 +461,34 @@ export const PROJECT_LIST: {
 			tech: ["UmiJS", "Ant Design", "Ant Design Pro"],
 		},
 	],
-	"project.works": [
-		{
-			name: "ILMUChat",
-			imageUrl: "/images/ilmuchat.jpg",
-			alt: "ilmuchat",
-			summary:
-				"Malaysia's First AI Assistant that Speaks Malaysian, Think Lokal. Available with text, voice and visual.",
-			summary_zh:
-				"马来西亚首个会说马来西亚式语言的 AI 助手，懂本地，更懂你。支持文字、语音与视觉互动。",
-			link: "https://ilmu.ai",
-			tech: ["NextJS", "Typescript", "FastAPI", "AWS"],
-		},
-		{
-			name: "Revocall",
-			imageUrl: "/images/revocall.webp",
-			alt: "revocall",
-			summary:
-				"AI voice agent management platform for enterprises to build, deploy and manage AI voice agents",
-			summary_zh:
-				"企业级 AI 语音代理管理平台，用于构建、部署和管理 AI 语音代理。",
-			link: "https://revocall.ai",
-			tech: ["React", "NextJS", "Typescript", "Golang", "AWS"],
-		},
-		{
-			name: "Reflect ReVa",
-			imageUrl: "/images/reva.webp",
-			alt: "reva",
-			summary:
-				"AI voice agent for Arab Bank digital mobile app (Reflect), providing customers with a seamless banking experience through natural language interactions",
-			summary_zh:
-				"Arab Bank数字移动应用（Reflect）的 AI 语音代理，通过自然语言交互为客户提供无缝的银行体验。",
-			tech: ["React", "NextJS", "Typescript", "Golang", "AWS"],
-		},
-		{
-			name: "Astro News Portals",
-			imageUrl: "/images/astro_vortals.png",
-			alt: "AstroVortals",
-			summary:
-				"Discover Malaysia's premier news portals, offering comprehensive coverage of diverse topics and boasting over 2 million monthly active users (MAU)",
-			summary_zh:
-				"探索马来西亚首屈一指的新闻门户网站，提供涵盖各种主题的全面报道，并拥有超过 200 万月活跃用户 (MAU)。",
-			link: "https://www.astroawani.com/",
-			tech: ["React", "ReactQuery", "SCSS", "AWS", "Redux", "Typescript"],
-		},
-		{
-			name: "Ecosystem Design System",
-			imageUrl: "/images/eco-design-system.png",
-			alt: "eco-design-system",
-			summary:
-				"Design System built with StorybookJS based on design token and publish as open-source in NPM",
-			summary_zh:
-				"基于设计令牌使用 StorybookJS 构建的设计系统，并在 NPM 中以开源形式发布。",
-			link: "https://meraki-design-system.eco.astro.com.my/",
-			tech: ["React", "StorybookJS", "SCSS", "Emotion", "Typescript"],
-		},
-		{
-			name: "Digital Fortress Assistant Portal",
-			imageUrl: "/images/dfap.png",
-			alt: "dfap",
-			summary:
-				"CMS Assistant Portal for building website with components and make configuration easier",
-			summary_zh: "用于构建带有组件的网站并简化配置的 CMS 辅助门户。",
-			link: "",
-			tech: ["React", "ReactQuery", "TailwindCSS", "MantineUI", "Typescript"],
-		},
-		{
-			name: "Chativo",
-			imageUrl:
-				"https://play-lh.googleusercontent.com/tgLiP-ZL-sBuZt2RzDU1tN88Cp7NPbdjF7c0311_dui86f1HrAQM0j4gXaRE0pb5zW0=s360-rw",
-			alt: "chativo",
-			summary:
-				"Enterprise ready live-chat base customer support & engagement software",
-			summary_zh: "企业级实时聊天客户支持和互动软件。",
-			tech: ["Android", "Kotlin", "Android Jetpack", "Coroutine Flow"],
-			link: "https://play.google.com/store/apps/details?id=io.chativo.chat",
-		},
-		{
-			name: "ChativoV",
-			imageUrl:
-				"https://play-lh.googleusercontent.com/5U5s7sSIuzP6CygPkU2ZYxyOXT-MKv7oiyweGKHgkEgVameOcYt44rnXqCTWZJNZgVqn=s360-rw",
-			alt: "chativo-v",
-			summary:
-				"Live-chat specifically designed for visitors to communicate with real-time agent instantly",
-			summary_zh: "专为访客设计的实时聊天，可立即与实时代理沟通。",
-			tech: ["React Native", "Javascript", "Redux", "Redux Saga", "RealmJS"],
-			link: "https://play.google.com/store/apps/details?id=io.chativo.visitor",
-		},
-	],
-	"project.opensource": [
-		{
-			name: "React Date Dropdown",
-			imageUrl: "/images/date-picker.png",
-			alt: "date-picker",
-			summary:
-				"React Date Dropdown library. Highly customisable and provide individuals components for years, months and days",
-			summary_zh:
-				"React 日期下拉库。高度可定制，并为年、月和日提供单独的组件。",
-			tech: ["React", "StorybookJS", "NPM", "Typescript"],
-		},
-		{
-			name: "CM Script",
-			imageUrl: "/images/cm-script.webp",
-			alt: "klusterx",
-			summary: "CLI script for linting your commit message 🎉",
-			summary_zh: "用于检查提交消息的 CLI 脚本 🎉。",
-			tech: ["Javascript", "Bash", "CLI"],
-		},
-	],
 };
+
+// small public projects: text rows on /work, no screenshots
+export const OPEN_SOURCE_LIST: {
+	name: string;
+	summary: string;
+	summary_zh: string;
+	link?: string;
+}[] = [
+	{
+		name: "Design Library",
+		summary:
+			"Live web animation demos in CSS, GSAP and SVG, each with its source and a copy-ready AI prompt.",
+		summary_zh:
+			"CSS、GSAP 与 SVG 网页动画实例，每个都附源码和可直接复制的 AI 提示词。",
+		link: "https://design.twlworks.com",
+	},
+	{
+		name: "React Date Dropdown",
+		summary: "A date picker split into separate year, month and day dropdowns.",
+		summary_zh: "把日期拆成年、月、日三个独立下拉框的 React 组件。",
+	},
+	{
+		name: "CM Script",
+		summary: "A command-line tool that lints commit messages.",
+		summary_zh: "检查提交信息格式的命令行工具。",
+	},
+];
 
 // client work with its own /work/<slug> page (sitemap, llms.txt and the case pages read this)
 export const CASE_LIST = PROJECT_LIST["project.freelance"].filter(

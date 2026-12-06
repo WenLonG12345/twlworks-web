@@ -1,11 +1,8 @@
 {
 	"navbar": {
 		"home": "Home",
-		"blog": "Blog",
-		"insights": "Insights",
 		"about": "About",
 		"contact": "Contact",
-		"switch_to_v1": "Switch to V1",
 		"services": "Services",
 		"work": "Work"
 	},
@@ -41,17 +38,11 @@
 		"badge": "Testimonials",
 		"title": "What People Say About Me"
 	},
-	"article": {
-		"tab_label": "Medium Articles"
-	},
 	"project": {
-		"badge": "Case Studies",
 		"title": "Client work: custom systems for Malaysian businesses",
 		"description_1": "Systems I have built for real businesses.",
-		"description_2": "List of projects that I involved or have made in the past.",
-		"works": "Enterprise Experience",
 		"freelance": "Client Work",
-		"opensource": "Open Source",
+		"opensource": "Open source",
 		"problem": "Problem",
 		"outcome": "Outcome",
 		"built_with": "Built with",
@@ -65,9 +56,6 @@
 		"built": "What was built",
 		"more_cases": "More client work",
 		"cta_title": "Dealing with something similar?",
-		"read_case": "Read the case study",
-		"view_project": "View project",
-		"private": "Private",
 		"about_client": "About the client",
 		"the_problem": "The problem",
 		"what_built": "What I built",
@@ -161,18 +149,9 @@
 	"footer": {
 		"tagline": "Custom software for businesses in Malaysia: platforms, CRM and integrations, built and supported by one engineer in Kuala Lumpur.",
 		"quick_links": "Quick Links",
-		"connect": "Connect With Me"
-	},
-	"blog": {
-		"badge": "Insights",
-		"title": "Notes from building business software",
-		"description_1": "Technical posts I write here and on Medium — tutorials, insights, and lessons from real projects.",
-		"description_2": "Written from experience. Feel free to share!",
-		"empty": "No posts yet. Check back soon!",
-		"tab_label": "Blog Posts",
-		"seo_description": "Practical writing on custom software, CRM and system integrations for Malaysian businesses, plus technical posts from real client projects.",
-		"back": "Back to Insights",
-		"seo_title": "Insights: Building Software for Malaysian SMEs"
+		"connect": "Connect With Me",
+		"also": "Also from twlworks: ",
+		"design": ", web animations you can copy as AI prompts."
 	},
 	"notFound": {
 		"description": "Oops! The page you're looking for doesn't exist or has been moved.",
@@ -180,55 +159,48 @@
 		"title": "Page not found"
 	},
 	"services": {
-		"badge": "Services",
 		"title": "How we can work together",
-		"description": "Every project starts with a paid audit, so we both know what is being built, and what it costs, before anyone commits.",
+		"description": "Every project starts with a paid audit, so you see the scope and the price before you commit to a build.",
 		"cta": "Book a Free Call",
-		"note": "Starting points, not quotes. What a project actually costs comes out of the audit, once we both know what is being built.",
-		"popular": "Most popular",
+		"note": "Build prices come out of the audit.",
 		"scoped": "Scoped from the audit",
 		"or": "or",
-		"from": "from",
 		"view_pricing": "See what this costs",
 		"eyebrow": "How it works",
 		"items": {
 			"audit": {
 				"title": "System Audit",
-				"description": "A 90-minute session on how your business runs today, followed by a written report: what is worth automating, what is not, and what it would cost.",
+				"description": "90 minutes on how your business runs today, then a written report on what to automate and what it costs.",
 				"points": [
-					"90-minute working session",
-					"Written findings and recommendations",
-					"Rough scope and budget",
-					"Fee credited toward the build"
+					"Written findings",
+					"Scope and budget",
+					"Fee credited to the build"
 				]
 			},
 			"integration": {
 				"title": "Integration & CRM",
-				"description": "Connect the tools you already pay for and pull your customer and order data into one place you can actually work from.",
+				"description": "Connect the tools you already pay for and keep customer and order data in one place.",
 				"points": [
-					"Custom CRM built around your process",
-					"Third-party API integrations",
-					"Data migration out of spreadsheets",
-					"Automated reports"
+					"CRM built around your process",
+					"API integrations",
+					"Spreadsheet data moved over"
 				]
 			},
 			"platform": {
 				"title": "Custom Platform",
-				"description": "A system built for how your business actually operates, with the right view for every person who touches it.",
+				"description": "A system built around how your business runs, with the right view for each person who uses it.",
 				"points": [
-					"Role-based portals for staff, customers and partners",
-					"Operations, inventory or order pipelines",
-					"Web and mobile",
-					"Deployed, monitored and handed over"
+					"Portals for staff, customers and partners",
+					"Orders, inventory or operations",
+					"Web and mobile"
 				]
 			},
 			"care": {
 				"title": "Care Plan",
-				"description": "Hosting, monitoring, fixes and small changes every month, so the system keeps earning its keep after launch.",
+				"description": "Hosting, fixes and small changes every month after launch.",
 				"points": [
 					"Hosting and monitoring",
-					"Bug fixes and security updates",
-					"A block of change requests each month",
+					"Fixes and security updates",
 					"Direct WhatsApp line"
 				]
 			}
@@ -239,27 +211,23 @@
 		"faq": [
 			{
 				"q": "How much does custom software cost?",
-				"a": "Every project starts with a System Audit at RM500. After 90 minutes on how your business runs, you get a written report with a rough scope and budget for the build. If we go ahead, the RM500 comes off the project fee. Ongoing support is a Care Plan at RM600 a month."
-			},
-			{
-				"q": "What happens in the System Audit?",
-				"a": "A 90-minute working session on how your business runs today: the spreadsheets, WhatsApp groups and tools your team already uses. Afterwards I send written findings on what is worth automating, what is not, and a rough scope and budget. The fee is credited toward the build."
+				"a": "Every project starts with a RM500 System Audit: 90 minutes on how your business runs, then a written scope and budget. If we go ahead, the RM500 comes off the build. Ongoing support is RM600 a month."
 			},
 			{
 				"q": "Can you replace our spreadsheets and WhatsApp groups?",
-				"a": "Usually, yes. That is most of what I build. A Muay Thai gym moved its invoices out of InvoiceHome and its income out of a hand-kept daily book; paying an invoice now records the income by itself. Data already in your spreadsheets gets migrated into the new system."
+				"a": "Usually, yes. That is most of what I build. A Muay Thai gym now books income the moment an invoice is paid, instead of in a hand-kept daily book. Your existing spreadsheet data moves into the new system."
 			},
 			{
 				"q": "Who will I be working with?",
-				"a": "Me, Teo Wen Long. I run twlworks alongside senior engineering work and handle every project myself, from the first call to launch. There is no account manager and no handover to a stranger, and WhatsApp reaches me directly."
+				"a": "Me, Teo Wen Long. I run twlworks alongside senior engineering work and handle every project myself, from the first call to launch. WhatsApp reaches me directly."
 			},
 			{
 				"q": "What kinds of businesses do you work with?",
-				"a": "Small and mid-sized businesses in Malaysia. Recent projects include a tenancy platform for tenants, landlords and agents, a commission system for a real estate team, a chauffeur dispatch platform, a card grading service, and invoicing and packages for a gym."
+				"a": "Small and mid-sized businesses in Malaysia. So far: property, transport, fitness, F&B and collectibles."
 			},
 			{
 				"q": "What happens after launch?",
-				"a": "Every build is deployed, monitored and handed over. If you want me to keep it running, the Care Plan at RM600 a month covers hosting, monitoring, bug fixes, security updates, a block of change requests each month and a direct WhatsApp line."
+				"a": "I deploy and monitor every build, then hand it over. If you want me to keep it running, the Care Plan at RM600 a month covers hosting, fixes, security updates and a block of changes each month."
 			}
 		],
 		"page_title": "Custom software, CRM and integration services"
