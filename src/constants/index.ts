@@ -142,7 +142,7 @@ export const PROJECT_LIST: {
 			tagline:
 				"One tenancy platform for tenants, landlords, agents and admins.",
 			tagline_zh: "租客、房东、经纪与管理员共用的租赁管理平台。",
-			link: "https://beta.regalglobal.com.my",
+			link: "https://regalglobal.com.my",
 			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC", "Drizzle"],
 		},
 		{
@@ -414,7 +414,7 @@ export const CLIENT_LIST: { name: string; logo: string; url?: string }[] = [
 	{
 		name: "Regal Global",
 		logo: "/images/logo/regal.png",
-		url: "https://beta.regalglobal.com.my",
+		url: "https://regalglobal.com.my",
 	},
 	{
 		name: "MagGrading",
