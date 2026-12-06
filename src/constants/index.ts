@@ -378,7 +378,7 @@ export const PROJECT_LIST: {
 			tagline:
 				"Live inventory for an F&B business — one stock record instead of stale spreadsheets.",
 			tagline_zh: "餐饮企业的实时库存系统，一份库存记录取代过时的 Excel。",
-			tech: ["NextJS", "TailwindCSS", "Typescript", "TRPC"],
+			tech: ["React", "Golang"],
 		},
 		{
 			name: "N1X Space",

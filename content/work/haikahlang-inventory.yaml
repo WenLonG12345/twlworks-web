@@ -1,5 +1,5 @@
 # No repo or public site to source from: kept to what PROJECT_LIST already states.
-# Teo (2026-12-06): F&B business, the system is for their internal stock. Still unknown: outlets, screenshots, stack (React + Golang vs Next.js).
+# Teo (2026-12-06): F&B business, the system is for their internal stock. Stack is React + Golang. Still unknown: outlets, screenshots.
 role:
   en: Built the inventory system
   zh: 开发库存管理系统
