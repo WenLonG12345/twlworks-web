@@ -12,6 +12,8 @@ const notes = defineCollection({
 		tags: z.array(z.string()).default([]),
 		// "/images/notes/x.png", resolved through src/utils/image.ts
 		coverImage: z.string().optional(),
+		// listed ahead of every unpinned note, whatever its date
+		pinned: z.boolean().default(false),
 	}),
 });
 
