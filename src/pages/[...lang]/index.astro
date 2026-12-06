@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import Button from "@/components/Button.astro";
 import Hero from "@/components/Hero.astro";
+import LatestRelease from "@/components/LatestRelease.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import Services from "@/components/Services.astro";
 import { PROJECT_LIST, SITE_CONFIG } from "@/constants";
@@ -28,6 +29,7 @@ const featured = PROJECT_LIST["project.freelance"]
 	description={t("home.seo_description")}
 >
 	<Hero locale={locale} />
+	<LatestRelease locale={locale} />
 	<Services locale={locale} full={false} />
 
 	<!-- Hallmark · projects section · archetype: F1 card grid, 3 × 2 — same ProjectCard as /work -->

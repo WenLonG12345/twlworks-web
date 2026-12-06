@@ -1,6 +1,6 @@
 ---
 title: "Card Grading Software: From Intake to a Certificate Anyone Can Verify"
-date: "2026-12-06"
+date: "2026-12-01"
 description: "A card's trip through two grading systems as a forward-only state machine, and why a voided cert number must still resolve years later."
 tags: ["PostgreSQL", "TypeScript", "State Machines", "System Design"]
 coverImage: "/images/notes/card-grading-station-verifiable-certificates.png"

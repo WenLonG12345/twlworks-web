@@ -1,6 +1,6 @@
 ---
 title: "The Outbox Pattern for Small Teams: Emails, GA4 and WhatsApp"
-date: "2026-12-06"
+date: "2026-10-16"
 description: "How I queue emails, GA4 purchase events and WhatsApp sends as outbox rows in the same Postgres transaction, then drain them with SKIP LOCKED workers."
 tags: ["Postgres", "TypeScript", "Outbox Pattern", "Reliability", "WhatsApp"]
 coverImage: "/images/notes/outbox-pattern-small-teams.png"

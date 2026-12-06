@@ -1,6 +1,6 @@
 ---
 title: "Cashless Event Coins: Booth QRs, Rate Limits and First-Payment Locks"
-date: "2026-12-06"
+date: "2026-11-14"
 description: "How I built Kokoro Coins for TCGKL Convention 2026: a double-entry ledger, booth QR payments that post once, per-action rate limits and vendor locks."
 tags: ["PostgreSQL", "TypeScript", "Payments", "System Design", "Load Testing"]
 coverImage: "/images/notes/cashless-event-coins.png"

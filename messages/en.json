@@ -25,7 +25,14 @@
 		"trusted_by": "Recent client work",
 		"sectors": "Property · Collectibles · F&B · Events · Transport · Design",
 		"seo_title": "Custom Software & CRM for Malaysian SMEs | twlworks",
-		"seo_description": "Custom platforms, CRM and system integrations for Malaysian SMEs, built by one engineer in Kuala Lumpur. Start with a RM500 System Audit, credited to your build."
+		"seo_description": "Custom platforms, CRM and system integrations for Malaysian SMEs, built by one engineer in Kuala Lumpur. Start with a RM500 System Audit, credited to your build.",
+		"latest_badge": "Latest release",
+		"latest_title": "Design Library: web animations you can copy as an AI prompt",
+		"latest_body": "My newest product, built in October. Live demos of web animations, ready-made website themes and line icons for Malaysian businesses, each with its source and a prompt you can paste into Claude, Cursor or any AI coding tool. In English and Chinese.",
+		"latest_cta": "Open the library",
+		"latest_motions": "animations",
+		"latest_themes": "website themes",
+		"latest_icons": "local icons"
 	},
 	"stats": {
 		"badge": "My Impact",

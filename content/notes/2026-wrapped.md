@@ -1,7 +1,7 @@
 ---
 title: "twlworks 2026 Wrapped: A Year in 2,667 Commits"
 date: "2026-12-06"
-description: "The studio's 2026, told through the commit log: TCGKL's card events and live auction house, two grading labs, a property ERP, a transport garage, a Muay Thai gym and an AI sales agent."
+description: "The studio's 2026, told through the commit log: 321 pull requests into TCGKL's event platform and live auction house, two grading labs, a property ERP, a transport garage, a Muay Thai gym and an AI sales agent."
 tags: ["Year in Review", "Client Work", "Freelance"]
 coverImage: "/images/notes/2026-wrapped.png"
 pinned: true
@@ -59,9 +59,11 @@ Dec  239  █████████▌  (so far)
 
 Most of that October and November cliff is the run-up to TCGKL Convention 2026 at KLCC.
 
-## TCGKL: from Sungei Wang to KLCC
+## TCGKL: the platform behind seven card events
 
-TCGKL runs trading-card events around Kuala Lumpur. Its platform, tcgkl.com, was my biggest repo of the year at 1,058 commits, and every TCGKL show in 2026 ran on it:
+TCGKL runs trading-card events around Kuala Lumpur, and this year it rebuilt tcgkl.com from scratch. Amir at TCGKL started the repo on 12 January. My first pull request, the admin sign-in, merged on 23 January. By December I had merged 321 pull requests (1,058 commits) into it, which made it my biggest repo of the year by a distance. Amir's team works in the same codebase, so what follows is the part I built, not the whole platform.
+
+Every TCGKL show in 2026 ran on it:
 
 | Event | When | Where |
 |---|---|---|
@@ -73,27 +75,57 @@ TCGKL runs trading-card events around Kuala Lumpur. Its platform, tcgkl.com, was
 | Yokai Tales | 4 to 30 Sep | Sky Garden, KL Tower |
 | TCGKL Convention 2026 | 6 to 8 Nov | Kuala Lumpur Convention Centre |
 
-Every show got its own event page, and most of them needed ticketing, signing slots and a stamp rally on top. The merch keeps selling after the doors close, in the Kokoro Says YES store. Kokoro Card Fest in April brought in more new sign-ups than any other week this year, which is where the April bump in the graph comes from.
+### January to April: the base, then Kokoro Card Fest
 
-### Card Mania
+The first three months were the core of the product. I built artist and event management, signing packages with time slots, the Stripe checkout, pre-sales, refunds for signing slots and an audit trail on admin actions. In March I added Kaylyn, the chat assistant on the site that answers questions about events and bookings.
 
-Card Mania filled MPAJ Convention Centre in Melawati for three days in May. A day pass was RM19.90 and all three days RM39.90, and there were six guest illustrators, Haru Akasaka (on his first appearance outside Japan), Daisuke Tatsuma and Ezoi among them. Fans booked solo signings from RM379 or a duo bundle with two artists. AeroGrading had a table on the floor for CGC witnessing, so a card could be signed, sealed and sent off for authentication without leaving the hall. Card Mania sold more entry places than any show before the convention, and it was also where the live auction house opened (more on that below).
+Kokoro Card Fest at Sungei Wang in April was the first real test. The day before it opened I merged Google sign-in and split the single door scanner into separate stations for check-in, entry, exit, payment checking and slip printing, so each volunteer's phone only did one job. The show brought in more new sign-ups than any other week this year, and you can see it as the April bump in the graph above.
 
-### Yokai Tales
+![The crowd at Kokoro Card Fest 2026, Sungei Wang Plaza](../../src/assets/images/notes/2026-wrapped/event-kokoro-card-fest.webp)
 
-Yokai Tales was the odd one out. It ran for the whole of September at the Sky Garden in KL Tower: 47 yokai sculptures, one for every prefecture in Japan, with Kagemaru Himeno, Yuka Morii and Kouki Saitou signing for the first three days. Entry was free, so this one needed no tickets. What it needed was a gallery you can browse by folklore theme, prefecture or artist, and a page selling Kouki Saitou's original hanging scrolls, each a one-off with a certificate of authenticity, to buyers anywhere.
+### Card Mania, May
+
+Card Mania ran for three days at MPAJ Convention Centre in Melawati, with six guest illustrators including Haru Akasaka on his first appearance outside Japan. A day pass was RM19.90 and solo signings started at RM379.
+
+Most of my May went into the counter. Walk-in buyers could now book a signing on the spot, and the payment checker could print a signing slip for each paid booking. Signing packages started to include the entry pass, entry-ticket vouchers got an allocation tool, and the stamp rally I built in April ran its first full show. I also added a grading add-on to bookings, with an admin view for AeroGrading's team, who ran CGC signature witnessing on the floor. Card Mania sold more entry places than any show before the convention.
+
+![Collectors at a card table during Card Mania 2026](../../src/assets/images/notes/2026-wrapped/event-card-mania.webp)
+
+### July to September: the work nobody saw
+
+The middle of the year had smaller shows (KLAE's live painting at Central Market, The Hobby Exchange at TRX, Hexcon at Empire City), and that gave me room for the plumbing.
+
+![Live painting at KLAE 1.0, C-Space, Central Market](../../src/assets/images/notes/2026-wrapped/event-klae-live-painting.webp)
+
+- Email moved twice in July, from the old provider to Mailjet and then to Autosend.
+- In September I built TCGKL's WhatsApp gateway and split the API out of the Next.js app. The server code moved into a shared `packages/core`, a Bun and Hono API serves it, and the Expo app got its own versioned REST API (`/v1`, with OpenAPI docs). The app's 26 social tables came across from Supabase to the main Postgres database in the same release.
+- On 30 September I merged a security pass, eight pull requests in one day: a Next.js CVE bump, a hard-coded JWT fallback secret removed, an open redirect closed, uploads checked by magic bytes instead of file extension, legal and news HTML sanitised, a rate limit on auction bids, a Content Security Policy in report-only mode, and auth on the WhatsApp gateway's send routes.
+
+![Players at The Hobby Exchange, MPH Bookstores, The Exchange TRX](../../src/assets/images/notes/2026-wrapped/event-hobby-exchange.webp)
+
+Yokai Tales filled September at the Sky Garden in KL Tower: 47 yokai sculptures, one for every prefecture in Japan, with Kagemaru Himeno, Yuka Morii and Kouki Saitou signing for the first three days. Entry was free, so it needed a gallery and an artwork shop rather than tickets.
+
+![The Yokai Tales exhibition at the Sky Garden, KL Tower](../../src/assets/images/notes/2026-wrapped/event-yokai-tales.webp)
 
 ### The live auction house
 
-TCGKL Auction House opened at Card Mania with a room of two lots. By the convention it was something people stood in the hall to watch.
+TCGKL Auction House opened at Card Mania with a room of two lots. Amir built the first auction room in May. I added the 4% platform fee before it went live, and later made the fee configurable per auction.
 
-Bidding happens on your phone. You scan the QR code on the stage screen, save a card once (Stripe checks it but charges nothing unless you win), and bid. The big screen shows the lot on camera, the current bid, the clock and the latest bids, with the room's live chat alongside.
+My bigger auction job came in early October. LahLahLand was about to run a room, the first organiser other than TCGKL to use the system, and the system needed a round of fixes first:
+
+- Live auction polls were hitting the database on every request. The live lot is now cached for 2 seconds and the bidder counts for 30, and a bid clears the cache for its own lot only.
+- If a winner doesn't pay, the lot goes to the runner-up. That path now checks the reserve price and skips cancelled bids, so a lot can't pass to a bid below reserve.
+- Admin roles became scoped to each event, so an outside organiser can only manage their own room. A single bid is capped at ten times the next minimum (and RM1,000,000 overall), and admin accounts can't bid.
+
+Bidding happens on your phone. You scan the QR on the stage screen, save a card once (Stripe checks it but charges nothing unless you win), and bid. The big screen shows the lot on camera, the current bid, the clock and the latest bids, with the room's chat beside them.
 
 ![Sidsoot's artwork up for bids on the convention stage screen, with the bid feed and live chat on the left](../../src/assets/images/notes/2026-wrapped/tcgkl-auction-sidsoot.webp)
 
-The chat has a host, Kaylyn, and Kaylyn isn't an LLM. Every line is a template filled in from real auction data, so she can announce "going once at RM 8,888" but has no way to make up a price or a rival bidder. A bid in the closing seconds adds a minute to the clock, which is why the chat in the photo below keeps saying a late bid pushed it higher. When the hammer falls, the winner's saved card is charged automatically, so nobody spends the week after the show chasing payment links.
+Kaylyn hosts the chat here too, but on the auction screen every line is a template filled from real auction data, so she can say "going once at RM 8,888" and has no way to invent a price or a bidder. A bid in the closing seconds adds a minute to the clock, which is why the chat in the photo below keeps saying a late bid pushed it higher. When the hammer falls, the winner's saved card is charged automatically.
 
 ![Yamuretsu's live-drawn skateboard decks at RM 15,000 after 34 bids, with 35 seconds left](../../src/assets/images/notes/2026-wrapped/tcgkl-auction-yamuretsu.webp)
+
+Convention night still found a bug. Lots were closed by a cron job that runs once a minute, so after the countdown hit zero the stage could sit on a frozen clock for up to 60 seconds before it said "Confirming winner". On a screen in front of a hall full of bidders that looks like a crash. I fixed it during the event: when the cron sees a lot ending within the next 150 seconds, it now sets a timer in the same process for one second after the end time. The timer runs the same close, under the same per-lot lock, so a lot still closes exactly once.
 
 The rooms TCGKL ran this year:
 
@@ -104,19 +136,34 @@ The rooms TCGKL ran this year:
 | Yokai Tales | 6 Sep | 2 | RM 6,888 |
 | TCGKL Convention 2026 | 8 Nov | 13 | RM 122,609 |
 
-In October the same system also ran a room for LahLahLand, the first one for an organiser other than TCGKL.
+LahLahLand's room closed on 11 October with two lots sold for RM 3,087.
 
 ### The convention
 
-The year ended with TCGKL Convention 2026, 6 to 8 November at the Kuala Lumpur Convention Centre, with 14 artists signing on site. October and November went into the run-up and the event itself. Over the whole year the platform booked 10,000+ entry places and scanned 6,000+ QR passes at the door.
+TCGKL Convention 2026 ran from 6 to 8 November at the Kuala Lumpur Convention Centre, with 14 artists signing on site. October and November were the busiest two months of my year, and most of the commits went here:
+
+- Kokoro Coins, a cashless event currency, with a vendor portal at vendor.tcgkl.com where booths register, show a static QR and take payment.
+- The site in English, Chinese and Malay, rolled out in phases behind a flag.
+- Bid Wars by Collectr, a live price-guessing race on stage with its own player screen, 16:9 stage view and operator console.
+- An artist merch counter that prints thermal queue slips, and seat upgrades for fans who wanted a pricier signing package after booking.
+- Error tracking with Bugsink and request tracing with OpenObserve, so I could see which user hit which error.
+- For the weekend, 6 API containers and 4 web containers instead of 2, cut back on the Monday after.
+
+Over the year the platform booked 10,000+ entry places and scanned 6,000+ QR passes at the door.
 
 ![The TCGKL Convention 2026 event page](../../src/assets/images/notes/2026-wrapped/tcgkl-convention.webp)
 
-Three things from that stretch turned into notes of their own. Booths took payment in event coins, which had to survive five phones tapping **Pay** at once ([Cashless Event Coins](/notes/cashless-event-coins)). The site went bilingual in phases behind a URL allowlist ([Phased i18n](/notes/phased-i18n-feature-flags)). And two days before the doors opened, a k6 rehearsal pushed 254,441 requests through the stack with zero failures, with auction viewers as the heaviest traffic in the model ([Load-Testing Convention Day with k6](/notes/k6-load-testing-convention-day)).
+Three pieces of that got notes of their own. The coins had to survive five phones tapping **Pay** at once ([Cashless Event Coins](/notes/cashless-event-coins)). The translation went out in phases behind a URL allowlist ([Phased i18n](/notes/phased-i18n-feature-flags)). And two days before the doors opened, a k6 rehearsal pushed 254,441 requests through the stack with zero failures, with auction viewers as the heaviest traffic in the model ([Load-Testing Convention Day with k6](/notes/k6-load-testing-convention-day)).
 
 The stamp rally was the smallest feature of the event. Scan the QR at each booth, collect the set, claim a prize. The counter now reads 984 prizes claimed.
 
 ![The stamp rally page with 984 prizes claimed](../../src/assets/images/notes/2026-wrapped/tcgkl-stamp.webp)
+
+### After the convention
+
+The production database had been running at its compute ceiling around the clock, about half of TCGKL's Neon compute bill, while handling roughly 2.4 transactions a second. The cause was one missing index. The email webhook looked up events by provider message id, that column had no index, and every lookup scanned the `email_events` table, which held 691 MB of the 941 MB database. After one partial index, plus removing a keep-warm ping and slowing down a background sync, the database can scale to zero again when the site is quiet.
+
+Payments moved behind per-surface flags so TCGKL can switch from Stripe to HitPay, which also covers in-person cards and DuitNow QR at the venue. And the merch store, Kokoro Says YES, went live in time for the year-end sale, with bundles, minimum-spend vouchers and live EasyParcel shipping rates to 29 countries.
 
 ## Aerograding and MAG: two grading labs
 

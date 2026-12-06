@@ -1,6 +1,6 @@
 ---
 title: "Load-Testing Convention Day with k6: Viewers, Coins and Live Auctions"
-date: "2026-12-06"
+date: "2026-11-11"
 description: "How I modelled TCGKL 2026 event-day traffic in k6 as open phone tabs, raced coin payments, and what the runs changed before the KLCC convention."
 tags: ["k6", "Load Testing", "Performance", "TypeScript", "PostgreSQL"]
 coverImage: "/images/notes/k6-load-testing-convention-day.png"

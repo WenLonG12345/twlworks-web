@@ -25,7 +25,14 @@
 		"trusted_by": "近期客户项目",
 		"sectors": "房产 · 收藏品 · 餐饮 · 活动 · 交通出行 · 设计",
 		"seo_title": "马来西亚中小企业定制软件与 CRM | twlworks",
-		"seo_description": "为马来西亚中小企业打造定制平台、CRM 与系统对接，由吉隆坡工程师亲自开发。从 RM500 系统诊断开始，费用可抵扣开发费。"
+		"seo_description": "为马来西亚中小企业打造定制平台、CRM 与系统对接，由吉隆坡工程师亲自开发。从 RM500 系统诊断开始，费用可抵扣开发费。",
+		"latest_badge": "最新作品",
+		"latest_title": "Design Library：可直接复制成 AI 提示词的网页动画",
+		"latest_body": "我在十月推出的最新作品。网页动画、现成的网站主题，以及为马来西亚商家画的线条图标，全部可以实时预览，每一个都附源码和提示词，可直接贴进 Claude、Cursor 或任何 AI 编程工具。提供中英文版本。",
+		"latest_cta": "打开设计库",
+		"latest_motions": "网页动画",
+		"latest_themes": "网站主题",
+		"latest_icons": "本地图标"
 	},
 	"stats": {
 		"badge": "我的成就",

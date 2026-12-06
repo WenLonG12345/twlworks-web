@@ -1,6 +1,6 @@
 ---
 title: "A 220-Case Go-Live Gate for an AI Sales Agent on WhatsApp"
-date: "2026-12-06"
+date: "2026-12-03"
 description: "How I test an LLM WhatsApp sales assistant before it meets buyers: JSONL cases, code checks before an LLM judge, five runs per case, and a send gate."
 tags: ["AI Evals", "LLM", "TypeScript", "WhatsApp", "Testing"]
 coverImage: "/images/notes/ai-sales-agent-eval-gate.png"

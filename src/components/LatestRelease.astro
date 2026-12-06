@@ -1,0 +1,71 @@
+---
+/* Hallmark · component: latest release · genre: editorial · theme: project palette
+ * archetype: H2 split diptych 5/7 inside a quiet panel; copy + three stats left, a real screenshot right
+ * one link out (the button); the screenshot links to the same place. No script.
+ */
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { LATEST_RELEASE } from "@/constants";
+import { type Locale, useTranslations } from "@/i18n";
+import { asset } from "@/utils/image";
+import Badge from "./Badge.astro";
+import Button from "./Button.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+const host = new URL(LATEST_RELEASE.link).host;
+---
+
+<section id="latest" class="container pt-16 md:pt-24">
+	<div
+		class="grid grid-cols-1 gap-10 p-6 border rounded-xl border-border bg-muted/40 md:p-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16"
+	>
+		<div class="min-w-0">
+			<Badge
+				variant="outline"
+				class="tracking-widest uppercase border-primary/25 bg-primary/10 text-primary"
+			>
+				{t("home.latest_badge")}
+			</Badge>
+			<h2 class="mt-5 text-3xl font-bold tracking-tight md:text-4xl wrap-anywhere">
+				{t("home.latest_title")}
+			</h2>
+			<p class="mt-4 leading-relaxed text-muted-foreground">{t("home.latest_body")}</p>
+			<dl class="grid grid-cols-3 gap-4 mt-8 max-w-sm">
+				{
+					LATEST_RELEASE.stats.map((stat) => (
+						<div class="flex flex-col-reverse">
+							<dt class="text-xs text-muted-foreground">{t(stat.key)}</dt>
+							<dd class="text-2xl font-bold tabular-nums">{stat.value}</dd>
+						</div>
+					))
+				}
+			</dl>
+			<Button size="lg" class="mt-8 text-base font-semibold" href={LATEST_RELEASE.link}>
+				{t("home.latest_cta")}
+				<Icon name="lucide:arrow-up-right" size={16} />
+			</Button>
+		</div>
+		<a
+			href={LATEST_RELEASE.link}
+			target="_blank"
+			rel="noopener noreferrer"
+			tabindex="-1"
+			aria-hidden="true"
+			class="block min-w-0 overflow-hidden border rounded-lg shadow-2xl group border-border bg-background shadow-black/10"
+		>
+			<Image
+				src={asset(LATEST_RELEASE.imageUrl)}
+				alt=""
+				widths={[480, 720, 960, 1280]}
+				sizes="(max-width: 1024px) 92vw, 44vw"
+				loading="lazy"
+				class="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+			/>
+		</a>
+	</div>
+	<p class="mt-3 text-xs text-muted-foreground">{host}</p>
+</section>

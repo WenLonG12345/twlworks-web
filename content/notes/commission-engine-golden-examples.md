@@ -1,6 +1,6 @@
 ---
 title: "A Commission Engine Checked Against 25 Golden Examples"
-date: "2026-12-06"
+date: "2026-11-20"
 description: "How I built an ERP commission engine as a pure function, with snapshotted runs that rate edits can't touch and 25 worked examples as the spec."
 tags: ["TypeScript", "PostgreSQL", "Testing", "Architecture"]
 coverImage: "/images/notes/commission-engine-golden-examples.png"

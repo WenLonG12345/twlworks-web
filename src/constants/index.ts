@@ -467,6 +467,19 @@ export const PROJECT_LIST: {
 	],
 };
 
+// newest own product, shown on the home page right under the hero; swap it when a newer one ships.
+// counts are the live site's own (design.twlworks.com, 6 Dec 2026)
+export const LATEST_RELEASE = {
+	name: "Design Library",
+	link: "https://design.twlworks.com",
+	imageUrl: "/images/design-library.webp",
+	stats: [
+		{ value: "95", key: "home.latest_motions" },
+		{ value: "15", key: "home.latest_themes" },
+		{ value: "50", key: "home.latest_icons" },
+	],
+};
+
 // small public projects: text rows on /work, no screenshots
 export const OPEN_SOURCE_LIST: {
 	name: string;

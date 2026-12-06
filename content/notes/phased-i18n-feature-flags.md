@@ -1,6 +1,6 @@
 ---
 title: "Translating a Live App in Phases: Flags, Backfill, Deleting the Flag"
-date: "2026-12-06"
+date: "2026-11-26"
 description: "How I added Chinese and Malay to TCGKL's live Next.js site: a rollout flag, per-field DB translations with English fallback, a backfill, and flag expiry."
 tags: ["i18n", "Next.js", "Feature Flags", "PostgreSQL", "TypeScript"]
 coverImage: "/images/notes/phased-i18n-feature-flags.png"
